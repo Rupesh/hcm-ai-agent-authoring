@@ -71,7 +71,7 @@ Actual properties files are ignored and excluded from releases; only sanitized .
 
 1. **Administrator:** obtain the framework and the separate packages needed for the chosen mode. Arrange the sibling layout above; use [the installation guide](docs/getting-started.md) for clone examples, configuration paths and acceptance checks.
 2. **Administrator:** configure supported runtimes, private connection settings and package OAuth through the owning package's supported process. Protect local files and designer authority. Verify local invocation separately from connected access. No setup credentials are supplied here.
-3. **Business user:** open hcm-agent-authoring in Codex and ask, for example: "Help me prepare an instruction for an HCM workflow that lists my career development tasks." Keep the same conversation; the coordinator offers the optional FSCR checkpoint and asks focused business questions.
+3. **Business user:** open hcm-agent-authoring in Codex and ask, for example: "Help me prepare an instruction for an HCM workflow that lists my directs upcoming leave plans in next 30 days" Keep the same conversation; the coordinator offers the optional FSCR checkpoint and asks focused business questions.
 4. Confirm the consolidated business rules, then separately review and approve the versioned requirements/instruction. The instruction completion marker does not authorize building or data access. aistudio prepares its detailed build plan for review before artifacts are created.
 
 ### Resume a use case
