@@ -1,7 +1,20 @@
 {
+  "publicationApproval": "not_granted",
   "schemaVersion": "1.0",
-  "installationValidation": "pending",
+  "candidateValidation": "pending",
+  "license": "MIT",
   "status": "draft_not_for_publication",
+  "contentReview": "pending",
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "provenanceReview": "pending",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
+  "installationValidation": "pending",
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -40,21 +53,8 @@
       }
     }
   ],
-  "contentReview": "pending",
   "expectedOfflineTests": 550,
   "copyright": "2026 HCM AI Agent authoring contributors",
-  "candidateValidation": "pending",
-  "license": "MIT",
-  "literalDocuments": [
-    {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
-    }
-  ],
-  "repository": null,
-  "publicationApproval": "not_granted",
-  "provenanceReview": "pending",
   "files": [
     {
       "source": ".gitattributes",
@@ -89,7 +89,7 @@
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "2b4fb1b8aea9b81a69c7b07f92b43b4d0a4979f6fb731fc68421c2caac2dcb5f",
+      "sha256": "6f47570b66b7770f6ce0406463fd20fa2452dd6fa724a843fd38a4dd15e25a07",
       "component": "entry"
     },
     {
@@ -113,7 +113,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "1fc5e04db6a8e3f0f9495d8cee669595369899eee6ea2375c4793364bd97a5fa",
+      "sha256": "e98d8be5b5d32892e346403a607bd6e9f45f5fe33071b702f51ef3cd7fabcfd0",
       "component": "entry"
     },
     {
@@ -125,7 +125,7 @@
     {
       "source": "SOUL.md",
       "target": "SOUL.md",
-      "sha256": "9e5b00e34eb26915c7cf122e40836a691559c14fbfaf8ce18f2573ede2c351c8",
+      "sha256": "f2b9f47c6ad31398277553cd9b78f6c6a04ca3bfbdc0ba7ab3502ae7cce3585d",
       "component": "entry"
     },
     {
@@ -353,13 +353,13 @@
     {
       "source": "docs/build-route.md",
       "target": "docs/build-route.md",
-      "sha256": "67ab9ac135eb5a3fd9ccaa6603d77f6489211acf67083e331066f6fd3ab932f8",
+      "sha256": "e3d3478a5f8b4a634a5c28bcfe5d5f1f8bd76f9fa31a6736a219a9af7254bbf9",
       "component": "docs"
     },
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "c23e638494574075d134627282493e88267d4e801f9481e1c159c658726ee8c5",
+      "sha256": "f2772c74d4b0ddb3fd09064f1bf925bd1f8bb732fee735aabfe4c21b7c5f64b1",
       "component": "docs"
     },
     {
@@ -1531,6 +1531,12 @@
       "target": "tests/test_workflow_trial_verifier.py",
       "sha256": "5f768e5ea938ec0408c97c7c01c099b88e3b6b8228c49886b0415a683f1de607",
       "component": "tests"
+    },
+    {
+      "source": "docs/getting-started.md",
+      "target": "docs/getting-started.md",
+      "sha256": "60507a8b61abb23f025f1a29d42703851849b16dfbda2d1bf4e36325d3241316",
+      "component": "docs"
     }
   ]
 }

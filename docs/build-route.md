@@ -18,13 +18,13 @@ Writable project/evidence workspaces are separate from the immutable packages. C
 
 Paths in this paragraph are relative to the framework project root. Keep `../Fusion-Setup-Configuration-Registry` and `../fusion-ai-studio` as read-only executable tool/reference packages. Store authoring packages in `project/<customer-context>/<use-case-slug>/` and generated artifacts in `project/<customer-context>/<use-case-slug>/studio/`. The latter is the Studio project root for that use case.
 
-From a selected build root, invoke the external bundled script in PowerShell:
+From the framework root, inspect the managed launcher's local help in PowerShell:
 
 ```powershell
 python integrations/aistudio/run.py --help
 ```
 
-Use a verified Node.js executable; replace `node` with its full path when needed. Do not install a global `aistudio`. Load the [installed skill](../../fusion-ai-studio/.agents/skills/aistudio/SKILL.md) and relevant references before artifact operations. Inspect command help instead of treating examples as frozen command contracts.
+For authorized native invocation, the managed launcher selects the configured Node executable and sets the external bundled CLI's working directory to the selected writable Studio workspace. From elsewhere use an absolute path to the framework launcher, rather than looking for integrations/ under studio/. Do not install a global aistudio. Load the [installed skill](../../fusion-ai-studio/.agents/skills/aistudio/SKILL.md) and relevant references before artifact operations. Inspect command help instead of treating examples as frozen command contracts.
 
 Inspect package markers and follow the installed skill's package/module selection rules. Let supported commands determine generated paths. Initialize only when explicitly requested. Preserve existing artifact identities and reference ZIPs.
 

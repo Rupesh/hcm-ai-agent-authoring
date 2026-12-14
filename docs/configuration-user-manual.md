@@ -2,6 +2,8 @@
 
 This is the portable community guide. Consult the exact candidate validation receipt for tested source/runtime scope. Offline validation on a clean local tree does not establish another customer server or live Oracle access.
 
+Start with [Getting started](getting-started.md) for prerequisites, sibling package placement, initial configuration and local validation commands. **FSCR is Fusion-Setup-Configuration-Registry**, obtained separately from [Oracle](https://github.com/oracle/Fusion-Setup-Configuration-Registry). The companion [fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) is also separate. From this framework's root their normal locations are ../Fusion-Setup-Configuration-Registry and ../fusion-ai-studio. For connected deployments both are assumed installed and preconfigured with OAuth by an administrator; verify that assumption and the selected operation's access before use.
+
 ## 1. Choose the operating mode
 
 Business users work in one Codex conversation. They do not need to open a terminal, another editor/session or manually transfer prompts. Administrators arrange runtimes, package access, authentication and protected storage.
