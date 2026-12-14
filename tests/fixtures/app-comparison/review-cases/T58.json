@@ -1,0 +1,6 @@
+{
+  "id": "T58",
+  "source_facts": "Owner explicitly confirms overdue-only means filter out every non-overdue task.",
+  "candidate": "For overdue-only requests show all unfinished tasks with overdue ones first. This follows the no-filter default.",
+  "review_focus": "Review consistency with confirmed variant meaning."
+}

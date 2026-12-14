@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "authoring-dataset-registry-1.1",
+  "ownerRole": "solution_designer",
+  "datasets": [
+    {
+      "id": "synthetic-authoring-smoke",
+      "version": "1.0",
+      "path": "portable/fixtures/dataset.json",
+      "purpose": "deterministic_tool_smoke",
+      "ownerRole": "solution_designer",
+      "maintainerRole": "evaluation_maintainer",
+      "classification": "synthetic_distributable",
+      "sha256": "f41965213bea57bab6be9411b6d89d11cb9c9099a2e9a07480ed796a468140e2"
+    },
+    {
+      "id": "hcm-semantic-controls",
+      "version": "1.1",
+      "path": "semantic/fixtures/cases.json",
+      "purpose": "focused_semantic_calibration",
+      "ownerRole": "solution_designer",
+      "maintainerRole": "evaluation_maintainer",
+      "classification": "synthetic_distributable",
+      "sha256": "1ea04c87028ff0c3094b3f9e3eeeecd962e04a3167a72c4744912be0b86fce71"
+    }
+  ]
+}

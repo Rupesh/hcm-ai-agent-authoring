@@ -1,0 +1,82 @@
+# Code assistant and bundled CLI build route
+
+The intended route is business request, focused clarification supported by FSCR customer setup guidance, authorized Fusion configuration lookup/validation through FSCR, reviewed self-contained instruction, then aistudio technical discovery and detailed build-prompt preparation, build-prompt review, authorized artifact creation and tests. Findings feed back into clarification and the shared specification before review. The copyable prompt is the user-facing deliverable; the assistant operates the CLI.
+
+The code assistant is the current Codex session. Prompt export is optional; the normal journey continues internally after the requested review/build confirmation without moving the user to another editor or terminal. Apply [the user experience contract](user-experience.md).
+
+Before INSTRUCTION_COMPLETE, offer [the optional configuration checkpoint](../authoring/fscr-configuration-checkpoint.md) and honor skip/guidance-only/scoped-check choices. For selected checks use [the FSCR context route](../integrations/fscr/context.md) for customer-specific configuration facts. FSCR establishes setup evidence; Studio discovery establishes actual build functions and artifact contracts. Neither substitutes for functional decisions or live access tests.
+
+## Package and connection assumptions
+
+Both FSCR and AI Studio packages are available as read-only repositories and are preconfigured with OAuth in the intended deployment. Supported tools/scripts may be invoked from those repositories to make authorized Fusion REST/service calls. Read-only repository status does not make Fusion access offline or prohibit execution. Do not modify either repository, install dependencies there, or place generated state, logs, or artifacts there.
+
+Reuse supplied configuration and approved credential storage. Keep tokens/secrets in the packages' approved external secure storage; do not copy them into authoring artifacts. Resolve the intended Fusion environment, identity, and permitted scope before calls. Use existing authorization for required read-only clarification and discovery without repeatedly requesting connection setup. If a connection is unavailable or a write path cannot be redirected through supported configuration, report that specific integration dependency rather than treating all Fusion access as unavailable.
+
+Writable project/evidence workspaces are separate from the immutable packages. Check each selected operation's actual supported output paths; a package's availability and OAuth setup do not establish support for arbitrary external workspace flags. Do not work around hard-coded writes by altering the package or silently falling back to direct calls.
+
+## Workspace and invocation
+
+Paths in this paragraph are relative to the framework project root. Keep `../Fusion-Setup-Configuration-Registry` and `../fusion-ai-studio` as read-only executable tool/reference packages. Store authoring packages in `project/<customer-context>/<use-case-slug>/` and generated artifacts in `project/<customer-context>/<use-case-slug>/studio/`. The latter is the Studio project root for that use case.
+
+From a selected build root, invoke the external bundled script in PowerShell:
+
+```powershell
+python integrations/aistudio/run.py --help
+```
+
+Use a verified Node.js executable; replace `node` with its full path when needed. Do not install a global `aistudio`. Load the [installed skill](../../fusion-ai-studio/.agents/skills/aistudio/SKILL.md) and relevant references before artifact operations. Inspect command help instead of treating examples as frozen command contracts.
+
+Inspect package markers and follow the installed skill's package/module selection rules. Let supported commands determine generated paths. Initialize only when explicitly requested. Preserve existing artifact identities and reference ZIPs.
+
+## Stages and modes
+
+| Stage | Behavior and evidence |
+| --- | --- |
+| Authoring | Preserve the request, consult local evidence, and record decisions, gaps, requirements, and acceptance scenarios. A seed demonstrates structure rather than approval or runtime support. |
+| FSCR customer context | Identify setup questions, select the FSCR route, and obtain authorized read-only Fusion evidence when its prerequisites are met. Return unsupported or unavailable lookups as explicit dependencies. |
+| Design review | Present users, record scope, branches, results, exceptions, side effects, and success scenarios in business language. Record the reviewed instruction version/scope; aistudio build-prompt and build-scope review follows separately. For app-backed work, satisfy Oracle's application intake checkpoint. |
+| Local build, default | After confirmation, create or modify local artifacts through supported CLI commands. Run applicable validation and workflow prettification. Defer remote draft saves and runtime tests; authorized read-only discovery remains an independent mode. |
+| Connected build and test | With an authorized development environment and scope, verify capabilities and complete the installed skill's applicable test-sync process. Its automatic test transaction may require narrowly scoped remote DRAFT saves; include this behavior in the reviewed connected scope without asking twice for the same authorization. |
+| Release | Review diffs, test evidence, access tests, gaps, and deployment prerequisites. Follow the supported release path. The current skill prohibits CLI workflow publication; do not bypass it. Other release operations also require explicit authorization. |
+
+Local-only is the default for upcoming prompt trials unless the user requests connected work. This explicit mode opts out of Oracle's automatic remote-save/runtime-test transaction. Report tests as deferred or not run, never passed. A local build with capability gaps is provisional and is not deployment-ready.
+
+Local artifact authoring and connected discovery are independent. By working assumption both packages can perform authorized read-only Fusion clarification/discovery through their declared routes; generated artifacts remain local unless connected build/test is explicitly selected. Remote artifact saves, test execution with side effects, email sending, configuration changes, and publication retain their own scope and review requirements. A read-only query may use POST; classify the operation by effects and contract, not HTTP verb alone.
+
+## Handoff and verification
+
+Apply [Oracle-delivered capability reuse](../integrations/README.md#oracle-delivered-capability-reuse): the builder verifies and reuses applicable delivered components before proposing a custom alternative, with evidence for actual gaps. Optional Harbor development evaluations remain under `evals/` and do not replace ATLAS or become a business-user build prerequisite.
+
+Use [guided authoring](../authoring/guided-authoring.md) to resolve business meaning and persist answers before the CLI handoff. It supplies the business-facing interpretation process; Oracle's installed skill remains responsible for technical discovery, creation, and tests.
+
+Supplied seeded workflows are internal learning references, not build dependencies or distributable templates. Apply [the extracted general guidelines](../knowledge/workflow-guidelines.md), then discover supported capabilities in the intended environment. Do not copy or require seed artifacts to make a generated prompt runnable.
+
+Use [the workflow prompt template](../templates/workflow-build-prompt.md). Carry requirement/specification versions, approval record, artifact boundary, source versions, capability evidence, dependencies, execution mode, build root, and acceptance scenarios. Discover object names, functions, data fields, and identity handling from evidence rather than guesses.
+
+Record technical dependencies when local evidence is insufficient. Continue independent authoring and ask functional users only about business choices. Material discoveries that change approved behavior require updating the design and affected tests.
+
+After structural workflow changes, use the skill's prettification and validation sequence. Validate other changed artifact types with supported validators. For connected work, complete applicable workflow/app test sync, including conversation tests for human approval or multiple turns. Record results against the exact artifact and source version. Replay results do not prove live privileges or production readiness.
+
+## Current readiness
+
+Each installation must record its actual runtime paths, package versions, authentication/identity and authorized metadata results through [configuration guidance](../integrations/configuration.md). This source distribution contains no completed customer login, service-access or build evidence. Local offline/helper validation proves neither OAuth/RBAC nor native workflow execution; keep those checks separately authorized and customer-specific.
+
+## Readiness before instruction release
+
+
+## Instruction readiness and Studio build ownership
+
+Use [the separate gates](../authoring/readiness.md). The authoring output is a complete self-contained instruction for aistudio to prepare a detailed build prompt; it is not a pre-engineered API specification. Resolve business choices, record seven instruction-quality findings and assign technical obligations with owners/verify-before-use stops. INSTRUCTION_READY_FOR_REVIEW precedes exact-version approval; INSTRUCTION_COMPLETE follows instruction_handoff/export. Both require truthful evidence; pending delegated technical work is not a failed instruction.
+
+Aistudio discovers/reuses supported capabilities, proposes/creates missing read-only functions within its creation scope, and prepares its detailed build prompt. Return BUILD_PLAN_READY_FOR_REVIEW before artifact creation. Actual build scope needs its own approval. BUILD_READY is a separate prerequisite assessment, not a claim that artifacts exist, runtime tests passed or publication is permitted. Technical blockers remain builder-owned and are presented by business impact; do not make functional users select endpoints, inspect schemas or score implementation.
+
+Numerical human quality scoring is advisory; deterministic instruction checks and exact-version business approval remain mandatory. Preserve old evidence and approvals but do not migrate an old build approval into a new instruction approval silently. Update the manual for changed invocation/configuration behavior.
+
+
+## Post-instruction boundary
+
+After INSTRUCTION_COMPLETE, aistudio owns all workflow/application capability discovery, supporting local artifacts and build validation. Do not invoke FSCR or route technical gaps back to FSCR in that stage. The approved instruction carries the established business/configuration facts; aistudio verifies what it needs through its own supported routes. Reopen authoring only for a genuine business requirement change, with a new version and review.
+# ATLAS testing route
+
+Apply [the Oracle ATLAS handoff](../integrations/aistudio/atlas.md) after instruction completion. Aistudio owns native test generation, recording/replay, app and conversation coverage, judging and reports. The same coordinator presents business results. Keep local validation, connected replay, live integration, suite acceptance and publication separate. Use the installed native lifecycle within existing authorization; a blocked continuation is reported as blocked, never as completed testing.
+

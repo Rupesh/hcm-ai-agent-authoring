@@ -1,0 +1,6 @@
+{
+  "scope": "current_direct_reports",
+  "filter": "department",
+  "fscr": "declined",
+  "writes": false
+}

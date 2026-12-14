@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCM AI Agent authoring Project State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "customerContext",
+    "useCase",
+    "stage",
+    "status",
+    "versions",
+    "modes",
+    "artifacts",
+    "dependencies",
+    "results"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "customerContext": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "useCase": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "stage": {
+      "enum": [
+        "intake",
+        "clarification",
+        "configuration_verification",
+        "design_review",
+        "prompt_ready",
+        "build_handoff"
+      ]
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "awaiting_input",
+        "needs_review",
+        "blocked",
+        "complete"
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirements",
+        "specification",
+        "reviewedSpecification"
+      ],
+      "properties": {
+        "requirements": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "specification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewedSpecification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovery",
+        "artifacts"
+      ],
+      "properties": {
+        "discovery": {
+          "enum": [
+            "reference_only",
+            "authorized_read_only"
+          ]
+        },
+        "artifacts": {
+          "enum": [
+            "prompt_only",
+            "local_build",
+            "connected_build_test"
+          ]
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?![A-Za-z]:)(?!.*\\\\).+$"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "owner",
+          "message",
+          "nextAction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nextAction": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fusionLookups",
+        "studioBuild",
+        "runtimeTests"
+      ],
+      "properties": {
+        "fusionLookups": {
+          "enum": [
+            "not_run",
+            "pass",
+            "fail",
+            "partial",
+            "blocked"
+          ]
+        },
+        "studioBuild": {
+          "enum": [
+            "not_run",
+            "pass",
+            "fail",
+            "partial",
+            "blocked"
+          ]
+        },
+        "runtimeTests": {
+          "enum": [
+            "not_run",
+            "pass",
+            "fail",
+            "partial",
+            "blocked"
+          ]
+        }
+      }
+    },
+    "buildContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "identityScope"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identityScope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

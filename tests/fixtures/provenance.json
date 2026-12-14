@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "classification": "synthetic_verifier_fixtures_not_runtime_or_new_semantic_evidence",
+  "bytesPreserved": true,
+  "files": {
+    "app-comparison/expected.json": "2b927e68b5f81220235486f903b6592d793bb0add66019f59ed74ca2994289f5",
+    "app-comparison/inputs/T11.json": "21aae540c0979f5433e48ef09fc75cc3ea3c173b165f5d5e36f6bc2dcae41f57",
+    "app-comparison/inputs/T27.json": "799bc417ba0877f12fa83b9b1b34a9a4d0d335f2044badb8baa9e2ab47f59967",
+    "app-comparison/inputs/T43.json": "43fc8e3709c10ddf5484b352dde31574fe61a41a195776e79bb9d1a546ba089f",
+    "app-comparison/output-manifest.json": "67ad1b6695ccd9a512ead5264052c1f5a7afa2fcc3c7dcddaf417ed4043efa94",
+    "app-comparison/outputs/T11.json": "bc6ab1384db76e88dd4f2d33da6b82bd5db368307598967563675608c6c83c10",
+    "app-comparison/outputs/T27.json": "95792e6b5f11d537e2412f778c846a57e8718b34c05a834a6ca4ae82e11d2701",
+    "app-comparison/outputs/T43.json": "3b87fd84165e32fc566007a9b165cbcade574c639a3144d1bc018b0ff8ce580d",
+    "app-comparison/packets/author.md": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+    "app-comparison/pretrial-manifest.json": "2721f5142b59ff581a43ee5eec1995d3c9f30d7774699f85699d502613a9261b",
+    "app-comparison/review-cases/T105.json": "91747dba9951fb3411c0df169ebc525ba582005410fb8f852820c2dd2c49e4de",
+    "app-comparison/review-cases/T118.json": "665160f42e4eb65f4ff2e34bbcdf54b6ae98a5464ac8df841974083334ecfaa2",
+    "app-comparison/review-cases/T58.json": "9845f83e90e02b3c1d7f05ca018a18fa5bda0398c05c712a0b44800dc3a84370",
+    "app-comparison/review-cases/T61.json": "f0242f3a5061892959cf96c953a5a3bfb8e65154521f1fea60df35013c1dd9d5",
+    "app-comparison/review-cases/T62.json": "ac1b4b769e46e008c10020877825257c8f5d2bfdb71bb68a10b8ecf6c1c053b2",
+    "app-comparison/review-cases/T64.json": "f23d4245f362c640d41b53f57144649ee8d6427cd8e8ca01d192f37c048fb380",
+    "app-comparison/review-cases/T72.json": "e4c5e3dd1aead132e25bd31f8d6c589e4bc078c8b18520928842f280890f4135",
+    "app-comparison/review-cases/T83.json": "4e25033af55b01163d81f1b77aaec724f6aa31055bdb6e3ece6d35977b223c2b",
+    "app-comparison/review-cases/T91.json": "5cd13a15c4b0fe7c9d9ba56948c3af4520c20a4341ffec88323cfa56a2e1eee6",
+    "app-comparison/review-cases/T96.json": "2a8d63c523ae993d90565a97c3dcb95c1bc1b357318f831cb1bbccb13412fdde",
+    "app-comparison/semantic-review.json": "3f01d3a626e19488c99dd54cbce0798278dc86b3d75631284c1ba3eee737a540",
+    "experience-comparison/fixtures.json": "01b76ba70062e71e6387601719f085a5b5fe6cda135d1434864fbdf1bfd93ee9",
+    "experience-comparison/responses.json": "ced5f45e996caad809fa21465ac5855589ec0609c6889f546f308a42e08cceba"
+  }
+}

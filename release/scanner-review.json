@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "exact synthetic/exclusion controls only; no secret waiver or publication approval",
+  "reviews": [
+    {
+      "id": "SR-001",
+      "target": "release/audit.py",
+      "line": 99,
+      "lineSha256": "8cfb2fcfc3d003e45020da1634e7995b3a8a26b2a4da4f7d0cea60b85b049268",
+      "classification": "Excluded historical-folder policy literal, not a data dependency.",
+      "reviewerKind": "coordinator source inspection",
+      "statement": "SR-001 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
+    },
+    {
+      "id": "SR-002",
+      "target": "tests/test_release_audit.py",
+      "line": 53,
+      "lineSha256": "0283325078614b957ae58b29336658fc841f7658f8a5ea6bcabe071f50968a59",
+      "classification": "Synthetic negative control exercising exclusion or content detection, not a historical-file read.",
+      "reviewerKind": "coordinator source inspection",
+      "statement": "SR-002 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
+    },
+    {
+      "id": "SR-003",
+      "target": "tests/test_release_audit.py",
+      "line": 75,
+      "lineSha256": "25c82411244ec28523d1b8abe9b52d442365bc842b522c8f71cabaa64e00d28c",
+      "classification": "Synthetic negative control exercising exclusion or content detection, not a historical-file read.",
+      "reviewerKind": "coordinator source inspection",
+      "statement": "SR-003 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
+    }
+  ]
+}

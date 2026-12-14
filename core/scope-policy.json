@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1.0",
+  "deploymentId": "baseline-locked",
+  "version": 1,
+  "allowedDomains": ["fusion_hcm"]
+}

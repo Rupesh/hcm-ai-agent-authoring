@@ -1,0 +1,1056 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Instruction and build readiness manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "features",
+    "versions",
+    "checks",
+    "review",
+    "instructionContract",
+    "buildReview",
+    "artifactProfile",
+    "builderRoute",
+    "separationOfDuties",
+    "scope"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "features": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "employee_data",
+          "absence_metric",
+          "notifications",
+          "autonomous_outcomes"
+        ]
+      }
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirements",
+        "specification"
+      ],
+      "properties": {
+        "requirements": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "specification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "absence_contract_and_paging",
+          "acceptance_coverage",
+          "duration_and_continuity",
+          "email_configuration",
+          "email_content",
+          "episode_and_overlap",
+          "exceptions_and_guardrails",
+          "membership_and_assignments",
+          "metric_definition",
+          "no_records_and_retry",
+          "population_binding",
+          "recipient_and_grouping",
+          "recipient_authority",
+          "role_grants",
+          "scope_and_actions",
+          "transport_and_capabilities",
+          "window_and_timezone",
+          "interaction_design",
+          "application_capabilities",
+          "conversion_outcomes",
+          "conversion_execution",
+          "report_outcomes",
+          "report_data_binding",
+          "exchange_outcomes",
+          "integration_transport",
+          "application_accuracy",
+          "application_resilience",
+          "application_acceptance",
+          "outcome_goal_and_completion",
+          "outcome_evidence_and_grounding",
+          "outcome_autonomy_and_approvals",
+          "outcome_blockers_and_recovery",
+          "outcome_acceptance",
+          "outcome_native_bindings",
+          "outcome_native_test_coverage",
+          "application_native_test_contract"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "owner",
+          "finding",
+          "evidenceLevel",
+          "evidence",
+          "nextAction"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "resolved",
+              "verified"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "finding": {
+            "type": "string"
+          },
+          "evidenceLevel": {
+            "enum": [
+              "unknown",
+              "proposal",
+              "metadata_only",
+              "decision",
+              "contract_and_setup",
+              "runtime"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nextAction": {
+            "type": "string"
+          },
+          "instructionDisposition": {
+            "const": "builder_stage"
+          },
+          "stopRule": {
+            "const": "verify_before_use"
+          },
+          "handoffEvidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "string"
+        },
+        "specification": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "instructionScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjectDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewerRole": {
+          "const": "business_owner"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "reviewer",
+              "reviewerRole",
+              "date",
+              "requirements",
+              "specification",
+              "instructionScope",
+              "subjectDigest",
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "buildReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "string"
+        },
+        "specification": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "buildScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjectDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewerRole": {
+          "const": "technical_reviewer"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "reviewer",
+              "reviewerRole",
+              "date",
+              "requirements",
+              "specification",
+              "buildScope",
+              "subjectDigest",
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "instructionContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyVersion",
+        "subjects",
+        "checks",
+        "reviewEvidence",
+        "knownUnsupportedRequirements",
+        "casePlan",
+        "subjectRoles"
+      ],
+      "properties": {
+        "policyVersion": {
+          "const": "instruction-quality-1.0"
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "business_clarity",
+            "decision_consistency",
+            "requirement_coverage",
+            "acceptance_outcomes",
+            "builder_handoff",
+            "execution_boundaries",
+            "self_contained"
+          ],
+          "properties": {
+            "business_clarity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "decision_consistency": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "requirement_coverage": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "acceptance_outcomes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "builder_handoff": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "execution_boundaries": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "self_contained": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "finding",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "fail"
+                  ]
+                },
+                "finding": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "reviewEvidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knownUnsupportedRequirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "casePlan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "subjectRoles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requirements",
+            "workflow-spec",
+            "build-prompt",
+            "acceptance-tests",
+            "business-review",
+            "builder-obligations"
+          ],
+          "properties": {
+            "requirements": {
+              "type": "string",
+              "minLength": 1
+            },
+            "workflow-spec": {
+              "type": "string",
+              "minLength": 1
+            },
+            "build-prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "acceptance-tests": {
+              "type": "string",
+              "minLength": 1
+            },
+            "business-review": {
+              "type": "string",
+              "minLength": 1
+            },
+            "builder-obligations": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "experienceContract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "assertionChecks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policyVersion"
+          ],
+          "properties": {
+            "policyVersion": {
+              "const": "app-assertion-checks-1.0"
+            }
+          }
+        },
+        "documentChecks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policyVersion"
+          ],
+          "properties": {
+            "policyVersion": {
+              "const": "workflow-document-checks-1.0"
+            }
+          }
+        },
+        "workflowRubric": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "appRubric": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "artifactProfile": {
+      "enum": [
+        "workflow",
+        "agentic_application",
+        "data_conversion",
+        "reporting",
+        "integration"
+      ]
+    },
+    "builderRoute": {
+      "enum": [
+        "aistudio",
+        "domain_builder"
+      ]
+    },
+    "separationOfDuties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requireDistinctApprovers"
+      ],
+      "properties": {
+        "requireDistinctApprovers": {
+          "type": "boolean"
+        }
+      }
+    },
+    "buildContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyVersion",
+        "plan",
+        "subjects",
+        "technicalEvidence",
+        "toolVersions",
+        "reviewEvidence"
+      ],
+      "properties": {
+        "policyVersion": {
+          "const": "build-review-1.0"
+        },
+        "plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "technicalEvidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "toolVersions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reviewEvidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "appRubric": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "purpose",
+        "policySha256",
+        "evidence"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "pattern": "^fusion_[a-z][a-z0-9_]*$"
+        },
+        "purpose": {
+          "enum": [
+            "agent_authoring",
+            "framework_support"
+          ]
+        },
+        "policySha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "businessRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "buildReview": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "buildReview"
+        ]
+      },
+      "then": {
+        "required": [
+          "buildContract"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifactProfile": {
+            "const": "agentic_application"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "instructionContract": {
+            "required": [
+              "experienceContract"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "features": {
+            "contains": {
+              "const": "autonomous_outcomes"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifactProfile": {
+            "const": "agentic_application"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifactProfile": {
+            "const": "workflow"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "instructionContract": {
+            "required": [
+              "workflowRubric"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "instructionContract": {
+            "not": {
+              "required": [
+                "workflowRubric"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifactProfile": {
+            "const": "agentic_application"
+          },
+          "features": {
+            "not": {
+              "contains": {
+                "const": "autonomous_outcomes"
+              }
+            }
+          }
+        },
+        "required": [
+          "artifactProfile",
+          "features"
+        ]
+      },
+      "then": {
+        "properties": {
+          "instructionContract": {
+            "required": [
+              "appRubric"
+            ]
+          },
+          "buildContract": {
+            "required": [
+              "appRubric"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "instructionContract": {
+            "not": {
+              "required": [
+                "appRubric"
+              ]
+            }
+          },
+          "buildContract": {
+            "not": {
+              "required": [
+                "appRubric"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifactProfile": {
+            "enum": [
+              "workflow",
+              "agentic_application"
+            ]
+          }
+        },
+        "required": [
+          "artifactProfile"
+        ]
+      },
+      "then": {
+        "required": [
+          "businessRules"
+        ]
+      }
+    }
+  ]
+}

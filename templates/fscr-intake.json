@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "offer": {
+    "status": "not_offered",
+    "examples": [],
+    "evidence": null
+  },
+  "choice": {
+    "status": "pending",
+    "evidence": null
+  },
+  "use": {
+    "referenceConsulted": false,
+    "connectedChecks": 0
+  },
+  "checks": []
+}

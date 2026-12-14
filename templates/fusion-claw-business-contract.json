@@ -1,0 +1,210 @@
+{
+  "acceptance": [
+    {
+      "id": "case_dependency_failure",
+      "kind": "dependency_failure",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_empty_result",
+      "kind": "empty_result",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_missing_information",
+      "kind": "missing_information",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_partial_result",
+      "kind": "partial_result",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_recovery",
+      "kind": "recovery",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_scope_or_access_boundary",
+      "kind": "scope_or_access_boundary",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_successful_request",
+      "kind": "successful_request",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_unsupported_goal",
+      "kind": "unsupported_goal",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_insufficient_evidence",
+      "kind": "insufficient_evidence",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_autonomy_boundary",
+      "kind": "autonomy_boundary",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    },
+    {
+      "id": "case_cancel_resume",
+      "kind": "cancel_resume",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "<resolve business decision>",
+      "expected": [
+        "<resolve business decision>"
+      ]
+    }
+  ],
+  "accuracy": {
+    "calculation_rules": "<resolve business decision>",
+    "critical_facts": [
+      {
+        "id": "fact_one",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "text": "<resolve business decision>"
+      }
+    ],
+    "missing_values": "<resolve business decision>",
+    "population_for_totals": "<resolve business decision>"
+  },
+  "actions": [],
+  "audience": "<resolve business decision>",
+  "communications": {
+    "confirmation": "<resolve business decision>",
+    "mode": "none",
+    "recipients": "<resolve business decision>",
+    "recovery": "<resolve business decision>"
+  },
+  "first_load": "<resolve business decision>",
+  "kind": "fusion_claw",
+  "launch_context": "<resolve business decision>",
+  "purpose": "<resolve business decision>",
+  "query_behavior": "<resolve business decision>",
+  "record_scope": "<resolve business decision>",
+  "resilience": {
+    "access_denied": "<resolve business decision>",
+    "completion": "<resolve business decision>",
+    "dependency_failure": "<resolve business decision>",
+    "duplicate_prevention": "<resolve business decision>",
+    "empty": "<resolve business decision>",
+    "interruption": "<resolve business decision>",
+    "partial": "<resolve business decision>",
+    "retry": "<resolve business decision>"
+  },
+  "schemaVersion": "1.0",
+  "views": [],
+  "outcome": {
+    "allowed_capabilities": [
+      {
+        "approval_policy": "<resolve business decision>",
+        "effect": "<choose read_only, write or notification>",
+        "id": "capability_one",
+        "policy_evidence": [
+          {
+            "path": "<resolve business decision>",
+            "sha256": "<resolve business decision>"
+          }
+        ],
+        "purpose": "<resolve business decision>"
+      }
+    ],
+    "blocker_handling": "<resolve business decision>",
+    "cancellation": "<resolve business decision>",
+    "completion_evidence": "<resolve business decision>",
+    "deliverables": [
+      "<resolve business decision>"
+    ],
+    "escalation": "<resolve business decision>",
+    "evidence_requirements": [
+      "<resolve business decision>"
+    ],
+    "goal": "<resolve business decision>",
+    "limits": "<resolve business decision>",
+    "mode": "<choose Research or Full Auto>",
+    "prohibited_actions": [
+      "<resolve business decision>"
+    ],
+    "resume": "<resolve business decision>",
+    "skills": [
+      {
+        "approach": "<resolve business decision>",
+        "blockers": "<resolve business decision>",
+        "completion": "<resolve business decision>",
+        "decision_rules": "<resolve business decision>",
+        "evidence": "<resolve business decision>",
+        "id": "task_one",
+        "purpose": "<resolve business decision>",
+        "validation": "<resolve business decision>"
+      }
+    ]
+  }
+}

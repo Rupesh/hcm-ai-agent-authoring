@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "2.0",
+  "features": [],
+  "versions": {
+    "requirements": null,
+    "specification": null
+  },
+  "checks": {
+    "scope_and_actions": {
+      "status": "pending",
+      "owner": "owner-needed",
+      "finding": "Not assessed",
+      "evidenceLevel": "unknown",
+      "evidence": [],
+      "nextAction": "Assess during intake; register applicable features before clearing this item."
+    },
+    "exceptions_and_guardrails": {
+      "status": "pending",
+      "owner": "owner-needed",
+      "finding": "Not assessed",
+      "evidenceLevel": "unknown",
+      "evidence": [],
+      "nextAction": "Assess during intake; register applicable features before clearing this item."
+    },
+    "acceptance_coverage": {
+      "status": "pending",
+      "owner": "owner-needed",
+      "finding": "Not assessed",
+      "evidenceLevel": "unknown",
+      "evidence": [],
+      "nextAction": "Assess during intake; register applicable features before clearing this item."
+    },
+    "transport_and_capabilities": {
+      "status": "pending",
+      "owner": "owner-needed",
+      "finding": "Not assessed",
+      "evidenceLevel": "unknown",
+      "evidence": [],
+      "nextAction": "Assess during intake; register applicable features before clearing this item.",
+      "instructionDisposition": "builder_stage",
+      "stopRule": "verify_before_use",
+      "handoffEvidence": [
+        "builder-obligations.md"
+      ]
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "buildReview": {
+    "status": "pending"
+  },
+  "instructionContract": {
+    "policyVersion": "instruction-quality-1.0",
+    "subjects": [],
+    "checks": {
+      "business_clarity": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      },
+      "decision_consistency": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      },
+      "requirement_coverage": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      },
+      "acceptance_outcomes": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      },
+      "builder_handoff": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      },
+      "execution_boundaries": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      },
+      "self_contained": {
+        "status": "pending",
+        "finding": "Not checked; review actual current instruction content.",
+        "evidence": [
+          "instruction-check.md"
+        ]
+      }
+    },
+    "reviewEvidence": "instruction-check.md",
+    "knownUnsupportedRequirements": [],
+    "casePlan": {
+      "path": "quality-cases.json",
+      "sha256": "ad18b02c86a30a385feabb1037301c203bfa0e566ea5736b8590b773b7a83f2f"
+    },
+    "subjectRoles": {
+      "requirements": "requirements.md",
+      "workflow-spec": "workflow-spec.md",
+      "build-prompt": "build-prompt.md",
+      "acceptance-tests": "acceptance-tests.md",
+      "business-review": "business-review.md",
+      "builder-obligations": "builder-obligations.md"
+    },
+    "documentChecks": {
+      "policyVersion": "workflow-document-checks-1.0"
+    },
+    "workflowRubric": {
+      "path": "workflow-rubric-review.json",
+      "sha256": "<actual reviewed record hash>"
+    }
+  },
+  "artifactProfile": "workflow",
+  "builderRoute": "aistudio",
+  "separationOfDuties": {
+    "requireDistinctApprovers": true
+  },
+  "scope": {
+    "domain": "fusion_hcm",
+    "purpose": "agent_authoring",
+    "policySha256": "<active policy hash after scope review>",
+    "evidence": [
+      "requirements.md"
+    ]
+  },
+  "businessRules": {
+    "path": "business-rule-confirmation.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

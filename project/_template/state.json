@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/project-state.schema.json",
+  "schemaVersion": "1.0",
+  "customerContext": "replace-customer-context",
+  "useCase": "replace-use-case",
+  "stage": "intake",
+  "status": "in_progress",
+  "versions": {
+    "requirements": null,
+    "specification": null,
+    "reviewedSpecification": null
+  },
+  "modes": {
+    "discovery": "authorized_read_only",
+    "artifacts": "prompt_only"
+  },
+  "artifacts": {
+    "readiness": "readiness.json",
+    "quality-review": "quality-review.json",
+    "requirements": "requirements.md",
+    "workflow-spec": "workflow-spec.md",
+    "build-prompt": "build-prompt.md",
+    "acceptance-tests": "acceptance-tests.md",
+    "business-review": "business-review.md",
+    "builder-obligations": "builder-obligations.md",
+    "instruction-check": "instruction-check.md"
+  },
+  "dependencies": [],
+  "results": {
+    "fusionLookups": "not_run",
+    "studioBuild": "not_run",
+    "runtimeTests": "not_run"
+  }
+}

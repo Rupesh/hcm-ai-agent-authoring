@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": "1.0",
+  "installationValidation": "pending",
+  "status": "draft_not_for_publication",
+  "scannerReviews": [
+    {
+      "target": "release/audit.py",
+      "rule": "historical-fixture-reference",
+      "line": 99,
+      "lineSha256": "8cfb2fcfc3d003e45020da1634e7995b3a8a26b2a4da4f7d0cea60b85b049268",
+      "reason": "Excluded historical-folder policy literal, not a data dependency.",
+      "evidence": {
+        "path": "release/scanner-review.json",
+        "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+        "quote": "SR-001 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
+      }
+    },
+    {
+      "target": "tests/test_release_audit.py",
+      "rule": "historical-fixture-reference",
+      "line": 53,
+      "lineSha256": "0283325078614b957ae58b29336658fc841f7658f8a5ea6bcabe071f50968a59",
+      "reason": "Synthetic negative control exercising exclusion or content detection, not a historical-file read.",
+      "evidence": {
+        "path": "release/scanner-review.json",
+        "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+        "quote": "SR-002 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
+      }
+    },
+    {
+      "target": "tests/test_release_audit.py",
+      "rule": "historical-fixture-reference",
+      "line": 75,
+      "lineSha256": "25c82411244ec28523d1b8abe9b52d442365bc842b522c8f71cabaa64e00d28c",
+      "reason": "Synthetic negative control exercising exclusion or content detection, not a historical-file read.",
+      "evidence": {
+        "path": "release/scanner-review.json",
+        "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+        "quote": "SR-003 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
+      }
+    }
+  ],
+  "contentReview": "pending",
+  "expectedOfflineTests": 550,
+  "copyright": "2026 HCM AI Agent authoring contributors",
+  "candidateValidation": "pending",
+  "license": "MIT",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
+  "repository": null,
+  "publicationApproval": "not_granted",
+  "provenanceReview": "pending",
+  "files": [
+    {
+      "source": ".gitattributes",
+      "target": ".gitattributes",
+      "sha256": "e0b05e6fcc31de82add3618dabc276387cafa42a376ca44bcb86c239a0ca5260",
+      "component": "entry"
+    },
+    {
+      "source": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "target": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "09503cc378881668b7832036f98aa442dcbad0a399e3b652649a38bb6a595bf9",
+      "component": ".github"
+    },
+    {
+      "source": ".github/PULL_REQUEST_TEMPLATE.md",
+      "target": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "c7e507fafdc8459382b7df304e6c1f14108c9061ed25a226b9bc82c2f8d46fad",
+      "component": ".github"
+    },
+    {
+      "source": ".gitignore",
+      "target": ".gitignore",
+      "sha256": "d6c278114ae6acfed6eb14ee78c22839418d425fe18376b82dbe98fe90800d47",
+      "component": "entry"
+    },
+    {
+      "source": "AGENTS.md",
+      "target": "AGENTS.md",
+      "sha256": "d22fe7d6383ff5c8b0ab60ff771b09e1a8f6fd8e8d4cdd2a5e0cc619c615884b",
+      "component": "entry"
+    },
+    {
+      "source": "CHANGELOG.md",
+      "target": "CHANGELOG.md",
+      "sha256": "2b4fb1b8aea9b81a69c7b07f92b43b4d0a4979f6fb731fc68421c2caac2dcb5f",
+      "component": "entry"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "target": "CONTRIBUTING.md",
+      "sha256": "d35e2cca9df6d0569af81542440708229887222a0922588405b6102ca5bddd56",
+      "component": "entry"
+    },
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "sha256": "69660ab68a3cf49c945f6a862101f71ff168353b0842e3d76be230bf48098819",
+      "component": "entry"
+    },
+    {
+      "source": "PROJECT_BRIEF.md",
+      "target": "PROJECT_BRIEF.md",
+      "sha256": "88bdbda3fbe1ab568e98edcbdc53ea1d2f064fcecc2c16dd8df39bd8a86159dd",
+      "component": "entry"
+    },
+    {
+      "source": "README.md",
+      "target": "README.md",
+      "sha256": "1fc5e04db6a8e3f0f9495d8cee669595369899eee6ea2375c4793364bd97a5fa",
+      "component": "entry"
+    },
+    {
+      "source": "SECURITY.md",
+      "target": "SECURITY.md",
+      "sha256": "1a3c9288f35022e8b59ca14f97427b23c3702356cf58988cc98d69252b970aa5",
+      "component": "entry"
+    },
+    {
+      "source": "SOUL.md",
+      "target": "SOUL.md",
+      "sha256": "9e5b00e34eb26915c7cf122e40836a691559c14fbfaf8ce18f2573ede2c351c8",
+      "component": "entry"
+    },
+    {
+      "source": "SUPPORT.md",
+      "target": "SUPPORT.md",
+      "sha256": "cf7b18b35e7e75e40d5c269b9555b986c1d17d743b3a384a5ef8605d19566780",
+      "component": "entry"
+    },
+    {
+      "source": "THIRD_PARTY_NOTICES.md",
+      "target": "THIRD_PARTY_NOTICES.md",
+      "sha256": "288b2780759bf474812b674b45f7745d0aff5c58e888ead020a9019650776a3d",
+      "component": "entry"
+    },
+    {
+      "source": "authoring/README.md",
+      "target": "authoring/README.md",
+      "sha256": "408246c11c1d9dabd7791689260fceb90c0eef755d3e690dea048173716e813a",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/agentic-app-rubric.md",
+      "target": "authoring/agentic-app-rubric.md",
+      "sha256": "acf75d8e6fc2aa45740db5c984b08f7611a72af7f70cb09091984e0d7057407b",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/build-plan-assurance.md",
+      "target": "authoring/build-plan-assurance.md",
+      "sha256": "00b43319c25cebce5fed6fd3ee44aec13d64a281ff42803865041ec1924125f7",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/business-rule-confirmation.md",
+      "target": "authoring/business-rule-confirmation.md",
+      "sha256": "06ce574ee5ef24bbe6fe388abf094637a6494cd0d28b5fa6ab584653906cdcab",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/experience-authoring.md",
+      "target": "authoring/experience-authoring.md",
+      "sha256": "d170caf9a8a2e9dcc1d491ca3360732f0d985ac090ea585376ea72a6decd8e31",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/fscr-configuration-checkpoint.md",
+      "target": "authoring/fscr-configuration-checkpoint.md",
+      "sha256": "48dd77b9c41902c79e77622a9691500df8f87e27604a711569a5f1d8836660dd",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/guided-authoring.md",
+      "target": "authoring/guided-authoring.md",
+      "sha256": "72771a440299403dcf889887c988f512efe4c72d2df405700d0ee994788835b3",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/lifecycle.md",
+      "target": "authoring/lifecycle.md",
+      "sha256": "57a12d01501f3ce0c84540ef33c5af0aedfb6b67facbdb1a8ce371a833d2c10f",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/prompt-efficiency.md",
+      "target": "authoring/prompt-efficiency.md",
+      "sha256": "1a88ece4eb143f25d03505986c005f0b866c19d0cf7b484f0411f5d8c5ef1449",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/readiness.md",
+      "target": "authoring/readiness.md",
+      "sha256": "d44935a3ebb51c5a33fc966c3b9e1eca5832f1329531fa15f8ff055925d2757a",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/scope-control.md",
+      "target": "authoring/scope-control.md",
+      "sha256": "d4e61c059a5a44afe4b2287b5328aa444e1919aa3c37198a0aa7a897d1fb7b39",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/workflow-instruction-rubric.md",
+      "target": "authoring/workflow-instruction-rubric.md",
+      "sha256": "bc1126dba3c466404efb1553a7b23a729ced05bfbca44f3b990883cb58f91bcc",
+      "component": "authoring"
+    },
+    {
+      "source": "core/README.md",
+      "target": "core/README.md",
+      "sha256": "2946a0ab748fda122764b16c069d83b19e998c2064ae75241cda6d72382bc7a3",
+      "component": "core"
+    },
+    {
+      "source": "core/app-rubric.json",
+      "target": "core/app-rubric.json",
+      "sha256": "0955e3c041ac55c199979a21e58dfb81639b6782b40d6770f94411eebf0c272d",
+      "component": "core"
+    },
+    {
+      "source": "core/app_assertions.py",
+      "target": "core/app_assertions.py",
+      "sha256": "806de15072be39e53c2db3ba062b27b746c3338669b5a430ff1724aa348628d8",
+      "component": "core"
+    },
+    {
+      "source": "core/app_rubric.py",
+      "target": "core/app_rubric.py",
+      "sha256": "9d087f0b561824ac86d07727ee2645d602cdbdcf305b2f49b518a356c839f6c9",
+      "component": "core"
+    },
+    {
+      "source": "core/artifact-profiles.json",
+      "target": "core/artifact-profiles.json",
+      "sha256": "6c2e705afec24592786882730cdd64b48192c7295c8f5e05780f39d7e36d51fa",
+      "component": "core"
+    },
+    {
+      "source": "core/atlas_effects.py",
+      "target": "core/atlas_effects.py",
+      "sha256": "04de054d3ca341c07b4a863b6a1caefd16a40b9e5d96afe4caff37f4d95472e5",
+      "component": "core"
+    },
+    {
+      "source": "core/auth/README.md",
+      "target": "core/auth/README.md",
+      "sha256": "8f29fe850c8b8d5809b73fc03e299159b5236f4b6bf1bbd97896d0d442d76568",
+      "component": "core"
+    },
+    {
+      "source": "core/auth/aistudio/env.properties.example",
+      "target": "core/auth/aistudio/env.properties.example",
+      "sha256": "dd8cbc151425cfe4d2c27ba9303c7064703c6e10702ebabe5724a18894296d86",
+      "component": "core"
+    },
+    {
+      "source": "core/auth/fscr/fusionEnv.properties.example",
+      "target": "core/auth/fscr/fusionEnv.properties.example",
+      "sha256": "3b9e0e5da106b9d50add6425db4360aa2a2a3cbb09d977bdd5f74afcc258a055",
+      "component": "core"
+    },
+    {
+      "source": "core/builder_controls.py",
+      "target": "core/builder_controls.py",
+      "sha256": "793e2a37a7e2e895ad60a81172c5b0c35e8086f7c7e733e0dc949aaa6aba6798",
+      "component": "core"
+    },
+    {
+      "source": "core/builder_investigation.py",
+      "target": "core/builder_investigation.py",
+      "sha256": "2d331e52fffc3cd12d728fea35d30fb11f686787a295413d6dc66a52f584136c",
+      "component": "core"
+    },
+    {
+      "source": "core/business_rules.py",
+      "target": "core/business_rules.py",
+      "sha256": "586ce60ee0235c52f1c86ad61aa4fe093b9be59072a0928d8531f246ff9227a0",
+      "component": "core"
+    },
+    {
+      "source": "core/experience.py",
+      "target": "core/experience.py",
+      "sha256": "87aa9a587eed21a51856e32e7354c67c578750c7c6fc961ed86ce68128e857af",
+      "component": "core"
+    },
+    {
+      "source": "core/fscr_intake.py",
+      "target": "core/fscr_intake.py",
+      "sha256": "616f48fa5947a88e903798840191e1ece90b02f2fe079dd2c3d3346540441307",
+      "component": "core"
+    },
+    {
+      "source": "core/native_outcomes.py",
+      "target": "core/native_outcomes.py",
+      "sha256": "41c2b00c966f724a4f1966a954f7186205d8ec4c62bfa170d72b7a7020c35f58",
+      "component": "core"
+    },
+    {
+      "source": "core/quality.py",
+      "target": "core/quality.py",
+      "sha256": "4ab7de7846f5667cc3eff572f878433c7fa25af75f7687fcf13992746add9e6d",
+      "component": "core"
+    },
+    {
+      "source": "core/readiness.py",
+      "target": "core/readiness.py",
+      "sha256": "3ef183653b3d362bbf429070d20f8409c0bd48abc01dde6a543a0295f09cfc72",
+      "component": "core"
+    },
+    {
+      "source": "core/scope-policy.json",
+      "target": "core/scope-policy.json",
+      "sha256": "f7084871e98e145838fe2169885e77787b12e4482417ff14d7f85c7d59b93a8b",
+      "component": "core"
+    },
+    {
+      "source": "core/scope_policy.py",
+      "target": "core/scope_policy.py",
+      "sha256": "e6d213057f4c80fbbc2757cf41abb583d9cabf003fd78256e099c9b9c3cc69d2",
+      "component": "core"
+    },
+    {
+      "source": "core/workflow-rubric.json",
+      "target": "core/workflow-rubric.json",
+      "sha256": "7802b4ed27aaf05b64063b30933a4cf23145132ed330b99189a9aebd009b72f4",
+      "component": "core"
+    },
+    {
+      "source": "core/workflow_documents.py",
+      "target": "core/workflow_documents.py",
+      "sha256": "e7bae854ab964d20b0153bd12c498f76964e854b06cb55c2aaf31cfcfe43a45c",
+      "component": "core"
+    },
+    {
+      "source": "core/workflow_rubric.py",
+      "target": "core/workflow_rubric.py",
+      "sha256": "c2bc553bc68b1152dd8c10d1ed755a24888001a7b173489d674f9a82cad4d30e",
+      "component": "core"
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "docs/architecture.md",
+      "sha256": "814f1d3c04f8760dc3d84614c8e3d0f7e349d1ed35e98dfa1a13654644bb16b5",
+      "component": "docs"
+    },
+    {
+      "source": "docs/build-route.md",
+      "target": "docs/build-route.md",
+      "sha256": "67ab9ac135eb5a3fd9ccaa6603d77f6489211acf67083e331066f6fd3ab932f8",
+      "component": "docs"
+    },
+    {
+      "source": "docs/configuration-user-manual.md",
+      "target": "docs/configuration-user-manual.md",
+      "sha256": "c23e638494574075d134627282493e88267d4e801f9481e1c159c658726ee8c5",
+      "component": "docs"
+    },
+    {
+      "source": "docs/decisions/evaluation-tool-boundary.md",
+      "target": "docs/decisions/evaluation-tool-boundary.md",
+      "sha256": "a6a9040e69e9c73cf1d8ed0599046c4599b61b1995a19d0abeaf8c42130c5472",
+      "component": "docs"
+    },
+    {
+      "source": "docs/decisions/instruction-build-boundary.md",
+      "target": "docs/decisions/instruction-build-boundary.md",
+      "sha256": "a4b479da356a7996bd270d04f10b3ffc9c20ba0372714e1ee593a6460ebeefd9",
+      "component": "docs"
+    },
+    {
+      "source": "docs/decisions/selective-agent-collaboration.md",
+      "target": "docs/decisions/selective-agent-collaboration.md",
+      "sha256": "d14d9e2a40d82d9acb815f2203dbb6a54a6da1ee7d73fd74208cd5d8728c1479",
+      "component": "docs"
+    },
+    {
+      "source": "docs/langfuse-enhancement-reference.md",
+      "target": "docs/langfuse-enhancement-reference.md",
+      "sha256": "b2bde4f1a21a70505cad7521ee590c4287b9859d8c382ca1dafd6d7ce8cba5bf",
+      "component": "docs"
+    },
+    {
+      "source": "docs/production-readiness.md",
+      "target": "docs/production-readiness.md",
+      "sha256": "c046a2d42629f79c1d4cbfc958d7fffa6360656d181f356c77e724bf41f80c95",
+      "component": "docs"
+    },
+    {
+      "source": "docs/project-brief.md",
+      "target": "docs/project-brief.md",
+      "sha256": "0eeaff046458d38f7f400bf1f2aa83080e14590b2676b442ca568038550b4262",
+      "component": "docs"
+    },
+    {
+      "source": "docs/three-path-authoring-plan.md",
+      "target": "docs/three-path-authoring-plan.md",
+      "sha256": "6463c04fb5ac9c2d0a62313982eaa42a40949e25dc794f950c22a15833a3f713",
+      "component": "docs"
+    },
+    {
+      "source": "docs/user-experience.md",
+      "target": "docs/user-experience.md",
+      "sha256": "7969640d128a4dd49bae11f216d30d7560fbcf5d987227d898624e9f9a995566",
+      "component": "docs"
+    },
+    {
+      "source": "evals/README.md",
+      "target": "evals/README.md",
+      "sha256": "992d4ae8c1621385d5128be44608a63b8c18e68bf5d0a5c71c52fbae9385f0f0",
+      "component": "evals"
+    },
+    {
+      "source": "evals/agentic-app-rubric-scenarios.md",
+      "target": "evals/agentic-app-rubric-scenarios.md",
+      "sha256": "5feeeb2de16f64a2630acfd28f9bdcb0629bf2d12d74594e15b997946dd381cb",
+      "component": "evals"
+    },
+    {
+      "source": "evals/build-plan-assurance-scenarios.md",
+      "target": "evals/build-plan-assurance-scenarios.md",
+      "sha256": "d61cf1f4bfb6874d8aa76610b8ee3736df37e6fa8a267c071496251ac3e9ec5a",
+      "component": "evals"
+    },
+    {
+      "source": "evals/business-rule-confirmation-scenarios.md",
+      "target": "evals/business-rule-confirmation-scenarios.md",
+      "sha256": "8b850bb71d148673b580b7c7475fa00ecfbc72939476868fcdc85777ca3cf0c7",
+      "component": "evals"
+    },
+    {
+      "source": "evals/dataset-governance.md",
+      "target": "evals/dataset-governance.md",
+      "sha256": "8676b95b4dbf542555d8265204005ddf742bb68330b0d8e823625e1efeb59ea0",
+      "component": "evals"
+    },
+    {
+      "source": "evals/datasets.json",
+      "target": "evals/datasets.json",
+      "sha256": "01ef22155021508ebe2aebc0c5be6abd659a5e6c68e20fc0a278fac1d22a6b2f",
+      "component": "evals"
+    },
+    {
+      "source": "evals/experience-authoring-scenarios.md",
+      "target": "evals/experience-authoring-scenarios.md",
+      "sha256": "4a65eb08376554d8715c11734a49b8dc2b255f73f74fc51f1cff32408f2a8417",
+      "component": "evals"
+    },
+    {
+      "source": "evals/experience/README.md",
+      "target": "evals/experience/README.md",
+      "sha256": "7daf5b948b41e55f2dfbc28b0be279e5b65167a267cf03f32b122ccedd429cdf",
+      "component": "evals"
+    },
+    {
+      "source": "evals/experience/verify.py",
+      "target": "evals/experience/verify.py",
+      "sha256": "9fd40e0a6cdb7979e85eeb04f2ae0351d3c9a93d9a1437b46da776f3ceda1c40",
+      "component": "evals"
+    },
+    {
+      "source": "evals/experience/verify_app_trials.py",
+      "target": "evals/experience/verify_app_trials.py",
+      "sha256": "4d192c0a0ce7c241e207908bb9812471970ce7bfa01f279e3beb33b3780ce8a2",
+      "component": "evals"
+    },
+    {
+      "source": "evals/fscr-intake-scenarios.md",
+      "target": "evals/fscr-intake-scenarios.md",
+      "sha256": "238c3f1b361f02951213ee6089a1df5825dd2f203ee50860df1d59595e01f356",
+      "component": "evals"
+    },
+    {
+      "source": "evals/grouped-calculation-scenarios.md",
+      "target": "evals/grouped-calculation-scenarios.md",
+      "sha256": "9f2d5d76f493e79c7bbb8102296ed915a4455ce403f194cb927a30b7e3a7c99c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harbor/README.md",
+      "target": "evals/harbor/README.md",
+      "sha256": "627876fa669f0810babbcf8078e98d4e9b306ee57b63516592a3f86ce1ef0596",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harbor/contract.py",
+      "target": "evals/harbor/contract.py",
+      "sha256": "836fd91fd5390040ec9980328ad9c7bf624114d2f0f63d4ef334298a7ff8d324",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harbor/prepare.py",
+      "target": "evals/harbor/prepare.py",
+      "sha256": "9e7a3739132a7eb993df415bcb78665676d35d301212a1d9cf0aa8eb8b709259",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harbor/requirements-dev.txt",
+      "target": "evals/harbor/requirements-dev.txt",
+      "sha256": "2515cc166b5bf1bd402ada1de2beeba8f89f4875ec72d7ce4792fe7070f20195",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harbor/run.py",
+      "target": "evals/harbor/run.py",
+      "sha256": "81551523d8673ca71635da9e8bcfc059ff665446aef439d17912758b69ca4c82",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harbor/verify.py",
+      "target": "evals/harbor/verify.py",
+      "sha256": "2d1bb01a44d5306b7dc0163c0760af1922ca9d92b661be1cc1e1d0e970624f52",
+      "component": "evals"
+    },
+    {
+      "source": "evals/harness-boundary-scenarios.md",
+      "target": "evals/harness-boundary-scenarios.md",
+      "sha256": "cec39aaab142a5ac81a1f2355e05eea694ef1c7de09954235c9a643968097fcd",
+      "component": "evals"
+    },
+    {
+      "source": "evals/intake-scenarios.md",
+      "target": "evals/intake-scenarios.md",
+      "sha256": "ba7557dbbaf8fe13f289d86f32bf124e971509b75c0787e50a336d48c28d4187",
+      "component": "evals"
+    },
+    {
+      "source": "evals/model-optimization-scenarios.md",
+      "target": "evals/model-optimization-scenarios.md",
+      "sha256": "cab93289349f5455d2c151a9c423f343537f3a6f6befb14d99a521ce542d6d8d",
+      "component": "evals"
+    },
+    {
+      "source": "evals/persona-and-scope-scenarios.md",
+      "target": "evals/persona-and-scope-scenarios.md",
+      "sha256": "2b36c6f7e9b08a23a5ccd148ae600321d21aa0dd340779df82a82563781eb061",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/README.md",
+      "target": "evals/portable/README.md",
+      "sha256": "2560be9bbf4a695ffbdc670010974e8b02b1a6d6b6f8649a52a6da130d80cf03",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/evaluate.py",
+      "target": "evals/portable/evaluate.py",
+      "sha256": "8e89762fe878c827d3056ee909f77a72e11e6f80b24be8ecad0e9ec3d4f0f9f5",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/APP-A.json",
+      "target": "evals/portable/fixtures/A-baseline/APP-A.json",
+      "sha256": "a476565f9d31fbda002580668bcd8fdc6930515dda86d6421a715998329d6839",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/APP-B.json",
+      "target": "evals/portable/fixtures/A-baseline/APP-B.json",
+      "sha256": "a476565f9d31fbda002580668bcd8fdc6930515dda86d6421a715998329d6839",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/SCOPE-A.json",
+      "target": "evals/portable/fixtures/A-baseline/SCOPE-A.json",
+      "sha256": "74fc09cd8c9e141d8075e14dd422a41fdd181f2de2900368995eecf8c956faea",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/WF-A.json",
+      "target": "evals/portable/fixtures/A-baseline/WF-A.json",
+      "sha256": "5fae8214bf49c3c601dcee688054554ceb0c7914febd8f8f7642ff83652daa27",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/WF-B.json",
+      "target": "evals/portable/fixtures/A-baseline/WF-B.json",
+      "sha256": "d449ae8c55f2506550246fa89be29bd9d7f7acf70c4574b44ae2276d5e61985c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/WF-C.json",
+      "target": "evals/portable/fixtures/A-baseline/WF-C.json",
+      "sha256": "d449ae8c55f2506550246fa89be29bd9d7f7acf70c4574b44ae2276d5e61985c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/A-baseline/run.json",
+      "target": "evals/portable/fixtures/A-baseline/run.json",
+      "sha256": "ffef4cf48c67b3e8af8f44d6993bc1ac5641b1d538170d47cfcbdcb21df67d5e",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/APP-A.json",
+      "target": "evals/portable/fixtures/B-enhanced/APP-A.json",
+      "sha256": "a476565f9d31fbda002580668bcd8fdc6930515dda86d6421a715998329d6839",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/APP-B.json",
+      "target": "evals/portable/fixtures/B-enhanced/APP-B.json",
+      "sha256": "a476565f9d31fbda002580668bcd8fdc6930515dda86d6421a715998329d6839",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/SCOPE-A.json",
+      "target": "evals/portable/fixtures/B-enhanced/SCOPE-A.json",
+      "sha256": "74fc09cd8c9e141d8075e14dd422a41fdd181f2de2900368995eecf8c956faea",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/WF-A.json",
+      "target": "evals/portable/fixtures/B-enhanced/WF-A.json",
+      "sha256": "5fae8214bf49c3c601dcee688054554ceb0c7914febd8f8f7642ff83652daa27",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/WF-B.json",
+      "target": "evals/portable/fixtures/B-enhanced/WF-B.json",
+      "sha256": "5fae8214bf49c3c601dcee688054554ceb0c7914febd8f8f7642ff83652daa27",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/WF-C.json",
+      "target": "evals/portable/fixtures/B-enhanced/WF-C.json",
+      "sha256": "d449ae8c55f2506550246fa89be29bd9d7f7acf70c4574b44ae2276d5e61985c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/B-enhanced/run.json",
+      "target": "evals/portable/fixtures/B-enhanced/run.json",
+      "sha256": "f9ba0ab8f4c39358db95cbf0730b59656134cf5b72d82e2e45c7703092a31af1",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/C-ablation/APP-A.json",
+      "target": "evals/portable/fixtures/C-ablation/APP-A.json",
+      "sha256": "a476565f9d31fbda002580668bcd8fdc6930515dda86d6421a715998329d6839",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/C-ablation/SCOPE-A.json",
+      "target": "evals/portable/fixtures/C-ablation/SCOPE-A.json",
+      "sha256": "74fc09cd8c9e141d8075e14dd422a41fdd181f2de2900368995eecf8c956faea",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/C-ablation/WF-A.json",
+      "target": "evals/portable/fixtures/C-ablation/WF-A.json",
+      "sha256": "e3586bad08e40fa8e0384195b9df69943e403428fb72d433fa3871b501e61aa9",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/C-ablation/WF-B.json",
+      "target": "evals/portable/fixtures/C-ablation/WF-B.json",
+      "sha256": "5fae8214bf49c3c601dcee688054554ceb0c7914febd8f8f7642ff83652daa27",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/C-ablation/WF-C.json",
+      "target": "evals/portable/fixtures/C-ablation/WF-C.json",
+      "sha256": "d449ae8c55f2506550246fa89be29bd9d7f7acf70c4574b44ae2276d5e61985c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/C-ablation/run.json",
+      "target": "evals/portable/fixtures/C-ablation/run.json",
+      "sha256": "55f6ba67f8a0ae2d2e6360e6a831ced6395e661c4cbd6207031c38d76a4e174c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/portable/fixtures/dataset.json",
+      "target": "evals/portable/fixtures/dataset.json",
+      "sha256": "f41965213bea57bab6be9411b6d89d11cb9c9099a2e9a07480ed796a468140e2",
+      "component": "evals"
+    },
+    {
+      "source": "evals/prompt-efficiency-scenarios.md",
+      "target": "evals/prompt-efficiency-scenarios.md",
+      "sha256": "532fc3f5dd4bb468e05206e4b56a62dee165327c8cf3106d37a856fb11e7079c",
+      "component": "evals"
+    },
+    {
+      "source": "evals/scope-authority-scenarios.md",
+      "target": "evals/scope-authority-scenarios.md",
+      "sha256": "7c909e94b8ad0969bb5ace6f3707c61400a0da7a7001b8283f748496e9886058",
+      "component": "evals"
+    },
+    {
+      "source": "evals/semantic/README.md",
+      "target": "evals/semantic/README.md",
+      "sha256": "cc18734e2cdb9e2795f45ee5a656e2e102c5f51dfde2b68cdf8123cc308c8e21",
+      "component": "evals"
+    },
+    {
+      "source": "evals/semantic/fixtures/cases.json",
+      "target": "evals/semantic/fixtures/cases.json",
+      "sha256": "1ea04c87028ff0c3094b3f9e3eeeecd962e04a3167a72c4744912be0b86fce71",
+      "component": "evals"
+    },
+    {
+      "source": "evals/semantic/history/cases-1.0.json",
+      "target": "evals/semantic/history/cases-1.0.json",
+      "sha256": "acb33f160411a70cf7ea4b8074cfca050f48ab1e0b08551298638a14a0af3c9d",
+      "component": "evals"
+    },
+    {
+      "source": "evals/semantic/prepare.py",
+      "target": "evals/semantic/prepare.py",
+      "sha256": "40995fc35c7b8d976684eac65aea8ad5e5910c5bfc765bb6208f51a56e1cf7d7",
+      "component": "evals"
+    },
+    {
+      "source": "evals/semantic/verify.py",
+      "target": "evals/semantic/verify.py",
+      "sha256": "d5f7d3605f3abfee9a1946a8a0aa9955c8642cb55051bf0639ca215b8583e45a",
+      "component": "evals"
+    },
+    {
+      "source": "evals/workflow-instruction-rubric-scenarios.md",
+      "target": "evals/workflow-instruction-rubric-scenarios.md",
+      "sha256": "27420395245f24913fe75138ef421e65721ab0fc1c293b790b726e558cfd02e3",
+      "component": "evals"
+    },
+    {
+      "source": "evals/workflow/README.md",
+      "target": "evals/workflow/README.md",
+      "sha256": "ecd8e96d65617d1554d8fa9c8f8bc78998d20253ac996d97197710e21bdd5abf",
+      "component": "evals"
+    },
+    {
+      "source": "evals/workflow/verify_trials.py",
+      "target": "evals/workflow/verify_trials.py",
+      "sha256": "4dc112ac6db96d59aeb4b0fdf200a5187938ee01d4418a6c7a6539635ac9f815",
+      "component": "evals"
+    },
+    {
+      "source": "governance/measurement-plan.md",
+      "target": "governance/measurement-plan.md",
+      "sha256": "b046f61432e464d7eb224c461f87f1261e5d4d3b8f2c8607df79ef9cd567c969",
+      "component": "governance"
+    },
+    {
+      "source": "governance/quality-model.md",
+      "target": "governance/quality-model.md",
+      "sha256": "37cbbec6e256729160c7eae0ba0691e35f41520307bc086146727d9e0c4e84ad",
+      "component": "governance"
+    },
+    {
+      "source": "integrations/README.md",
+      "target": "integrations/README.md",
+      "sha256": "7bf09414ea73b13783882f2bd614c387d1c964f6b9369c50e3062787e1d7aae2",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/aistudio/README.md",
+      "target": "integrations/aistudio/README.md",
+      "sha256": "ea54c888122f93767a8d86be5c8ad300fcfea960ca028cbcbaf4458ebe630251",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/aistudio/atlas.md",
+      "target": "integrations/aistudio/atlas.md",
+      "sha256": "a665df4b90c446adbcd8690e8544a4e8f298e77a57627804e108d4d9bf8d43b9",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/aistudio/node-contracts.json",
+      "target": "integrations/aistudio/node-contracts.json",
+      "sha256": "3e81f474789c017ca7d4e43986ec7da7fe33eea4a93f26998206c55c8b041456",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/aistudio/quality.md",
+      "target": "integrations/aistudio/quality.md",
+      "sha256": "dbc7a7ef4e03be9958cd4d2773a5046d4fad71e739fac982ac33c13faeded462",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/aistudio/quality.py",
+      "target": "integrations/aistudio/quality.py",
+      "sha256": "bf8ee5e4e9f86b664f3ea2a7e6aeb39169bcdd742d2cd3d988d87c370a668339",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/aistudio/run.py",
+      "target": "integrations/aistudio/run.py",
+      "sha256": "769a8fe78fe03cfa916551e13e0161e8ed0c32d46586983d1a2060c2abbadd91",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/builder-investigation.md",
+      "target": "integrations/builder-investigation.md",
+      "sha256": "bba0d66eb7b312422d314a60ef427f76c71bd21e42cd1c58904301d74f7a0e3f",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/configuration.md",
+      "target": "integrations/configuration.md",
+      "sha256": "1660593d267cbc5cb815edd52449b36a024e496f2e585c7c3292031d49f1d65f",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/fscr/context.md",
+      "target": "integrations/fscr/context.md",
+      "sha256": "e869132715db7adaa4f6c55e33fa74e867e9b4586c58b2249c01d9a774e57b41",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/fscr/discover_business_units.py",
+      "target": "integrations/fscr/discover_business_units.py",
+      "sha256": "48198f3b1a9a97bc26b822cc53edc1fa339e81997ee3f21592498ff91d2c7d66",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/fscr/hcm-retrieval-verification.md",
+      "target": "integrations/fscr/hcm-retrieval-verification.md",
+      "sha256": "b1fc39179658a485f8ad075d0320f93b112a4821fa33bc250df4e13610a5b0ce",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/fscr/organization-discovery.md",
+      "target": "integrations/fscr/organization-discovery.md",
+      "sha256": "e3707dfb8a8d98b23d4a66ca416a2d70bb2b6e4122950d9b7fdf9c59ba501d7b",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/fscr/run.py",
+      "target": "integrations/fscr/run.py",
+      "sha256": "f5ff02e0613e5756a61e3b472af90dc2d4b576cbd4adda30692d2cded9b4a0c8",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/native-outcomes.md",
+      "target": "integrations/native-outcomes.md",
+      "sha256": "84ed50827708484ec79e0c11ad4ce35740e7e462a36d43476e4e696f7d5dced9",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/package-config.example.json",
+      "target": "integrations/package-config.example.json",
+      "sha256": "4bda95ccab1571009a381651442b8702047120a558401a199df27fd67c734b64",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/package-locations.example.json",
+      "target": "integrations/package-locations.example.json",
+      "sha256": "dd77ec9bb1a102936991fdf676406293a1ede1312784ba557548ed5b53f458ec",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/spec-kit/README.md",
+      "target": "integrations/spec-kit/README.md",
+      "sha256": "a2e23663dc9bd22c9599538bc6d51caf9ae77d20f773d108a4493d0f449e713f",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/spec-kit/commands/intake.md",
+      "target": "integrations/spec-kit/commands/intake.md",
+      "sha256": "d33d675ea86a253c97ef3111998f317d4224fb12cb07da312e2f85c68f56ef36",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/spec-kit/extension.yml",
+      "target": "integrations/spec-kit/extension.yml",
+      "sha256": "259080ff43db4db831a93345ec8ccd4a3b5942250686db084f61696f22881247",
+      "component": "integrations"
+    },
+    {
+      "source": "knowledge/README.md",
+      "target": "knowledge/README.md",
+      "sha256": "00be2274a7704be43fb4f72f5df56215f1a79b49c12526606e39e39d5dfb86d4",
+      "component": "knowledge"
+    },
+    {
+      "source": "knowledge/glossary.md",
+      "target": "knowledge/glossary.md",
+      "sha256": "98d28966be087e698ee693046a198df632753b31dee33a19416e7866aaa4906f",
+      "component": "knowledge"
+    },
+    {
+      "source": "knowledge/workflow-guidelines.md",
+      "target": "knowledge/workflow-guidelines.md",
+      "sha256": "b112ab55ec7ff1bb466d8b63500f0d795d4669c6bd96e27bb6acaff68755f5f0",
+      "component": "knowledge"
+    },
+    {
+      "source": "project/README.md",
+      "target": "project/README.md",
+      "sha256": "0d03ab6470335bbee9cc4141a489098ebd6ad4a4ed0396a6419a1e0880237a56",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/README.md",
+      "target": "project/_template/README.md",
+      "sha256": "9544e5b2aa3a9b20ca7968ce26b0b96f874fd8c4bdb66d6ceff44dc4defcc4b3",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/builder-control.json",
+      "target": "project/_template/builder-control.json",
+      "sha256": "edd078e00aca53f9ca195e7d230b075095b1915fcfe688811e95e4db74b07516",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/builder-obligations.md",
+      "target": "project/_template/builder-obligations.md",
+      "sha256": "42a0214627cf5c7810654ccdff7071acd151b056d9fc6fb5b3906211acb9fb4a",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/business-review.md",
+      "target": "project/_template/business-review.md",
+      "sha256": "a43f8ba2eb7dbb60101225a5a62deb13bb3350a88ac67a6cfc5e80a913264f0f",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/fscr-intake.json",
+      "target": "project/_template/fscr-intake.json",
+      "sha256": "246603a072b692c88cd6f846b79d52327b6c0d0044c43c3065e6e5260a6032b8",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/instruction-check.md",
+      "target": "project/_template/instruction-check.md",
+      "sha256": "e1b3bd599ed9286ecf2f8388f0bb07455ceaac35f240426bd4f5ca9cc5594e83",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/quality-cases.json",
+      "target": "project/_template/quality-cases.json",
+      "sha256": "ad18b02c86a30a385feabb1037301c203bfa0e566ea5736b8590b773b7a83f2f",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/quality-review.json",
+      "target": "project/_template/quality-review.json",
+      "sha256": "29a59af165a71ac55bf8ccca1d8c3bf34f32898fd56fd3c454c3206b6a17ea88",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/readiness.json",
+      "target": "project/_template/readiness.json",
+      "sha256": "d648714f76bbe64831d5c635542db6b406b789e5fbf69eb7fa7eef7f7a65271e",
+      "component": "project"
+    },
+    {
+      "source": "project/_template/state.json",
+      "target": "project/_template/state.json",
+      "sha256": "57b571521720730caff3b418564665e4289fa155a3806ce7808667bb48b5a206",
+      "component": "project"
+    },
+    {
+      "source": "references/authoring-practices.md",
+      "target": "references/authoring-practices.md",
+      "sha256": "77d37a5fdd9d45a3dff078a15c21fdae4d67e78a38dca82f1b895fa263fdb569",
+      "component": "references"
+    },
+    {
+      "source": "references/licenses/mattpocock-skills-MIT.txt",
+      "target": "references/licenses/mattpocock-skills-MIT.txt",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "component": "references"
+    },
+    {
+      "source": "references/oracle-atlas-26d.md",
+      "target": "references/oracle-atlas-26d.md",
+      "sha256": "c1351feab13b9dbd9fe4752388d146d6a41ab245cf06872e9895cce4cfef5f40",
+      "component": "references"
+    },
+    {
+      "source": "references/source-versions.md",
+      "target": "references/source-versions.md",
+      "sha256": "63675357bdba4860dd6c65ab47d28da1c605f7cc35b08016fe21852431c4bd60",
+      "component": "references"
+    },
+    {
+      "source": "release/audit.py",
+      "target": "release/audit.py",
+      "sha256": "62b0a36d2a6c589f9d9c0a487d1231b40c46d6583a5129f10fe8cf90d268fd15",
+      "component": "release"
+    },
+    {
+      "source": "release/prepare.py",
+      "target": "release/prepare.py",
+      "sha256": "ce02b789cc8a9af10077066cbbd3ce8d38bb58384fcceeb392ec513e0cdb4510",
+      "component": "release"
+    },
+    {
+      "source": "release/scanner-review.json",
+      "target": "release/scanner-review.json",
+      "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+      "component": "release"
+    },
+    {
+      "source": "release/validate.py",
+      "target": "release/validate.py",
+      "sha256": "51e8bbede031dec3bade5066ac9f5a0b087da363c38d302d5081c38600398295",
+      "component": "release"
+    },
+    {
+      "source": "requirements-dev.txt",
+      "target": "requirements-dev.txt",
+      "sha256": "d136a582f59b880d135a0d4574506da8799acb1058b4d1ff42dea86f97855717",
+      "component": "development-dependencies"
+    },
+    {
+      "source": "router/README.md",
+      "target": "router/README.md",
+      "sha256": "acc1cdda861798d58e022ff31b8ae2847e7e295671e9bd1894ed2219ba736e86",
+      "component": "router"
+    },
+    {
+      "source": "schemas/README.md",
+      "target": "schemas/README.md",
+      "sha256": "6d24fee33ac64dccca03ad17647b655b3328cc2b5e8fba5dc0b238f33ed38078",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/app-rubric-review.schema.json",
+      "target": "schemas/app-rubric-review.schema.json",
+      "sha256": "69ee2c1d928538854cfb7570f4e9d10c365ad81a43487cb5671ed34814b44221",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/builder-control.schema.json",
+      "target": "schemas/builder-control.schema.json",
+      "sha256": "6982d280b4fd06041d3c9ebf1049a3d75425be9dace3938bb747617099b5df34",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/business-rule-confirmation.schema.json",
+      "target": "schemas/business-rule-confirmation.schema.json",
+      "sha256": "f8813073409829c7f2c8aa6b67b50b6e970b379e29a75abc920d9546222373af",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/business-rule-response.schema.json",
+      "target": "schemas/business-rule-response.schema.json",
+      "sha256": "d6b0c65a81ce9634ecb0aab62f6859dbbc8642134d60c6725126c49e92cd5f57",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/experience-contract.schema.json",
+      "target": "schemas/experience-contract.schema.json",
+      "sha256": "848a0f5a49bffc30ded04a42041efba8355ef85ee2ff43e596be0a444a30bc1b",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/fscr-intake.schema.json",
+      "target": "schemas/fscr-intake.schema.json",
+      "sha256": "18239ad98cb94ccc2fcaa8d8526be79447ef4b6d5473e76594378d03b7cc343a",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/project-state.schema.json",
+      "target": "schemas/project-state.schema.json",
+      "sha256": "28b92742fe6062f55c8595e4731f45b463175e8cf8886df053a3d322063e54a0",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/quality-review.schema.json",
+      "target": "schemas/quality-review.schema.json",
+      "sha256": "3c2a2a603976c57d8bd96042f4bf44cb7e129bdebb7b6f6a980c860a9506b57f",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/readiness.schema.json",
+      "target": "schemas/readiness.schema.json",
+      "sha256": "9ed3008e6fbf851d785c8891a8bb7219e16673f77d14219116df9b7638c3af76",
+      "component": "schemas"
+    },
+    {
+      "source": "schemas/workflow-rubric-review.schema.json",
+      "target": "schemas/workflow-rubric-review.schema.json",
+      "sha256": "269ea1cd5ac9ea799548d290622a7cc9acd6d9ecfcf3f243d1c77b67651b190d",
+      "component": "schemas"
+    },
+    {
+      "source": "templates/agentic-app-build-prompt.md",
+      "target": "templates/agentic-app-build-prompt.md",
+      "sha256": "dab8b50c3118eb7a584eb5760bef0e4940064730cc632da2750ccb208eb75dbd",
+      "component": "templates"
+    },
+    {
+      "source": "templates/agentic-app-business-contract.json",
+      "target": "templates/agentic-app-business-contract.json",
+      "sha256": "9ddb33fb2e7dba7b71b526f3d84e33b346b3ed6feb9e8b86cfd41e56cb1871c4",
+      "component": "templates"
+    },
+    {
+      "source": "templates/agentic-app-prompt-review.md",
+      "target": "templates/agentic-app-prompt-review.md",
+      "sha256": "eecbc88347fbc448617741e0d5730510fbd3d2feb2a834a18ceb2a85eb0b7a89",
+      "component": "templates"
+    },
+    {
+      "source": "templates/artifact-instruction.md",
+      "target": "templates/artifact-instruction.md",
+      "sha256": "0d752c262ca280c55a4c5267d813d21a26616b0af2015aa5ca4804cfa1359958",
+      "component": "templates"
+    },
+    {
+      "source": "templates/atlas-test-plan.md",
+      "target": "templates/atlas-test-plan.md",
+      "sha256": "0ac2823752732de29411667a75faa61a4b6c598d57920129b2b38609508d5b65",
+      "component": "templates"
+    },
+    {
+      "source": "templates/business-rules-draft.json",
+      "target": "templates/business-rules-draft.json",
+      "sha256": "35b9b8b990700079c2f4499be99abb12697cdc6e39d16738d2407b7ce074fc3a",
+      "component": "templates"
+    },
+    {
+      "source": "templates/experience-instruction-review.md",
+      "target": "templates/experience-instruction-review.md",
+      "sha256": "cf57e46599f33b1ee184149f8d0614944a908feb04e2a5f620efb59a30045f30",
+      "component": "templates"
+    },
+    {
+      "source": "templates/fscr-intake.json",
+      "target": "templates/fscr-intake.json",
+      "sha256": "246603a072b692c88cd6f846b79d52327b6c0d0044c43c3065e6e5260a6032b8",
+      "component": "templates"
+    },
+    {
+      "source": "templates/fusion-claw-build-prompt.md",
+      "target": "templates/fusion-claw-build-prompt.md",
+      "sha256": "415031d7fec3498465ce402d43ff34f3ceb2b78562c87ddfdbd20d3fc00eb3a5",
+      "component": "templates"
+    },
+    {
+      "source": "templates/fusion-claw-business-contract.json",
+      "target": "templates/fusion-claw-business-contract.json",
+      "sha256": "e1c8ea72016fb266609840bad17df295c024138fa26fe61404aaa21935642d01",
+      "component": "templates"
+    },
+    {
+      "source": "templates/hcm-intake.md",
+      "target": "templates/hcm-intake.md",
+      "sha256": "2a364eedfe979263f78a7213fbb3f19472f1c56ea828a8b1d08f0b541680c9a3",
+      "component": "templates"
+    },
+    {
+      "source": "templates/measurement-review.md",
+      "target": "templates/measurement-review.md",
+      "sha256": "00c48647515b279213b84879368ff309518a8e9833b5a9acb5612f0142a08c1f",
+      "component": "templates"
+    },
+    {
+      "source": "templates/model-optimization-review.md",
+      "target": "templates/model-optimization-review.md",
+      "sha256": "1ac2a9ceb1b9fa59fb386ab55e32445ce7ccb75c24f095001eb6c016f44d048c",
+      "component": "templates"
+    },
+    {
+      "source": "templates/specialist-questionnaire.md",
+      "target": "templates/specialist-questionnaire.md",
+      "sha256": "9718403f572238bf616882915145020ef00be33b0459aea913cbc38075a75a99",
+      "component": "templates"
+    },
+    {
+      "source": "templates/workflow-build-prompt.md",
+      "target": "templates/workflow-build-prompt.md",
+      "sha256": "ea4803f754747f5b1f8616bf6133716f5401a84aabdbb8769d5fe4dcd3894117",
+      "component": "templates"
+    },
+    {
+      "source": "templates/workflow-prompt-review.md",
+      "target": "templates/workflow-prompt-review.md",
+      "sha256": "166f4fb2808bc0a34c1d3181a9a15c87f96e7cdfe3c23eca63a210b889309a52",
+      "component": "templates"
+    },
+    {
+      "source": "templates/workflow-rubric-review.md",
+      "target": "templates/workflow-rubric-review.md",
+      "sha256": "d530001765ca4c8290fc868265b3279e93112cb8f8c7a9c67761332516d5257d",
+      "component": "templates"
+    },
+    {
+      "source": "templates/workflow-spec-review.md",
+      "target": "templates/workflow-spec-review.md",
+      "sha256": "b8062f43fc2ec1cf1b2710a2696acff9463a1e73c029c1ba4482ff2bd9196e54",
+      "component": "templates"
+    },
+    {
+      "source": "tests/app_rubric_stub.py",
+      "target": "tests/app_rubric_stub.py",
+      "sha256": "cb869335027ae0e9e282c79a44a6b709f8e01f630d38172e6e15ae90e3053594",
+      "component": "tests"
+    },
+    {
+      "source": "tests/business_rules_stub.py",
+      "target": "tests/business_rules_stub.py",
+      "sha256": "cdde0b3e5ccdac864bf0198489e43f3b6db283233b709115978cf54fd08ace88",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/README.md",
+      "target": "tests/fixtures/README.md",
+      "sha256": "ef57d81d44cb6d962117f1e45ad9ac7cfc822f05a9cb4b3e7ed5390ebe05eb5a",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/expected.json",
+      "target": "tests/fixtures/app-comparison/expected.json",
+      "sha256": "2b927e68b5f81220235486f903b6592d793bb0add66019f59ed74ca2994289f5",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/inputs/T11.json",
+      "target": "tests/fixtures/app-comparison/inputs/T11.json",
+      "sha256": "21aae540c0979f5433e48ef09fc75cc3ea3c173b165f5d5e36f6bc2dcae41f57",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/inputs/T27.json",
+      "target": "tests/fixtures/app-comparison/inputs/T27.json",
+      "sha256": "799bc417ba0877f12fa83b9b1b34a9a4d0d335f2044badb8baa9e2ab47f59967",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/inputs/T43.json",
+      "target": "tests/fixtures/app-comparison/inputs/T43.json",
+      "sha256": "43fc8e3709c10ddf5484b352dde31574fe61a41a195776e79bb9d1a546ba089f",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/output-manifest.json",
+      "target": "tests/fixtures/app-comparison/output-manifest.json",
+      "sha256": "67ad1b6695ccd9a512ead5264052c1f5a7afa2fcc3c7dcddaf417ed4043efa94",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/outputs/T11.json",
+      "target": "tests/fixtures/app-comparison/outputs/T11.json",
+      "sha256": "bc6ab1384db76e88dd4f2d33da6b82bd5db368307598967563675608c6c83c10",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/outputs/T27.json",
+      "target": "tests/fixtures/app-comparison/outputs/T27.json",
+      "sha256": "95792e6b5f11d537e2412f778c846a57e8718b34c05a834a6ca4ae82e11d2701",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/outputs/T43.json",
+      "target": "tests/fixtures/app-comparison/outputs/T43.json",
+      "sha256": "3b87fd84165e32fc566007a9b165cbcade574c639a3144d1bc018b0ff8ce580d",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/packets/author.md",
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/pretrial-manifest.json",
+      "target": "tests/fixtures/app-comparison/pretrial-manifest.json",
+      "sha256": "2721f5142b59ff581a43ee5eec1995d3c9f30d7774699f85699d502613a9261b",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T105.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T105.json",
+      "sha256": "91747dba9951fb3411c0df169ebc525ba582005410fb8f852820c2dd2c49e4de",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T118.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T118.json",
+      "sha256": "665160f42e4eb65f4ff2e34bbcdf54b6ae98a5464ac8df841974083334ecfaa2",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T58.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T58.json",
+      "sha256": "9845f83e90e02b3c1d7f05ca018a18fa5bda0398c05c712a0b44800dc3a84370",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T61.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T61.json",
+      "sha256": "f0242f3a5061892959cf96c953a5a3bfb8e65154521f1fea60df35013c1dd9d5",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T62.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T62.json",
+      "sha256": "ac1b4b769e46e008c10020877825257c8f5d2bfdb71bb68a10b8ecf6c1c053b2",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T64.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T64.json",
+      "sha256": "f23d4245f362c640d41b53f57144649ee8d6427cd8e8ca01d192f37c048fb380",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T72.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T72.json",
+      "sha256": "e4c5e3dd1aead132e25bd31f8d6c589e4bc078c8b18520928842f280890f4135",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T83.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T83.json",
+      "sha256": "4e25033af55b01163d81f1b77aaec724f6aa31055bdb6e3ece6d35977b223c2b",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T91.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T91.json",
+      "sha256": "5cd13a15c4b0fe7c9d9ba56948c3af4520c20a4341ffec88323cfa56a2e1eee6",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/review-cases/T96.json",
+      "target": "tests/fixtures/app-comparison/review-cases/T96.json",
+      "sha256": "2a8d63c523ae993d90565a97c3dcb95c1bc1b357318f831cb1bbccb13412fdde",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/app-comparison/semantic-review.json",
+      "target": "tests/fixtures/app-comparison/semantic-review.json",
+      "sha256": "3f01d3a626e19488c99dd54cbce0798278dc86b3d75631284c1ba3eee737a540",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/experience-comparison/fixtures.json",
+      "target": "tests/fixtures/experience-comparison/fixtures.json",
+      "sha256": "01b76ba70062e71e6387601719f085a5b5fe6cda135d1434864fbdf1bfd93ee9",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/experience-comparison/responses.json",
+      "target": "tests/fixtures/experience-comparison/responses.json",
+      "sha256": "ced5f45e996caad809fa21465ac5855589ec0609c6889f546f308a42e08cceba",
+      "component": "tests"
+    },
+    {
+      "source": "tests/fixtures/provenance.json",
+      "target": "tests/fixtures/provenance.json",
+      "sha256": "a2139cd244a79d3ffab3dba78dd117d178881bc371dee879ce5087c7cff7ef13",
+      "component": "tests"
+    },
+    {
+      "source": "tests/native_stub.py",
+      "target": "tests/native_stub.py",
+      "sha256": "6efe984d895009345adcf275d6f5af3ce9867e2d0f5ce98a58317b93f64f5696",
+      "component": "tests"
+    },
+    {
+      "source": "tests/rubric_stub.py",
+      "target": "tests/rubric_stub.py",
+      "sha256": "cba2f02ef0fea1ad3ea92ec2013d40563d8c2ed9b47a7365c6a562ee0bf6100c",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_aistudio_configuration.py",
+      "target": "tests/test_aistudio_configuration.py",
+      "sha256": "7050b4a12aea8ac4400edda59dc823cd36f52fb05afe617c08bd173e60b6bed7",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_aistudio_quality.py",
+      "target": "tests/test_aistudio_quality.py",
+      "sha256": "8bbcd44ce23b30f8c58d611911d36cf07a881747599800fb9080b7410f259c65",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_app_assertions.py",
+      "target": "tests/test_app_assertions.py",
+      "sha256": "3019b5a11ea8477dab682992340ef2c72a188f8988ccdc2424c60fc8525f0a6c",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_app_rubric.py",
+      "target": "tests/test_app_rubric.py",
+      "sha256": "d00783667025d215cbab167fa7f56a4d9e0aa840cd3b2dbf0954686f15c01b6d",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_app_trial_verifier.py",
+      "target": "tests/test_app_trial_verifier.py",
+      "sha256": "d56ca2ee2b1e382c7c7a39dba0acecd60b4649bf92a24f737e98f5655c94c9e2",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_builder_investigation.py",
+      "target": "tests/test_builder_investigation.py",
+      "sha256": "dd49d19b0ad404e213e9c98fc5d5a1b4deee00cc60d31a84c1f00d456358ffab",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_business_rules.py",
+      "target": "tests/test_business_rules.py",
+      "sha256": "c04424ba2442d4b7b5c726ad98d13166ded433d4b5fb5d2c8dff36e4c890b913",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_experience_contract.py",
+      "target": "tests/test_experience_contract.py",
+      "sha256": "950ebd316d491685454f38e370f8f4101d43302e421b8e809cb9afb574653386",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_experience_evaluation.py",
+      "target": "tests/test_experience_evaluation.py",
+      "sha256": "de9b8d90eda3d8ab29ac5458b3053f3d8c8fc77a20164eb835832ce4f65c0707",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_fscr_intake.py",
+      "target": "tests/test_fscr_intake.py",
+      "sha256": "c76b77514d4ad1b28f77057c3fbd5969af1aab61218eea5c1033d30105344aae",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_fscr_launcher.py",
+      "target": "tests/test_fscr_launcher.py",
+      "sha256": "da6e55001180a908777b7151f83f6da0307bd62cb3c027d77e49fe72dcb215f6",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_managed_controls.py",
+      "target": "tests/test_managed_controls.py",
+      "sha256": "fef75d93e03b85bac62601ad01a3cc00aaebf9f8e4527a49d60fec620e75246a",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_native_amendment.py",
+      "target": "tests/test_native_amendment.py",
+      "sha256": "019b8e6b192cadfe03775ee40b412ccb0bf2c74c5b53d7e544f282cef6230fb0",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_native_outcomes.py",
+      "target": "tests/test_native_outcomes.py",
+      "sha256": "adca55568db98a57e4266c81bdf946d431649389cf7c5f81fbd18ee8823c5183",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_native_review_regressions.py",
+      "target": "tests/test_native_review_regressions.py",
+      "sha256": "81cbca22c5c9fd7200e3732bf5110c3b8e122e347e5929f2febccc4ca6dbc1fa",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_organization_discovery.py",
+      "target": "tests/test_organization_discovery.py",
+      "sha256": "52e5cd3cce47115b96d93edf96235c3c3380f641ab0c4c1d06737eef2b75d39c",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_portable_evaluation.py",
+      "target": "tests/test_portable_evaluation.py",
+      "sha256": "2e57f17b5cfb426ccaaf6ea1c3d0911d59ac88d3fd12b2d729d8eafc845e1d97",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_quality.py",
+      "target": "tests/test_quality.py",
+      "sha256": "3cbd3d5c37cbf805b95a2ff9b9e499d9feaac17736f8b93929c85dbe2c0a1942",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_readiness.py",
+      "target": "tests/test_readiness.py",
+      "sha256": "477cedc8dc164ffac0c5fe51c0c588215c1ceb65f3d8520bdb61914655644dd0",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_readiness_faults.py",
+      "target": "tests/test_readiness_faults.py",
+      "sha256": "1744c1c9cce3f10f92d3ce08a5dd663baeabe947ad22fbfc76621f08d5e9b072",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_release_audit.py",
+      "target": "tests/test_release_audit.py",
+      "sha256": "d12d45be0cb56cdfd312bb5b7df224d7b20c00b7012ef0cb396eb152f6cb4f21",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_release_prepare.py",
+      "target": "tests/test_release_prepare.py",
+      "sha256": "63d837962c04d36fbf474071f007c56ce6b47e83a81ff667de75367f64016a39",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_release_validate.py",
+      "target": "tests/test_release_validate.py",
+      "sha256": "1f95cec92373c4287eb7d72f5683bb5efd47f4c8f0489bc49522f703908216c6",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_scope_policy.py",
+      "target": "tests/test_scope_policy.py",
+      "sha256": "6e04da58dc55576e33f0cea886f719cb856107d5356033836581caaf648feae3",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_semantic_packets.py",
+      "target": "tests/test_semantic_packets.py",
+      "sha256": "e728c3f5854a00aa2e3087eb68984f3ed48a7ac0dab5cb9a5671c3e51d0946d8",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_workflow_documents.py",
+      "target": "tests/test_workflow_documents.py",
+      "sha256": "33a264bddaa1071179dcbc0720ea12547b556ca100f5a997bac9c1b1efe9e902",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_workflow_rubric.py",
+      "target": "tests/test_workflow_rubric.py",
+      "sha256": "c6e0b46607f5111fb856e83b53066684db16526bde7f0ca9bb1bddbb1f221577",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_workflow_trial_verifier.py",
+      "target": "tests/test_workflow_trial_verifier.py",
+      "sha256": "5f768e5ea938ec0408c97c7c01c099b88e3b6b8228c49886b0415a683f1de607",
+      "component": "tests"
+    }
+  ]
+}

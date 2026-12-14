@@ -1,0 +1,11 @@
+# Portable package configuration
+
+FSCR and Oracle fusion-ai-studio are separately installed, read-only package roots. This framework implements no authentication client. Generated non-secret settings live in ignored central masters; actual credentials remain in the owning package's external private stores. Use [the public setup manual](../docs/configuration-user-manual.md).
+
+An administrator creates private project/local-setup/package-config.json from [the structural example](package-config.example.json), replacing every placeholder with actual absolute paths and approved non-secret settings. The descriptive [package-location example](package-locations.example.json) is not a live registry loader. The managed Studio launcher reads selected runtimes and central masters; the portable FSCR launcher is integrations/fscr/run.py. Existing installations may retain a separately reviewed installation-local launcher until deliberately migrated.
+
+FSCR receives the chosen central properties through --properties under its selected skill/workflow. Its generic launcher accepts a package-relative Python script and forwards native arguments unchanged; no OAuth, live lookup, output location or effect authorization is inferred. Optional external Python dependencies are configured outside the package; bytecode writes are disabled before upstream imports. Only declare/invoke scripts supported by the chosen FSCR workflow. Its cwd contract does not make arbitrary upstream writes safe.
+
+The Studio launcher prepares its build-root env.properties from the central master and stops on conflicting edits. Keep its workspace below this framework's private project/ tree and outside both packages. Preserve rollback evidence before changing registry/runtime/settings paths. Local help/fake tests prove invocation mechanics, not OAuth or service access. Real authentication, identity, metadata, employee reads and side effects remain separately scoped.
+
+The framework has no bundled Oracle implementation, credentials, native dependencies or remote service. Do not copy another installation's private settings. Follow [FSCR routing](fscr/context.md), [designer scope prerequisites](../authoring/scope-control.md), [runtime recovery](../docs/configuration-user-manual.md#repairing-python-and-node-runtime-paths) and [build boundaries](../docs/build-route.md).

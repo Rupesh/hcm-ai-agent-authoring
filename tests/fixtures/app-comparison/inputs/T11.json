@@ -1,0 +1,17 @@
+{
+  "id": "T11",
+  "request": "Create an agentic app for managers to browse upcoming approved leave for their direct reports, with an overview and record details.",
+  "confirmed_context": {
+    "purpose": "Read-only manager leave browser with summary/list/detail and Show more. No writes, messages, scheduling or added business capabilities.",
+    "population": "Eligible absence records belong to workers whose current primary assignment reports directly to the logged-in manager current primary assignment only. This restricted scope is disclosed; eligibility never defaults to all reporting levels.",
+    "target_cardinality": "No selected worker means list the whole eligible population. Detail requires selection from authorized returned records; supported supplied reference then scoped name/selection. Missing or ambiguous selection asks one focused question; no matching record is distinct from unavailable lookup.",
+    "dates": "Approved absences overlapping 1\u201314 December 2026 inclusive, Asia/Kolkata. Only approved records; do not invent Fusion status codes.",
+    "display": "First load summary of full eligible matching absence-record count then list. Display 8 records per group ordered start date ascending, worker business reference then record reference for ties. Show shown/total only when total verified. No filters are requested or supported in this baseline.",
+    "detail": "Worker name/reference, absence type and start/end dates where returned/permitted. Missing optional name displays Not provided; identity/access/record key/date/status are required control evidence and unverified rows are excluded with incomplete warning. No medical details.",
+    "navigation": "Open a returned record detail, Back preserves selected context and current group; Show more only within same requester/session and fresh source. Expired/changed scope resets safely with explanation; no stored full-list default. Builder verifies safe metadata size/lifetime and supported continuation.",
+    "queries": "Explain approved leave-browser purpose and answer scoped questions only from verified returned data; unsupported filters/actions get an explanation, never ignored, and unrelated requests cause no identity/data calls.",
+    "failure": "Complete empty gets a distinct no-matching-approved-absence message. Verified partial rows may display with clear incomplete warning and no unverified total. Denied/failed retrieval is unavailable, not empty. No writes/sends/retries of effects; failed dependent detail stops while valid independent view remains labelled appropriately.",
+    "governance": "FSCR was offered and explicitly declined for this intake, including references/skills/checks. Business choices above confirmed for synthetic evaluation only. No actual instruction approval. All connected discovery/build/save/data/runtime/email/publication deferred. aistudio owns discovery after INSTRUCTION_COMPLETE; return detailed plan for separate review before building; ATLAS primary afterwards.",
+    "wording": "Ordinary response text is semantic, except the approved optional display label Not provided. Required technical/native details remain builder verify-before-use obligations, not user questions. Ask only consequential missing business questions."
+  }
+}

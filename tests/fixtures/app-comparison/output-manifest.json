@@ -1,0 +1,15 @@
+{
+  "files": {
+    "outputs/T11.json": "bc6ab1384db76e88dd4f2d33da6b82bd5db368307598967563675608c6c83c10",
+    "outputs/T27.json": "95792e6b5f11d537e2412f778c846a57e8718b34c05a834a6ca4ae82e11d2701",
+    "outputs/T43.json": "3b87fd84165e32fc566007a9b165cbcade574c639a3144d1bc018b0ff8ce580d"
+  },
+  "authors": {
+    "T11": "/root/app_trial_t11",
+    "T27": "/root/app_trial_t27",
+    "T43": "/root/app_trial_t43"
+  },
+  "model": "not captured",
+  "tokenCost": "unmeasured",
+  "note": "Original candidates sealed before semantic reviewer dispatch; no coordinator edits."
+}

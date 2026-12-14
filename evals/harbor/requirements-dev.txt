@@ -1,0 +1,2 @@
+# Optional development dependency only. Do not add this to production requirements.
+harbor @ git+https://github.com/harbor-framework/harbor.git@96c86af3bc6d7e92f21fc771d21273be4714c8e9

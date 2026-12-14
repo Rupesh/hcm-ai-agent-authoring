@@ -1,0 +1,18 @@
+{
+  "businessRulesVersion": "1.0",
+  "rules": [
+    {
+      "id": "BR-001",
+      "text": "<replace with complete business behavior>",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "origin": "proposal",
+      "evidence": []
+    }
+  ],
+  "delegatedRequirements": [],
+  "openQuestions": [
+    "Resolve all open business questions before requesting final confirmation."
+  ]
+}

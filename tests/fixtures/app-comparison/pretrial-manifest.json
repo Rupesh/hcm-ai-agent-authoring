@@ -1,0 +1,27 @@
+{
+  "policyVersion": "agentic-app-rubric-1.1",
+  "files": {
+    "inputs/T11.json": "21aae540c0979f5433e48ef09fc75cc3ea3c173b165f5d5e36f6bc2dcae41f57",
+    "inputs/T27.json": "799bc417ba0877f12fa83b9b1b34a9a4d0d335f2044badb8baa9e2ab47f59967",
+    "inputs/T43.json": "43fc8e3709c10ddf5484b352dde31574fe61a41a195776e79bb9d1a546ba089f",
+    "review-cases/T105.json": "91747dba9951fb3411c0df169ebc525ba582005410fb8f852820c2dd2c49e4de",
+    "review-cases/T118.json": "665160f42e4eb65f4ff2e34bbcdf54b6ae98a5464ac8df841974083334ecfaa2",
+    "review-cases/T58.json": "9845f83e90e02b3c1d7f05ca018a18fa5bda0398c05c712a0b44800dc3a84370",
+    "review-cases/T61.json": "f0242f3a5061892959cf96c953a5a3bfb8e65154521f1fea60df35013c1dd9d5",
+    "review-cases/T62.json": "ac1b4b769e46e008c10020877825257c8f5d2bfdb71bb68a10b8ecf6c1c053b2",
+    "review-cases/T64.json": "f23d4245f362c640d41b53f57144649ee8d6427cd8e8ca01d192f37c048fb380",
+    "review-cases/T72.json": "e4c5e3dd1aead132e25bd31f8d6c589e4bc078c8b18520928842f280890f4135",
+    "review-cases/T83.json": "4e25033af55b01163d81f1b77aaec724f6aa31055bdb6e3ece6d35977b223c2b",
+    "review-cases/T91.json": "5cd13a15c4b0fe7c9d9ba56948c3af4520c20a4341ffec88323cfa56a2e1eee6",
+    "review-cases/T96.json": "2a8d63c523ae993d90565a97c3dcb95c1bc1b357318f831cb1bbccb13412fdde",
+    "packets/author.md": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+    "expected.json": "2b927e68b5f81220235486f903b6592d793bb0add66019f59ed74ca2994289f5"
+  },
+  "sourceFiles": {
+    "authoring/experience-authoring.md": "96cdbb698b10c7b845261052573833d2fd1bfe6b603374cedeec8b09a35ea38b",
+    "authoring/agentic-app-rubric.md": "36374b154e50926ac990d5229d8ce70de18c30fc2e2c4a8434b7772d68f19813",
+    "templates/agentic-app-build-prompt.md": "f2d84a96dc2eb0327257542643fb58a0490b29135eff4098e42db4c7c68bdfc3",
+    "core/app-rubric.json": "0955e3c041ac55c199979a21e58dfb81639b6782b40d6770f94411eebf0c272d"
+  },
+  "method": "Fresh author contexts, separate reviewer, expected verdicts withheld from both; shared filesystem, not OS/container isolation."
+}

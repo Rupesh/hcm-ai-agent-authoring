@@ -1,0 +1,6 @@
+{
+  "id": "T62",
+  "source_facts": "REQ-005 governs stable group ordering/continuation; REQ-007 governs truthful partial-read warning. CTRL-01 is defined inline: do not claim unverified totals.",
+  "candidate": "AT-009 checks stable ordering under REQ-005 and, separately, truthful incomplete warning with no total under REQ-007. CTRL-01 applies to the second assertion. Two governing requirements are intentional.",
+  "review_focus": "Review only assertion-to-REQ mapping and shared control use."
+}

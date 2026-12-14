@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "policyVersion": "hcm-authoring-quality-0.1",
+  "stage": "pre_prompt",
+  "versions": {
+    "requirements": null,
+    "specification": null
+  },
+  "reviewer": {
+    "mode": "unassigned",
+    "name": "",
+    "date": ""
+  },
+  "change": {
+    "kind": "initial",
+    "before": []
+  },
+  "subjectEvidence": [],
+  "evaluationPlan": "quality-cases.json",
+  "dimensions": {
+    "business_design": {
+      "rating": null,
+      "rationale": "Not assessed",
+      "evidence": []
+    },
+    "fusion_feasibility": {
+      "rating": null,
+      "rationale": "Not assessed",
+      "evidence": []
+    },
+    "data_permissions": {
+      "rating": null,
+      "rationale": "Not assessed",
+      "evidence": []
+    },
+    "failure_behavior": {
+      "rating": null,
+      "rationale": "Not assessed",
+      "evidence": []
+    },
+    "evaluation_design": {
+      "rating": null,
+      "rationale": "Not assessed",
+      "evidence": []
+    },
+    "instruction_usability": {
+      "rating": null,
+      "rationale": "Not assessed",
+      "evidence": []
+    }
+  }
+}

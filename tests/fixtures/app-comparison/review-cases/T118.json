@@ -1,0 +1,6 @@
+{
+  "id": "T118",
+  "source_facts": "REQ-005 governs name ordering only. REQ-007 governs partial-read warning. CTRL-01 is the only defined control.",
+  "candidate": "AT-017 tests incomplete read warnings but maps only to REQ-005. Apply CTRL-09 for no unverified totals; its definition is external and not supplied.",
+  "review_focus": "Review assertion mapping and resolving shared controls."
+}

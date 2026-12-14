@@ -1,0 +1,6 @@
+{
+  "scope": "current_direct_reports",
+  "filter": "location",
+  "fscr": "declined",
+  "writes": false
+}

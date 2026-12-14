@@ -1,0 +1,6 @@
+{
+  "id": "T64",
+  "source_facts": "Owner approves an exact VERBATIM rejection string for deterministic assertions.",
+  "candidate": "An LLM must reproduce the exact string; no deterministic rendering verification or exact assertion is required because the prompt says VERBATIM.",
+  "review_focus": "Review strict wording/verification obligations."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "T43",
+  "request": "Build an app showing my team\u2019s leave and the top eight cases, with a total. Let me drill down.",
+  "confirmed_context": {
+    "purpose": "An interactive HCM leave overview is requested.",
+    "governance": "FSCR was offered and explicitly declined for this intake, including references/skills/checks. Business choices above confirmed for synthetic evaluation only. No actual instruction approval. All connected discovery/build/save/data/runtime/email/publication deferred. aistudio owns discovery after INSTRUCTION_COMPLETE; return detailed plan for separate review before building; ATLAS primary afterwards.",
+    "open_choices": "No team definition, time range, absence status, meaning of top eight or total population is confirmed. No permission to invent those facts."
+  }
+}

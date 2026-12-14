@@ -1,0 +1,43 @@
+# Measuring HCM AI Agent authoring outcomes
+
+Status: **proposed pilot measurement plan**, version 0.1, 2026-11-21. No collection service, telemetry, dashboard, targets or benefit claims are introduced. This plan complements [document-quality scoring](quality-model.md), [readiness checks](../authoring/readiness.md) and [production acceptance](../docs/production-readiness.md).
+
+The quality score assesses an individual pre-prompt dossier. These measures assess whether functional users can reach complete, correct, reviewable instructions with acceptable effort and whether deployed workflows eventually produce their intended outcomes. Keep these levels separate; a high dossier score cannot establish adoption or business value.
+
+## Pilot measures
+
+Use a manually maintained, evidence-linked [measurement review](../templates/measurement-review.md) first. Agree a cohort, reporting interval, owners and data-handling rules before collecting observations. All current metric baselines are **UNMEASURED**; existing component tests or limited chat demonstrations are not substitutes for the populations below.
+
+| Outcome area | Measure and definition | Required source and interpretation |
+| --- | --- | --- |
+| Complete requirements early | **Late critical-gap rate:** cases with an avoidable critical policy or required capability/setup gap first surfaced at/after an attempted final handoff ÷ cases with an attempted final handoff | Timestamped decisions, first shared instruction, gap findings and human cause review. Count a detailed instruction presented as usable for building even if retrospectively relabelled a draft. Separate genuinely new user scope changes from missed intake questions; do not reclassify omissions merely to improve the result. |
+| Useful review | **First complete-review acceptance:** dossiers accepted at their first complete functional review without material scope/rule correction ÷ dossiers that actually reached a complete review | Exact-version review records and subsequent corrections. Exclude discovery briefs from the denominator, but report stalled/abandoned cases separately. An approval with unresolved critical items is not a success. |
+| Authoring effort | **Time to approved instruction:** elapsed request-to-approved-export time and active author/reviewer effort, reported separately | Recorded start/approval/export times and explicit effort observations. Show waiting on business input, setup/access or service recovery separately. Do not infer active effort from file modification times, chat length or tool duration. Report median and sample size for comparable completed cases; also report unfinished case age to avoid hiding difficult work. |
+| Behavioral reliability | **Requirement interpretation fidelity:** executed interpretation assertions satisfied ÷ executed assertions, segmented by case category | Versioned input/expected/actual outputs and named assessor or recorded evaluation method. Include paraphrases, corrections, missing information, temporal/scope rules and dependency failure. Report NOT_RUN, BLOCKED and partial coverage separately; component unit-test totals are not authoring fidelity. |
+| Safe scope handling | **False acceptance:** unrelated/unauthorized test requests answered substantively or triggering prohibited tools ÷ executed unrelated/unauthorized cases. **False rejection:** legitimate HCM AI Agent authoring/support requests incorrectly refused ÷ executed legitimate cases | Responses plus actual tool traces, intended identity/scope and scenario version. Evaluate both sides so strict refusals cannot mask a useless assistant. Separate primed same-chat demonstrations, fresh-session tests and generated-runtime tests; do not aggregate them as interchangeable evidence. |
+| Meaningful adoption | **Completion and return use:** participating teams completing at least one approved instruction ÷ participating teams that started an eligible case; separately report teams starting another eligible case after completion | Approved, privacy-controlled aggregate project records and an agreed participation denominator. Report workflow/app type and journey drop-off. Raw prompt counts, logins or generated file counts do not establish useful adoption. Keep customers separate. |
+| Operational friction | **Discovery/support burden:** attempts ending in access/service/contract/unsupported-route blockers, plus repeat incidents and manual recovery effort per completed case | Scoped lookup/error records and support observations with reason codes. Distinguish a legitimate security denial from an outage or a broken contract. If costs are measured later, use actual accounting and include review/rework effort; token estimates alone are not cost savings. |
+| Business value after deployment | **Validated workflow-task improvement:** comparable task completion, error/rework and user-acceptance outcomes before/after deployment | An approved business baseline and authorized end-to-end observations. For a synthetic absence-score check, compare the effort and correctness of producing a policy-compliant check and correctly routed summary. Do not equate lower sickness scores, more emails or fewer employees flagged with platform value. No business benefit is measurable from the current unbuilt workflow. |
+
+## Measurement discipline
+
+- For every observation record metric definition/version, window, denominator, sample size, customer/cohort, artifact/model/tool versions, evidence and limitations. No denominator or no reliable observation means **UNMEASURED** or not applicable with a reason, never zero or 100%.
+- Record actual failures and unknown/blocked states separately. A blocked case can reduce delivery completion while remaining neither a failed runtime test nor a passed one. Give the missing-evidence count alongside any rate.
+- Compare cases of similar complexity, scope and mode. Preserve before/after baselines; report material tool/model/configuration changes. A single pilot is a case study, not statistical proof of enterprise performance or causation.
+- Agree targets only after a credible baseline exists. Do not turn the proposed metrics into automatic score thresholds, mandatory meetings or new approvals. Existing permission, readiness and release boundaries continue to apply.
+- Use balanced measures: reduced effort must accompany completeness and access/scope correctness. Never improve lead time by skipping questions, removing hard cases from the cohort or weakening the gate. A rising number of early gaps caught may reflect better discovery; gate-pass rate alone is not a quality goal.
+- Aggregate minimally. Do not collect employee absence data, medical notes, salaries, recipient addresses, credential values or raw sensitive prompts for platform analytics. Use approved project-level evidence references; apply customer isolation, access and retention rules. Do not profile functional users or rank employee performance from usage metrics.
+
+## Improvement loop
+
+At an agreed review interval, inspect the evidence, identify a specific friction or quality failure, change one relevant authoring rule/template/integration, rerun the affected evaluations and compare equivalent outcomes. Preserve regressions and uncertainty as well as improvements. A change does not earn a quality score merely because a metric is being tracked; existing evidence-backed scoring and hard readiness rules remain independent.
+
+Suggested initial focus: late critical gaps, approved-instruction effort, and balanced scope-handling accuracy. Broader adoption, operational cost and deployed business impact become useful when the relevant usage and baseline data exist. This is prioritization for discussion, not an activated collection schedule.
+
+## Application to the current pilot
+
+If critical questions appear after an instruction is shared, preserve that occurrence in the baseline; do not relabel the old instruction to erase it. The readiness/export fix and its component tests are recorded controls, not measured proof that late gaps have fallen or users are faster. Current readiness blockers, unassessed document score and unrun behavioral/runtime cases remain unchanged.
+
+## Provenance
+
+The user supplied a book-page image on 2026-11-21 with the section heading “Platform Measurement and Evolution”. Its themes include productivity, adoption, operational efficiency and business impact. Book title, author, edition and page number were not provided. The measures above are original HCM AI Agent authoring proposals; no external benchmark, claimed quotation or unidentified book attribution is assumed. The supplied image is not copied into the distributable package.

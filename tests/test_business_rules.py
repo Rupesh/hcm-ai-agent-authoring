@@ -1,0 +1,322 @@
+"""Final business review is separate from instruction approval and implementation."""
+import copy
+import json
+import unittest
+import subprocess
+import sys
+import io
+from contextlib import redirect_stdout
+from unittest.mock import patch
+
+import business_rules_stub as fixture
+import test_readiness
+import test_experience_contract
+gate = test_readiness.gate
+
+
+class BusinessRuleTests(unittest.TestCase):
+    def setUp(self):
+        self.f = test_readiness.ReadinessTests()
+        self.f.setUp()
+        self.addCleanup(self.f.doCleanups)
+        self.root = self.f.root
+        self.record = json.loads((self.root / 'business-rule-confirmation.json').read_text())
+
+    def envelope(self):
+        confirmation = self.record['confirmation']
+        response = 'Synthetic owner response for this review. No actual approval.'
+        body = fixture.rules.response_envelope(self.record, confirmation, response)
+        data = json.dumps(body).encode()
+        (self.root / 'business-rule-response.json').write_bytes(data)
+        confirmation['evidence'] = {'path': 'business-rule-response.json', 'sha256': fixture.rules.sha(data), 'quote': response}
+
+    def save(self):
+        data = json.dumps(self.record).encode()
+        (self.root / 'business-rule-confirmation.json').write_bytes(data)
+        self.f.manifest['businessRules']['sha256'] = fixture.rules.sha(data)
+        self.f.save()
+
+    def check(self):
+        return gate.assess(self.root, 'business_rules')
+
+    def test_three_paths(self):
+        self.assertEqual(self.check()['marker'], 'BUSINESS_RULES_CONFIRMED')
+        f = test_experience_contract.ExperienceTests()
+        f.setUp()
+        self.addCleanup(f.doCleanups)
+        self.assertTrue(gate.assess(f.root, 'business_rules')['ready'])
+        f.claw()
+        result = gate.assess(f.root, 'business_rules')
+        self.assertTrue(result['ready'], result)
+        self.assertEqual(result['businessRuleConfirmation']['authoringPath'], 'fusion_claw')
+
+    def test_confirmation_before_instruction_exists(self):
+        (self.root / 'instruction.md').unlink()
+        self.assertTrue(self.check()['ready'])
+        self.assertFalse(gate.assess(self.root)['ready'])
+
+    def test_pending_or_legacy_does_not_inherit_instruction_approval(self):
+        self.record['confirmation'] = {'status': 'pending'}
+        self.save()
+        for purpose in ('business_rules', 'review', 'handoff', 'build'):
+            self.assertFalse(gate.assess(self.root, purpose)['ready'])
+        self.f.manifest.pop('businessRules')
+        self.f.save()
+        self.assertFalse(self.check()['ready'])
+
+    def test_business_confirmation_does_not_approve_instruction_or_build(self):
+        self.f.manifest['review'] = {'status': 'pending'}
+        self.f.save()
+        self.assertTrue(self.check()['ready'])
+        self.assertFalse(gate.assess(self.root)['ready'])
+        self.assertFalse(gate.assess(self.root, 'build')['ready'])
+
+    def test_stale_sources_reviews_and_responses(self):
+        for name in ('request.md', 'decisions.md', 'requirements.md', 'spec.md',
+                     'business-rule-review.md', 'business-rule-response.json'):
+            p = self.root / name
+            original = p.read_bytes()
+            with self.subTest(name=name):
+                p.write_bytes(original + b' changed')
+                self.assertFalse(self.check()['ready'])
+                p.write_bytes(original)
+        self.assertTrue(self.check()['ready'])
+
+    def test_proposals_questions_and_wrong_snapshot_block(self):
+        original = copy.deepcopy(self.record)
+        for change in ('proposal', 'snapshot', 'owner', 'response', 'question'):
+            self.record = copy.deepcopy(original)
+            c = self.record['confirmation']
+            if change == 'proposal': c['acceptedProposalIds'] = []
+            if change == 'snapshot': c['reviewedSnapshot'] = '0' * 64
+            if change == 'owner': c['reviewerRole'] = 'builder'
+            if change == 'response': c['evidence']['quote'] = 'not present in response'
+            if change == 'question': self.record['openQuestions'] = ['Whose records?']
+            self.save()
+            self.assertFalse(self.check()['ready'], change)
+
+    def test_changes_requested_blocks(self):
+        self.record['confirmation']['status'] = 'changes_requested'
+        del self.record['confirmation']['acceptedProposalIds']
+        self.save()
+        self.assertFalse(self.check()['ready'])
+
+    def test_rule_coverage_and_delegation(self):
+        draft = {'businessRulesVersion': '2', 'rules': copy.deepcopy(self.record['rules']),
+                 'openQuestions': [], 'delegatedRequirements': []}
+        draft['rules'][0]['requirementIds'] = ['REQ-999']
+        with self.assertRaises(ValueError):
+            fixture.rules.prepare(self.root, self.f.state, self.f.manifest, draft)
+        draft['rules'] = []
+        with self.assertRaises(ValueError):
+            fixture.rules.prepare(self.root, self.f.state, self.f.manifest, draft)
+
+    def test_prepare_is_pending_and_requires_actual_user_response(self):
+        draft = {'businessRulesVersion': '2', 'rules': self.record['rules'], 'openQuestions': [], 'delegatedRequirements': []}
+        record, document = fixture.rules.prepare(self.root, self.f.state, self.f.manifest, draft)
+        self.assertEqual(record['confirmation'], {'status': 'pending'})
+        self.assertIn('PROPOSAL', document)
+        self.assertIn('artifact creation', document)
+
+    def test_case_version_and_path_changes_block(self):
+        self.f.state['useCase'] = 'other-case'
+        self.f.save()
+        self.assertFalse(self.check()['ready'])
+        self.f.state['useCase'] = 'synthetic-case'
+        self.f.state['versions']['requirements'] = 'new'
+        self.f.save()
+        self.assertFalse(self.check()['ready'])
+        with self.assertRaises(ValueError):
+            fixture.rules.local(self.root, '../outside.md')
+
+    def test_export_snapshot_includes_confirmation_inputs_and_rejects_change(self):
+        snapshot = gate.Snapshot(self.root)
+        self.assertTrue(gate.assess(self.root, 'handoff', _snapshot=snapshot)['ready'])
+        names = {row['path'] for row in snapshot.receipt_inputs()}
+        self.assertTrue({'business-rule-confirmation.json', 'business-rule-review.md',
+                         'business-rule-response.json', 'request.md', 'decisions.md'} <= names)
+        (self.root / 'business-rule-response.json').write_text('changed')
+        with self.assertRaises(ValueError):
+            snapshot.assert_current()
+
+    def test_confirmation_change_invalidates_existing_instruction_approval(self):
+        self.record['confirmation']['reviewer'] = 'Another synthetic owner'
+        self.envelope()
+        self.save()
+        self.assertTrue(self.check()['ready'])
+        self.assertFalse(gate.assess(self.root)['ready'])
+
+    def test_duplicate_json_and_untrusted_role_alias_rejected(self):
+        with self.assertRaises(ValueError):
+            fixture.rules.parse(b'{"schemaVersion":"1.0","schemaVersion":"1.0"}')
+        ev = self.record['confirmation']['evidence']
+        ev.update(path='request.md', sha256=fixture.rules.sha((self.root / 'request.md').read_bytes()),
+                  quote=(self.root / 'request.md').read_text(encoding='utf-8'))
+        self.save()
+        self.assertFalse(self.check()['ready'])
+
+    def test_check_only_is_read_only_and_app_companion_changes_invalidate(self):
+        before = {p.name: p.read_bytes() for p in self.root.iterdir() if p.is_file()}
+        self.assertTrue(self.check()['ready'])
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir() if p.is_file()})
+        f = test_experience_contract.ExperienceTests()
+        f.setUp()
+        self.addCleanup(f.doCleanups)
+        p = f.root / 'experience.json'
+        p.write_bytes(p.read_bytes() + b' ')
+        self.assertFalse(gate.assess(f.root, 'business_rules')['ready'])
+
+    def test_cli_prepare_preserves_prior_files_and_never_confirms(self):
+        draft = {'businessRulesVersion': '2', 'rules': self.record['rules'], 'openQuestions': [], 'delegatedRequirements': []}
+        (self.root / 'draft.json').write_text(json.dumps(draft), encoding='utf-8')
+        command = [sys.executable, str(fixture.rules.__file__), 'prepare', '--workspace', str(self.root),
+                   '--draft', 'draft.json', '--record', 'confirmation-2.json', '--review', 'rules-2.md']
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(json.loads((self.root / 'confirmation-2.json').read_text())['confirmation'], {'status': 'pending'})
+        before = {p.name: p.read_bytes() for p in self.root.iterdir() if p.is_file()}
+        self.assertEqual(subprocess.run(command, capture_output=True, timeout=30).returncode, 2)
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir() if p.is_file()})
+
+    def paths(self):
+        yield self.f
+        for claw in (False, True):
+            app = test_experience_contract.ExperienceTests()
+            app.setUp()
+            self.addCleanup(app.doCleanups)
+            if claw:
+                app.claw()
+            yield app.fixture
+
+    def test_unresolved_business_criteria_stop_all_three_paths(self):
+        for f in self.paths():
+            with self.subTest(path=f.manifest['artifactProfile'], features=f.manifest['features']):
+                self.assertTrue(gate.assess(f.root, 'business_rules')['ready'])
+                for key, kind in gate.required_criteria(f.manifest, gate.load_profiles()).items():
+                    if kind != 'business':
+                        continue
+                    row = copy.deepcopy(f.manifest['checks'][key])
+                    f.manifest['checks'][key]['status'] = 'pending'
+                    f.save()
+                    result = gate.assess(f.root, 'business_rules')
+                    self.assertFalse(result['ready'], key)
+                    self.assertIn(key, {i['id'] for i in result['issues']})
+                    f.manifest['checks'][key] = row
+                f.save()
+                # No builder schema, function or runtime proof is required here.
+                self.assertTrue(gate.assess(f.root, 'business_rules')['ready'])
+
+    def test_unchanged_old_response_cannot_be_rebound_on_any_path(self):
+        for f in self.paths():
+            r = json.loads((f.root / 'business-rule-confirmation.json').read_text())
+            old = (f.root / 'business-rule-response.json').read_bytes()
+            r['rules'][0]['text'] = 'A different business rule requiring renewed review.'
+            r['versions']['businessRules'] = 'synthetic-2'
+            review = fixture.rules.render(r).encode()
+            (f.root / 'business-rule-review.md').write_bytes(review)
+            r['reviewDocument']['sha256'] = fixture.rules.sha(review)
+            r['snapshotDigest'] = fixture.rules.digest(r)
+            r['confirmation']['reviewedSnapshot'] = r['snapshotDigest']
+            data = json.dumps(r).encode()
+            (f.root / 'business-rule-confirmation.json').write_bytes(data)
+            f.manifest['businessRules']['sha256'] = fixture.rules.sha(data)
+            f.save()
+            result = gate.assess(f.root, 'business_rules')
+            self.assertFalse(result['ready'])
+            self.assertIn('different review snapshot', str(result['issues']))
+            self.assertEqual((f.root / 'business-rule-response.json').read_bytes(), old)
+
+    def test_response_context_rejects_changed_case_path_proposals_and_decision(self):
+        response_path = self.root / 'business-rule-response.json'
+        original = json.loads(response_path.read_text())
+        for field, value in [('case', {'customerContext': 'other', 'useCase': 'other'}),
+                             ('authoringPath', 'fusion_claw'), ('acceptedProposalIds', []),
+                             ('status', 'changes_requested'), ('reviewer', 'different owner'),
+                             ('date', '2026-12-14')]:
+            with self.subTest(field=field):
+                envelope = copy.deepcopy(original)
+                envelope[field] = value
+                data = json.dumps(envelope).encode()
+                response_path.write_bytes(data)
+                self.record['confirmation']['evidence']['sha256'] = fixture.rules.sha(data)
+                self.save()
+                self.assertFalse(self.check()['ready'])
+
+    def test_valid_changes_requested_is_a_nonpassing_decision(self):
+        c = self.record['confirmation']
+        c['status'] = 'changes_requested'
+        del c['acceptedProposalIds']
+        self.envelope()
+        self.save()
+        result = self.check()
+        self.assertFalse(result['ready'])
+        self.assertEqual(result['businessRuleConfirmation']['status'], 'changes_requested')
+
+    def test_envelope_does_not_supply_missing_instruction_approval_on_any_path(self):
+        for f in self.paths():
+            f.manifest['review'] = {'status': 'pending'}
+            f.save()
+            self.assertTrue(gate.assess(f.root, 'business_rules')['ready'])
+            self.assertFalse(gate.assess(f.root, 'handoff')['ready'])
+            self.assertFalse(gate.assess(f.root, 'build')['ready'])
+
+    def prepare_in_process(self):
+        draft = {'businessRulesVersion': '2', 'rules': self.record['rules'], 'openQuestions': [], 'delegatedRequirements': []}
+        (self.root / 'draft.json').write_text(json.dumps(draft), encoding='utf-8')
+        argv = ['business_rules.py', 'prepare', '--workspace', str(self.root), '--draft', 'draft.json',
+                '--record', 'confirmation-2.json', '--review', 'rules-2.md']
+        with patch.object(sys, 'argv', argv), patch.dict(sys.modules, {'readiness': gate}), redirect_stdout(io.StringIO()):
+            return fixture.rules.main()
+
+    def test_prepare_rejects_observed_concurrent_manifest_change(self):
+        original = fixture.rules.prepare
+
+        def changed(*args, **kwargs):
+            result = original(*args, **kwargs)
+            self.f.manifest['checks']['scope_and_actions']['status'] = 'pending'
+            self.f.save()
+            return result
+
+        with patch.object(fixture.rules, 'prepare', side_effect=changed):
+            self.assertEqual(self.prepare_in_process(), 2)
+        current = json.loads((self.root / 'readiness.json').read_text())
+        self.assertEqual(current['checks']['scope_and_actions']['status'], 'pending')
+        self.assertNotEqual(current['businessRules']['path'], 'confirmation-2.json')
+        self.assertEqual(list(self.root.glob('.business-rules-*.tmp')), [])
+        self.assertEqual(json.loads((self.root / 'confirmation-2.json').read_text())['confirmation'], {'status': 'pending'})
+
+    def test_manifest_write_or_replace_failure_preserves_original(self):
+        for boundary in ('fsync', 'replace'):
+            with self.subTest(boundary=boundary):
+                before = (self.root / 'readiness.json').read_bytes()
+                snapshot = gate.Snapshot(self.root)
+                snapshot.read(self.root / 'readiness.json')
+                with patch.object(fixture.rules.os, boundary, side_effect=OSError('Injected interruption')):
+                    with self.assertRaises(OSError):
+                        fixture.rules.atomic_register(snapshot, self.root / 'readiness.json', b'new pending manifest')
+                self.assertEqual((self.root / 'readiness.json').read_bytes(), before)
+                self.assertEqual(list(self.root.glob('.business-rules-*.tmp')), [])
+
+    def test_preparation_rejects_observed_source_change(self):
+        original = fixture.rules.prepare
+
+        def changed(*args, **kwargs):
+            result = original(*args, **kwargs)
+            p = self.root / 'decisions.md'
+            p.write_bytes(p.read_bytes() + b'\nNew business choice after review preparation.')
+            return result
+
+        before = (self.root / 'readiness.json').read_bytes()
+        with patch.object(fixture.rules, 'prepare', side_effect=changed):
+            self.assertEqual(self.prepare_in_process(), 2)
+        self.assertEqual((self.root / 'readiness.json').read_bytes(), before)
+
+    def test_review_renderer_has_clean_labels(self):
+        document = fixture.rules.render(self.record)
+        self.assertIn('Final business rules -', document)
+        self.assertIn('PROPOSAL - needs final acceptance', document)
+        self.assertNotIn('\u00e2\u20ac', document)
+
+
+if __name__ == '__main__':
+    unittest.main()

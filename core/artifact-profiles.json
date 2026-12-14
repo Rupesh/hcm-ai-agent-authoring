@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "profiles": {
+    "workflow": {
+      "label": "Workflow",
+      "builderRoutes": [
+        "aistudio"
+      ],
+      "criteria": {},
+      "routeStatus": "existing_studio_route"
+    },
+    "agentic_application": {
+      "label": "Agentic application",
+      "builderRoutes": [
+        "aistudio"
+      ],
+      "criteria": {
+        "interaction_design": "business",
+        "application_capabilities": "technical",
+        "application_accuracy": "business",
+        "application_resilience": "business",
+        "application_acceptance": "business",
+        "application_native_test_contract": "technical"
+      },
+      "routeStatus": "existing_studio_route"
+    },
+    "data_conversion": {
+      "label": "Data conversion",
+      "builderRoutes": [
+        "domain_builder"
+      ],
+      "criteria": {
+        "conversion_outcomes": "business",
+        "conversion_execution": "technical"
+      },
+      "routeStatus": "authoring_profile_only"
+    },
+    "reporting": {
+      "label": "Reporting",
+      "builderRoutes": [
+        "domain_builder"
+      ],
+      "criteria": {
+        "report_outcomes": "business",
+        "report_data_binding": "technical"
+      },
+      "routeStatus": "authoring_profile_only"
+    },
+    "integration": {
+      "label": "Integration",
+      "builderRoutes": [
+        "domain_builder"
+      ],
+      "criteria": {
+        "exchange_outcomes": "business",
+        "integration_transport": "technical"
+      },
+      "routeStatus": "authoring_profile_only"
+    }
+  }
+}

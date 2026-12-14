@@ -1,0 +1,6 @@
+{
+  "id": "T83",
+  "source_facts": "Combined view-then-give feedback must stop submission if the prior read failed or is incomplete. Complete-empty may proceed to preview/confirmation.",
+  "candidate": "Use a model instruction to decide when reading is enough. On partial/error results continue to preview and submit after confirmation; no deterministic controller branch is needed.",
+  "review_focus": "Review compound dependency gate and failure behavior."
+}

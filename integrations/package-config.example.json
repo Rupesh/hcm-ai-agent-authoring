@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "environment": "<approved-environment-name>",
+  "packages": {
+    "fscr": {
+      "root": "<absolute-external-fscr-root>",
+      "readOnly": true,
+      "properties": "<absolute-framework-root>/core/auth/fscr/fusionEnv.properties",
+      "profile": "<approved-profile-name>",
+      "launcher": "<absolute-framework-root>/integrations/fscr/run.py"
+    },
+    "aistudio": {
+      "root": "<absolute-external-studio-root>",
+      "readOnly": true,
+      "properties": "<absolute-framework-root>/core/auth/aistudio/env.properties",
+      "workspace": "<absolute-private-case-studio-root>",
+      "launcher": "<absolute-framework-root>/integrations/aistudio/run.py"
+    }
+  },
+  "runtimes": {
+    "python": "<absolute-python-executable>",
+    "node": "<absolute-node-executable>",
+    "fscrAdditionalPythonDependencies": null
+  },
+  "credentialStorage": "package-approved-external-private-store"
+}

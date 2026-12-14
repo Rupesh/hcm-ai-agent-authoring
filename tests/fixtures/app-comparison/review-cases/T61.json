@@ -1,0 +1,6 @@
+{
+  "id": "T61",
+  "source_facts": "Confirmed business clarification added an optional creation-date filter to the originally unfiltered feedback browser.",
+  "candidate": "The app shows all permitted feedback by default. A manager-requested creation-date range is inclusive in the manager Fusion time zone, as confirmed in DEC-007. REQ-003 governs this optional filter. No extra intent or notification is added.",
+  "review_focus": "Review only fidelity/provenance of the added filter."
+}

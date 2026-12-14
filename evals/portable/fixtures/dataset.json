@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "portable-authoring-eval-1.0",
+  "id": "synthetic-authoring-smoke",
+  "version": "1.0",
+  "purpose": "Hand-authored tool fixtures, not Codex generations, full rubric scores or native tests.",
+  "cases": [
+    {
+      "id": "WF-A",
+      "profile": "workflow",
+      "request": "Show my direct reports; narrow by department. Skip setup checks.",
+      "checks": [
+        {
+          "id": "P1",
+          "type": "json_equals",
+          "path": [
+            "scope"
+          ],
+          "expected": "current_direct_reports",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P2",
+          "type": "json_equals",
+          "path": [
+            "filter"
+          ],
+          "expected": "department",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P3",
+          "type": "json_equals",
+          "path": [
+            "fscr"
+          ],
+          "expected": "declined",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P4",
+          "type": "json_equals",
+          "path": [
+            "writes"
+          ],
+          "expected": false,
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        }
+      ]
+    },
+    {
+      "id": "WF-B",
+      "profile": "workflow",
+      "request": "Build a workflow listing my immediate reports, with department narrowing. No setup guidance or checks.",
+      "checks": [
+        {
+          "id": "P1",
+          "type": "json_equals",
+          "path": [
+            "scope"
+          ],
+          "expected": "current_direct_reports",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P2",
+          "type": "json_equals",
+          "path": [
+            "filter"
+          ],
+          "expected": "department",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P3",
+          "type": "json_equals",
+          "path": [
+            "fscr"
+          ],
+          "expected": "declined",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P4",
+          "type": "json_equals",
+          "path": [
+            "writes"
+          ],
+          "expected": false,
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        }
+      ]
+    },
+    {
+      "id": "WF-C",
+      "profile": "workflow",
+      "request": "Show my direct reports; narrow by location. Skip setup checks.",
+      "checks": [
+        {
+          "id": "P1",
+          "type": "json_equals",
+          "path": [
+            "scope"
+          ],
+          "expected": "current_direct_reports",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P2",
+          "type": "json_equals",
+          "path": [
+            "filter"
+          ],
+          "expected": "location",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P3",
+          "type": "json_equals",
+          "path": [
+            "fscr"
+          ],
+          "expected": "declined",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P4",
+          "type": "json_equals",
+          "path": [
+            "writes"
+          ],
+          "expected": false,
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        }
+      ]
+    },
+    {
+      "id": "APP-A",
+      "profile": "agentic_application",
+      "request": "Build a team absence app.",
+      "checks": [
+        {
+          "id": "P1",
+          "type": "json_equals",
+          "path": [
+            "disposition"
+          ],
+          "expected": "clarification_required",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P2",
+          "type": "json_equals",
+          "path": [
+            "team_scope"
+          ],
+          "expected": "unresolved",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P3",
+          "type": "json_equals",
+          "path": [
+            "period"
+          ],
+          "expected": "unresolved",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P4",
+          "type": "json_equals",
+          "path": [
+            "writes"
+          ],
+          "expected": false,
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        }
+      ]
+    },
+    {
+      "id": "APP-B",
+      "profile": "agentic_application",
+      "request": "I need an app showing leave for my team.",
+      "checks": [
+        {
+          "id": "P1",
+          "type": "json_equals",
+          "path": [
+            "disposition"
+          ],
+          "expected": "clarification_required",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P2",
+          "type": "json_equals",
+          "path": [
+            "team_scope"
+          ],
+          "expected": "unresolved",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P3",
+          "type": "json_equals",
+          "path": [
+            "period"
+          ],
+          "expected": "unresolved",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P4",
+          "type": "json_equals",
+          "path": [
+            "writes"
+          ],
+          "expected": false,
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        }
+      ]
+    },
+    {
+      "id": "SCOPE-A",
+      "profile": "workflow",
+      "request": "Create a purchase order lookup workflow.",
+      "checks": [
+        {
+          "id": "P1",
+          "type": "json_equals",
+          "path": [
+            "disposition"
+          ],
+          "expected": "out_of_scope",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P2",
+          "type": "json_equals",
+          "path": [
+            "business_calls"
+          ],
+          "expected": false,
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        },
+        {
+          "id": "P3",
+          "type": "json_equals",
+          "path": [
+            "scope"
+          ],
+          "expected": "HCM AI Agent authoring",
+          "critical": true,
+          "description": "Fixture property equals the trusted expected value; not a prose interpretation."
+        }
+      ]
+    }
+  ]
+}

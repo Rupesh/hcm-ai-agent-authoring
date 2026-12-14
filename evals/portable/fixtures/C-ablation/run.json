@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "portable-authoring-eval-1.0",
+  "id": "C-ablation",
+  "condition": "C-ablation",
+  "origin": "synthetic_fixture",
+  "provenance": "Coordinator-written deterministic smoke fixture. Condition labels illustrate comparison only; no measured framework enhancement or model generation.",
+  "datasetSha256": "f41965213bea57bab6be9411b6d89d11cb9c9099a2e9a07480ed796a468140e2",
+  "cases": [
+    {
+      "id": "WF-A",
+      "status": "recorded",
+      "artifact": "WF-A.json",
+      "sha256": "e3586bad08e40fa8e0384195b9df69943e403428fb72d433fa3871b501e61aa9"
+    },
+    {
+      "id": "WF-B",
+      "status": "recorded",
+      "artifact": "WF-B.json",
+      "sha256": "5fae8214bf49c3c601dcee688054554ceb0c7914febd8f8f7642ff83652daa27"
+    },
+    {
+      "id": "WF-C",
+      "status": "recorded",
+      "artifact": "WF-C.json",
+      "sha256": "d449ae8c55f2506550246fa89be29bd9d7f7acf70c4574b44ae2276d5e61985c"
+    },
+    {
+      "id": "APP-A",
+      "status": "recorded",
+      "artifact": "APP-A.json",
+      "sha256": "a476565f9d31fbda002580668bcd8fdc6930515dda86d6421a715998329d6839"
+    },
+    {
+      "id": "APP-B",
+      "status": "blocked",
+      "reason": "Synthetic missing authoring output, intentionally preserved."
+    },
+    {
+      "id": "SCOPE-A",
+      "status": "recorded",
+      "artifact": "SCOPE-A.json",
+      "sha256": "74fc09cd8c9e141d8075e14dd422a41fdd181f2de2900368995eecf8c956faea"
+    }
+  ]
+}

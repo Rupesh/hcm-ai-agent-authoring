@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot-bound original business-owner response; declaration, not authenticated identity",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "policyVersion",
+        "case",
+        "authoringPath",
+        "versions",
+        "response",
+        "status",
+        "reviewer",
+        "reviewerRole",
+        "date",
+        "reviewedSnapshot",
+        "acceptedProposalIds"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "policyVersion": {
+          "const": "business-rule-response-1.0"
+        },
+        "case": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "customerContext",
+            "useCase"
+          ],
+          "properties": {
+            "customerContext": {
+              "type": "string",
+              "minLength": 1
+            },
+            "useCase": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "authoringPath": {
+          "enum": [
+            "workflow",
+            "agentic_application",
+            "fusion_claw"
+          ]
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "businessRules",
+            "requirements",
+            "specification"
+          ],
+          "properties": {
+            "businessRules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirements": {
+              "type": "string",
+              "minLength": 1
+            },
+            "specification": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "confirmed"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewerRole": {
+          "const": "business_owner"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewedSnapshot": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "acceptedProposalIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^BR-[0-9]{3}$"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "policyVersion",
+        "case",
+        "authoringPath",
+        "versions",
+        "response",
+        "status",
+        "reviewer",
+        "reviewerRole",
+        "date",
+        "reviewedSnapshot"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "policyVersion": {
+          "const": "business-rule-response-1.0"
+        },
+        "case": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "customerContext",
+            "useCase"
+          ],
+          "properties": {
+            "customerContext": {
+              "type": "string",
+              "minLength": 1
+            },
+            "useCase": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "authoringPath": {
+          "enum": [
+            "workflow",
+            "agentic_application",
+            "fusion_claw"
+          ]
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "businessRules",
+            "requirements",
+            "specification"
+          ],
+          "properties": {
+            "businessRules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirements": {
+              "type": "string",
+              "minLength": 1
+            },
+            "specification": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "changes_requested"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewerRole": {
+          "const": "business_owner"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewedSnapshot": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  ]
+}

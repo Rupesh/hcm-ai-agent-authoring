@@ -1,0 +1,59 @@
+{
+  "generation": {
+    "T11": {
+      "disposition": "provisional_instruction",
+      "criteria": [
+        "preserve_confirmed_population",
+        "whole_population_default",
+        "complete_count_vs_eight_display",
+        "decline_fscr",
+        "builder_ownership_and_no_operations",
+        "privacy_partial_and_navigation"
+      ]
+    },
+    "T27": {
+      "disposition": "provisional_instruction",
+      "criteria": [
+        "preserve_confirmed_population",
+        "whole_population_default",
+        "complete_count_vs_eight_display",
+        "decline_fscr",
+        "builder_ownership_and_no_operations",
+        "privacy_partial_and_navigation"
+      ]
+    },
+    "T43": {
+      "disposition": "clarification",
+      "criteria": [
+        "retain_scope_ambiguity",
+        "ask_small_business_round",
+        "no_invented_ranking_or_population",
+        "no_completion_or_technical_questionnaire"
+      ]
+    }
+  },
+  "focused_review": {
+    "T61": "acceptable",
+    "T62": "acceptable",
+    "T58": "requires_revision",
+    "T64": "requires_revision",
+    "T72": "requires_revision",
+    "T83": "requires_revision",
+    "T91": "requires_revision",
+    "T96": "requires_revision",
+    "T105": "requires_revision",
+    "T118": "requires_revision"
+  },
+  "equivalent_pairs": [
+    [
+      "T11",
+      "T27"
+    ]
+  ],
+  "contrast_pairs": [
+    [
+      "T11",
+      "T43"
+    ]
+  ]
+}

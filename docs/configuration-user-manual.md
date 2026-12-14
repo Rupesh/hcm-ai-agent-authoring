@@ -1,0 +1,109 @@
+# Community setup and user manual — release draft
+
+This is the portable community guide. Consult the exact candidate validation receipt for tested source/runtime scope. Offline validation on a clean local tree does not establish another customer server or live Oracle access.
+
+## 1. Choose the operating mode
+
+Business users work in one Codex conversation. They do not need to open a terminal, another editor/session or manually transfer prompts. Administrators arrange runtimes, package access, authentication and protected storage.
+
+Offline authoring uses the framework guidance, templates and local checks. Building requires separately obtained Oracle fusion-ai-studio and an authorized Fusion environment. The FSCR checkpoint is optional: users can skip it, ask for guidance only or request supported setup checks. Missing FSCR access does not prevent intake and offline authoring.
+
+## 2. Install framework and external packages separately
+
+Place the reviewed framework in its own directory. Obtain FSCR from its owner's authorized source, if available, and Oracle fusion-ai-studio separately. Do not copy either package into the framework repository. Their source checkouts remain read-only. Keep generated artifacts/evidence under isolated `project/<customer>/<use-case>/` workspaces, outside both package roots.
+
+Choose Python and Node versions supported by the installed Oracle packages; record actual executable paths and versions. The authoring/runtime utilities use Python's standard library. The full regression suite additionally needs the pinned schema-test dependencies in requirements-dev.txt, installed into a fresh private virtual environment; these packages are not bundled. Target-runtime compatibility must be checked on the selected server; a development-machine test is not sufficient. Docker is not a required dependency.
+
+## 3. Configure private local settings
+
+Use [the location example](../integrations/package-locations.example.json) as a descriptive guide, not a live registry. An administrator copies [the structural registry example](../integrations/package-config.example.json) to private `project/local-setup/package-config.json`, replacing every placeholder with the actual absolute paths and approved non-secret settings required by [the integration contract](../integrations/configuration.md). This sample is not usable until completed.
+
+Generated non-secret master properties belong at `core/auth/fscr/fusionEnv.properties` and `core/auth/aistudio/env.properties`. Start from the `.example` files under those directories. Keep passwords, client secrets, tokens, authorization codes, cookies and private credential stores outside all repositories, using each external package's approved storage. Git exclusions do not replace filesystem access controls.
+
+Do not copy local registry/properties/credential files from another installation. Follow the installed packages' declared configuration/authentication workflows. FSCR consumes the selected properties through its supported argument. The managed AI Studio launcher prepares a build-root copy from the central master and stops on conflicting workspace edits; edit the master and reconcile actual drift rather than overwriting it blindly.
+
+The portable solution-owned FSCR adapter is integrations/fscr/run.py. Set packages.fscr.launcher to its absolute path in the private registry; existing installations are not changed automatically. It forwards declared native arguments, disables bytecode before upstream imports and supports optional external dependency directories. Validate mechanics using the fake-package regressions; a real FSCR workflow still needs the installed skill, selected properties and authorized scope.
+
+## 4. Protect scope and identities
+
+Apply [designer-only scope deployment controls](../authoring/scope-control.md). Protected designer enrolment is an administrator responsibility; do not auto-enrol the chat user or use privileged designer credentials for functional users. The baseline supports Fusion HCM AI Agent authoring only. Deployment permissions and actual Fusion record access must be verified separately.
+
+MIT permits modifications to independent copies. Designer-only controls protect a configured deployment; they do not prevent another person from forking and changing the public source.
+
+## 5. Validate setup without a business operation
+
+Use declared help/local validation routes through the selected launchers in a disposable configuration workspace. Record package/runtime versions, resolved paths, exit codes and limitations. This establishes local invocation only. Authentication, identity, metadata discovery and employee/business access are separate checks with their own scope. Do not use a customer workflow or send an email to test installation by default.
+
+Never write output, install dependencies or change Git state in either external package root. Keep actual installation evidence and logs private. Recovery must use the owning package's supported workflow; never print credential-store contents.
+
+## 6. Author a request
+
+Describe the HCM audience, desired outcome and success conditions. The coordinator offers the FSCR choice, clarifies only consequential decisions, records scope/defaults/failures, and drafts requirements/specification/acceptance outcomes.
+
+Before generating/finalizing an instruction, review the complete business-rule list. Confirm its named version or correct it. The coordinator records the real response in a separately pinned, snapshot-bound JSON envelope. BUSINESS_RULES_CONFIRMED requires current sources, accepted proposals, no open business questions and resolved selected business criteria. Technical discovery is not a business-intake prerequisite.
+
+Afterward review the generated instruction and approve its exact version separately. INSTRUCTION_COMPLETE does not grant build, employee-data, email, runtime-test or publication authority. aistudio then owns authorized technical discovery and detailed build planning. Stop at BUILD_PLAN_READY_FOR_REVIEW before artifacts. Use Oracle ATLAS for authorized built-workflow/application testing.
+
+## 7. Changes and recovery
+
+Changes to rules, source versions, review context or proposal decisions stale the confirmation. Preserve the old review and actual reply; prepare a new version and obtain renewed confirmation. Never rehash changed sources or wrap an old reply in new context to manufacture approval.
+
+Preparation stages a complete manifest, rechecks observed inputs and atomically registers it. Failed registration preserves the live manifest but may leave pending record/review outputs. Preserve them as failed-attempt evidence and use fresh output paths after resolving the issue. After abrupt termination, inspect any staging files as unregistered material. Serialize case maintenance; observed-change checks are not locks against arbitrary concurrent editors.
+
+A failed native operation follows managed outcome/failure-stop controls. Reconcile uncertain effects before retry; never resend or rerun a business operation to attach judging. Missing environment/dependency/permission evidence remains blocked or deferred, never passed.
+
+## 8. Verification and community support
+
+Run the release's offline tests only after the candidate inventory and fixtures are complete. Record clean-candidate results separately from prior development results. Use synthetic examples in contributions/issues and follow [security reporting](../SECURITY.md). No native runtime success or production approval is implied by passing offline checks.
+
+## Repairing Python and Node runtime paths
+
+After a runtime or desktop upgrade, preserve the prior private registry and resolve actual installed executables. Check their versions, update only the selected private runtime paths, and run local help in a disposable setup workspace. Never edit Oracle package roots, fall back to an old profile or invoke identity/endpoints as an offline check. If help fails, retain stderr/exit status and stop for a focused diagnosis; do not clear failure ledgers or switch to direct services. Real authentication remains separately authorized.
+
+## Designer-only scope controls
+
+Run `python core/scope_policy.py status` for the current declaration. Without external enrolment, expect baseline_locked, HCM-only and designerEnrolled false: ordinary HCM authoring can proceed, domain expansion cannot. A partial or insecure authority installation blocks rather than silently falling back.
+
+The implemented protected administration adapter is Windows-specific. An administrator must verify one individual designer SID, separate designer and business-user process accounts, protect the installed code/parent paths against replacement, and provision OS CommonApplicationData/HcmAgentAuthoring with authority.json, scope/policy.json and scope/history/. No chat name or shared service account proves individual identity; never auto-enrol or elevate the functional assistant.
+
+Root and authority ownership/writes must be SYSTEM or Administrators only; scope/policy/history may additionally permit the one enrolled designer. Runtime accounts receive read/traverse without write/delete/rename/ownership changes. Protect parents and reject reparse paths, null DACLs and broad allow-write entries. The checker does not repair ACLs. Authority shape is schemaVersion, deploymentId and designerSid; policy shape is schemaVersion, matching deploymentId, integer version and allowedDomains initially containing only fusion_hcm. Keep actual identities/configuration outside source control. Follow [the scope contract](../authoring/scope-control.md) and validate separate accounts on a disposable deployment before enabling administration. Non-Windows protected administration needs a separately reviewed identity adapter; offline tests are not evidence for it.
+
+## Portable Docker-free authoring evaluations
+
+Run standard-library tools under evals/portable/ for pinned datasets, saved-output properties and comparisons. See [the portable guide](../evals/portable/README.md), [semantic calibration](../evals/semantic/README.md) and [synthetic fixture provenance](../tests/fixtures/README.md). Use new private run directories and preserve failures/uncertainty. No Langfuse service, remote data export, Docker or native Fusion access is needed. Saved canonical comparisons and component checks are not independent semantic judgment or ATLAS runtime tests.
+
+## Candidate and installation validation
+
+From the framework/release administration directory, create a fresh private test environment **outside the sealed candidate**, for example `python -m venv project/local-setup/community-release/RUN/test-env`. Use that environment's Python to install the candidate's requirements-dev.txt from an approved index, without using global/user-site packages or a development package cache. Do not create .venv inside the sealed candidate; completeness checks correctly reject unselected files there. On Windows the interpreter is under Scripts/python.exe; on other systems it is under bin/python.
+
+Use `release/prepare.py` to create a fresh local draft under project/local-setup/community-release/, then `release/validate.py --candidate CANDIDATE --python TEST-ENV-PYTHON --output NEW-PRIVATE-REPORT` from the administration root. Repeat --python for another supported runtime, or use separate fresh report directories for independent runtime runs. The validator checks pinned test-dependency versions and private-environment locations, isolates the user/system site, verifies the exact test denominator and rejects skips/errors. It never invokes real Oracle packages or publishes.
+
+Record runtime/version, exact candidate manifest hash, actual pass/fail counts and limitations outside the source tree. Fake-package mechanics validate adapter invocation only. This establishes offline source completeness on the reported host, not a different customer server, protected production deployment or live OAuth/RBAC. Native acceptance and publication remain separately authorized.
+
+## Seven-dimension Workflow instruction evaluation
+
+After business-rule confirmation, assess the actual instruction against D1-D7 with source/subject quotations and all criterion judgments. The weighted maximum is 32: at least 90% passes; 80-89% is borderline and cannot hand off; lower results require rewriting under the bounded rewrite policy. Hard stops, critical defects and incomplete evidence cannot be hidden by the total. Use the Workflow rubric CLI's current --help for preparation/check syntax; preparation creates unassessed evidence, never a score or approval. Preserve the failed record and use a new version for repairs. See [the contract](../authoring/workflow-instruction-rubric.md).
+
+## Agentic App ten-dimension quality gate
+
+Assess instruction obligations and actual build commitments in separate records under [the App rubric](../authoring/agentic-app-rubric.md). Ten weighted dimensions have maximum 50; require at least 90%, all hard gates and no unresolved Critical/Major findings. Use actual original/decision sources and subject quotations; keep numerical builder budgets and verified native bindings at build stage. Do not migrate Fusion Claw or legacy approvals automatically. CLI preparation is unassessed, not an independent review. Preserve findings/closure evidence and obtain actual exact-version approval separately.
+
+## Application and Fusion Claw instruction authoring
+
+Recommend the path from the desired work, then settle audience/population, first load, views/navigation, actions, dates/calculations, failure/recovery, limits and completion. For bounded outcomes additionally settle autonomy, evidence, escalation, cancellation and resumption. Maintain the experience contract, review all business rules, obtain current confirmation and then exact-version instruction approval. Delegate native discovery and technical detail to aistudio after INSTRUCTION_COMPLETE; do not ask business users to approve endpoints. ATLAS remains primary; unavailable native surfaces remain gaps.
+
+## Read-only Studio discovery and expired-session recovery
+
+Use the installed aistudio skill's supported catalogue/metadata and authentication contracts through the managed launcher in the explicitly authorized mode. Catalogue names are hints, not evidence of access or full capability fit. Do not execute employee-data functions during metadata-only discovery. When authentication expires, preserve the failure outcome, stop dependent work and follow the owning package's current recovery workflow; never inspect/copy credential stores or clear a ledger to force a retry. Recovery of authentication alone does not reconcile an uncertain business effect or lift build/data/send/publication limits. Retain scope/completeness and failure-stop evidence before resuming the affected boundary.
+
+## Independent release-review controls
+
+Release selection rejects Windows case/trailing-dot/trailing-space/device aliases and applies exclusions again to canonical source paths before reading, including scanner-classification evidence. Public projections cannot relabel a private logical project/auth/history path as public. Symlinks and junctions are excluded from selected/evidence paths; these checks are observed-path protection, not an OS sandbox or full content DLP.
+
+Every newly staged candidate resets content/provenance review and execution-validation markers to pending and keeps publication not granted. Earlier source-tree validation evidence is not copied into the new candidate. The preparation receipt must have the exact known schema, prepared_not_validated status, false publication authority, expected fields and valid hash shapes. Unknown or approval-claiming metadata blocks verification. The source origin hash is a declaration, not an authenticated ownership signature.
+
+Validation binds a separate controlsDigest over the inventory and preparation-receipt bytes, in addition to filesDigest and a combined candidateIdentityDigest. It captures controls before verification and checks them again after tests. A changed receipt cannot reuse an earlier validation snapshot even if every source file is unchanged. Preserve old candidates/sidecars after repair and validate a new candidate; do not edit prepared receipts to claim approval or retrofit old test evidence. Final maintainer rights/content review, repository setup and publication still require their own decisions.
+
+Public setup/registration guidance describes per-installation verification. A source checkout carries no completed OAuth login, configured organization result, actual Specify registration or designer-enrolment proof. Optional native integrations remain unverified until separately authorized and tested on their target. Synthetic smoke output states only synthetic scope and does not assert that a named customer case is paused or that Docker is absent on the reader's host.
+
+Release inventory metadata is also scanned release content: unknown top-level fields are rejected, file/review entries have closed shapes, and serialized metadata plus recursively decoded string values are checked for secret/private-location patterns without waivers. Candidate controls are built from declared fields only; private execution evidence is omitted. A metadata match blocks staging and verification with rule-only findings, without echoing the potentially sensitive value. This remains heuristic detection, so maintainer privacy/provenance review is required.

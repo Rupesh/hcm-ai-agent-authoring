@@ -1,0 +1,313 @@
+"""Offline final business-rule confirmation. No model, package or service calls."""
+import argparse
+from datetime import date
+import hashlib
+import json
+import os
+import tempfile
+from pathlib import Path, PureWindowsPath
+import re
+
+POLICY = 'business-rule-confirmation-1.1'
+RESPONSE_POLICY = 'business-rule-response-1.0'
+REF = {'path', 'sha256'}
+BASE = {'schemaVersion', 'policyVersion', 'authoringPath', 'case', 'versions', 'sources',
+        'rules', 'delegatedRequirements', 'openQuestions', 'reviewDocument', 'snapshotDigest', 'confirmation'}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip()) and value.strip().lower() not in {'tbd', 'todo', 'pending', 'unknown'}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def parse(data):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, 'Duplicate business-rule JSON key')
+            result[key] = value
+        return result
+    result = json.loads(data.decode('utf-8-sig'), object_pairs_hook=unique)
+    require(isinstance(result, dict), 'Business-rule record must be an object')
+    return result
+
+
+def local(workspace, value):
+    require(isinstance(value, str) and value and '\\' not in value and ':' not in value,
+            'Use a case-relative business-rule evidence path')
+    p = Path(value)
+    require(not p.is_absolute() and not PureWindowsPath(value).drive and '..' not in p.parts,
+            'Business-rule path escapes its case')
+    result = (workspace / p).resolve()
+    require(result.is_relative_to(workspace), 'Business-rule evidence escapes its case')
+    return result
+
+
+def authoring_path(manifest):
+    profile = manifest.get('artifactProfile')
+    if profile == 'workflow':
+        require('autonomous_outcomes' not in manifest.get('features', []), 'Outcome feature needs the application profile')
+        return 'workflow'
+    if profile == 'agentic_application':
+        return 'fusion_claw' if 'autonomous_outcomes' in manifest.get('features', []) else 'agentic_application'
+    return None
+
+
+def source_paths(state, manifest):
+    a = state['artifacts']
+    result = {'request': a.get('request', 'request.md'), 'decisions': a.get('decisions', 'decisions.md'),
+              'requirements': a['requirements'], 'specification': a['workflow-spec']}
+    if manifest.get('artifactProfile') == 'agentic_application':
+        result['experience'] = manifest['instructionContract']['experienceContract']['path']
+    return result
+
+
+def render(record):
+    """Same human-visible rules/defaults are pinned, not a hidden parallel list."""
+    v = record['versions']
+    lines = ['# Final business rules - ' + v['businessRules'], '',
+             'Path: ' + record['authoringPath'] + '. Requirements: ' + v['requirements'] +
+             '; specification: ' + v['specification'] + '.', '',
+             'Review the complete business behavior below before instruction generation. '
+             'Correct any rule or proposal now. Silence and earlier individual answers are not this confirmation.', '']
+    for rule in record['rules']:
+        label = 'PROPOSAL - needs final acceptance' if rule['origin'] == 'proposal' else 'Recorded intake decision - included in this final review'
+        lines += ['## ' + rule['id'] + ' - ' + label, '', rule['text'], '',
+                  'Requirements: ' + ', '.join(rule['requirementIds']) + '.', '']
+    lines += ['## Open business questions', '']
+    lines += ['- ' + q for q in record['openQuestions']] or ['None.']
+    lines += ['', '## Builder-owned work', '',
+              'Technical discovery, supported bindings and validation remain with the assigned builder. '
+              'You are confirming business behavior, not API, schema or implementation details.', '']
+    if record['delegatedRequirements']:
+        lines += ['Delegated requirement IDs: ' + ', '.join(sorted(r for d in record['delegatedRequirements'] for r in d['requirementIds'])) + '.', '']
+    lines += ['## Confirmation boundary', '',
+              'Confirm this named business-rule version, including every listed proposal, or request corrections. '
+              'Confirmation permits instruction preparation only. Final instruction approval, builder discovery, '
+              'artifact creation, employee-data access, testing, sends and publication remain separate.', '']
+    return '\n'.join(lines)
+
+
+def digest(record):
+    return sha(json.dumps({k: record[k] for k in BASE - {'snapshotDigest', 'confirmation'}},
+                          sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+
+
+def payload(record, state, manifest, texts):
+    require(set(record) == BASE and record['schemaVersion'] == '1.0' and record['policyVersion'] == POLICY,
+            'Unknown business-rule confirmation contract')
+    require(record['authoringPath'] == authoring_path(manifest), 'Business-rule path changed; review again')
+    require(record['case'] == {k: state.get(k) for k in ('customerContext', 'useCase')} and
+            all(text(v) for v in record['case'].values()), 'Business-rule confirmation belongs to another case')
+    versions = record['versions']
+    require(isinstance(versions, dict) and set(versions) == {'businessRules', 'requirements', 'specification'} and
+            all(text(v) for v in versions.values()), 'Business-rule versions must be explicit')
+    require(all(versions[k] == state['versions'][k] == manifest['versions'][k] for k in ('requirements', 'specification')),
+            'Business-rule source versions changed; review again')
+    require(set(record['sources']) == set(source_paths(state, manifest)), 'Missing canonical business-rule sources')
+    ids = set(re.findall(r'^\|\s*(REQ-\d{3})\s*\|', texts['requirements'], re.M))
+    require(ids, 'Business-rule review needs requirement IDs')
+    require(isinstance(record['rules'], list) and record['rules'], 'Business-rule list is missing')
+    seen, covered = set(), set()
+    for rule in record['rules']:
+        require(isinstance(rule, dict) and set(rule) == {'id', 'text', 'requirementIds', 'origin', 'evidence'}, 'Invalid business-rule row')
+        require(isinstance(rule['id'], str) and re.fullmatch(r'BR-\d{3}', rule['id']) and rule['id'] not in seen,
+                'Unique stable business-rule IDs required')
+        seen.add(rule['id'])
+        require(text(rule['text']) and not re.search(r'<(?:resolve|insert|replace|tbd)[^>]*>', rule['text'], re.I),
+                'Business-rule text is unresolved')
+        reqs = rule['requirementIds']
+        require(isinstance(reqs, list) and reqs and len(set(reqs)) == len(reqs) and set(reqs) <= ids,
+                'Business rule needs valid requirement mappings')
+        covered.update(reqs)
+        require(rule['origin'] in {'intake_decision', 'proposal'}, 'Label each business rule as intake decision or proposal')
+        require(isinstance(rule['evidence'], list), 'Business-rule provenance must be a list')
+        require(rule['origin'] == 'proposal' or bool(rule['evidence']), 'Intake decision needs original decision evidence')
+        for ev in rule['evidence']:
+            require(isinstance(ev, dict) and set(ev) == {'source', 'quote'} and ev['source'] in {'request', 'decisions'} and text(ev['quote']),
+                    'Quote actual request/decision evidence, not generated instruction text')
+            require(ev['quote'].replace('\r\n', '\n') in texts[ev['source']].replace('\r\n', '\n'), 'Business-rule source quote not found')
+    delegated = record['delegatedRequirements']
+    require(isinstance(delegated, list), 'Delegated requirement list required')
+    technical = set()
+    for row in delegated:
+        require(isinstance(row, dict) and set(row) == {'requirementIds', 'owner', 'reason', 'stopRule'}, 'Invalid builder delegation')
+        values = row['requirementIds']
+        require(isinstance(values, list) and values and len(set(values)) == len(values) and set(values) <= ids and not technical.intersection(values),
+                'Unknown/duplicate delegated requirements')
+        require(row['owner'] == manifest.get('builderRoute') and text(row['reason']) and row['stopRule'] == 'verify_before_use',
+                'Technical-only delegation needs owning builder and verify-before-use stop')
+        technical.update(values)
+    require(not (covered & technical) and covered | technical == ids,
+            'Every requirement needs business-rule coverage or explicit technical delegation, never both')
+    require(isinstance(record['openQuestions'], list) and all(text(q) for q in record['openQuestions']), 'Invalid open business questions')
+
+
+def prepare(workspace, state, manifest, draft, review='business-rule-review.md', reader=None):
+    """Return a pending record and deterministic review; does not grant approval."""
+    workspace = Path(workspace).resolve()
+    require(authoring_path(manifest) is not None, 'Checkpoint currently covers Workflow, Agentic App and Fusion Claw only')
+    require(isinstance(draft, dict) and set(draft) == {'businessRulesVersion', 'rules', 'delegatedRequirements', 'openQuestions'}, 'Invalid business-rule draft fields')
+    paths = source_paths(state, manifest)
+    read = reader or (lambda p: p.read_bytes())
+    sources, texts = {}, {}
+    for role, path in paths.items():
+        data = read(local(workspace, path))
+        sources[role] = {'path': path, 'sha256': sha(data)}
+        texts[role] = data.decode('utf-8-sig')
+    record = {'schemaVersion': '1.0', 'policyVersion': POLICY, 'authoringPath': authoring_path(manifest),
+              'case': {k: state.get(k) for k in ('customerContext', 'useCase')},
+              'versions': {**{k: state['versions'][k] for k in ('requirements', 'specification')}, 'businessRules': draft['businessRulesVersion']},
+              'sources': sources, **{k: draft[k] for k in ('rules', 'delegatedRequirements', 'openQuestions')},
+              'reviewDocument': {'path': review, 'sha256': ''}, 'snapshotDigest': '', 'confirmation': {'status': 'pending'}}
+    local(workspace, review)
+    require(review not in paths.values(), 'Review document must not overwrite a source')
+    payload(record, state, manifest, texts)
+    document = render(record)
+    record['reviewDocument']['sha256'] = sha(document.encode('utf-8'))
+    record['snapshotDigest'] = digest(record)
+    return record, document
+
+
+def response_envelope(record, confirmation, response):
+    """Bind recorded user wording to its review context; does not authenticate/approve it."""
+    require(confirmation.get('status') in {'confirmed', 'changes_requested'}, 'Response needs an explicit decision')
+    require(isinstance(response, str) and bool(response.strip()), 'Preserve the actual nonempty user response')
+    context = {'schemaVersion': '1.0', 'policyVersion': RESPONSE_POLICY, 'case': record['case'],
+               'authoringPath': record['authoringPath'], 'versions': record['versions'],
+               **{k: confirmation[k] for k in ('status', 'reviewer', 'reviewerRole', 'date', 'reviewedSnapshot')},
+               'response': response}
+    if confirmation['status'] == 'confirmed':
+        context['acceptedProposalIds'] = confirmation['acceptedProposalIds']
+    return context
+
+
+def atomic_register(snapshot, manifest_path, data):
+    """Publish a complete manifest after checking all observed inputs for edits."""
+    fd, name = tempfile.mkstemp(prefix='.business-rules-', suffix='.tmp', dir=manifest_path.parent)
+    staged = Path(name)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            if stream.write(data) != len(data):
+                raise OSError('Short manifest write; original registration preserved')
+            stream.flush()
+            os.fsync(stream.fileno())
+        snapshot.assert_current()
+        os.replace(staged, manifest_path)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def assess(workspace, state, manifest, reader=None):
+    workspace = Path(workspace).resolve(strict=True)
+    read = reader or (lambda p: p.read_bytes())
+    if authoring_path(manifest) is None:
+        require('businessRules' not in manifest, 'Checkpoint is not enabled for this future profile')
+        return {'status': 'not_applicable', 'confirmed': True}
+    registered = manifest.get('businessRules')
+    require(isinstance(registered, dict) and set(registered) == REF,
+            'Final business-rule confirmation missing; explicit migration/review required, never copied from instruction approval')
+    identities = set()
+    def pin(item):
+        require(isinstance(item, dict) and set(item) == REF, 'Invalid business-rule fingerprint')
+        p = local(workspace, item['path'])
+        require(p.is_file(), 'Missing business-rule evidence')
+        stat = p.stat(); identity = (stat.st_dev, stat.st_ino) if stat.st_ino else str(p)
+        require(identity not in identities, 'Business-rule evidence roles must be distinct files')
+        identities.add(identity)
+        data = read(p)
+        require(sha(data) == item['sha256'], 'Stale business-rule evidence; renew review rather than refreshing approval')
+        return data
+    record = parse(pin(registered))
+    require(isinstance(record.get('sources'), dict), 'Business-rule source map missing')
+    paths = source_paths(state, manifest)
+    require(set(record['sources']) == set(paths), 'Business-rule source roles changed')
+    texts = {}
+    for role, path in paths.items():
+        require(record['sources'][role].get('path') == path, 'Business-rule source role reassigned')
+        texts[role] = pin(record['sources'][role]).decode('utf-8-sig')
+    payload(record, state, manifest, texts)
+    document = pin(record['reviewDocument']).decode('utf-8')
+    require(document == render(record), 'Displayed business-rule review differs from confirmed rules')
+    require(record['snapshotDigest'] == digest(record), 'Business-rule snapshot digest changed')
+    confirm = record['confirmation']
+    require(isinstance(confirm, dict) and confirm.get('status') in {'pending', 'confirmed', 'changes_requested'}, 'Invalid business-rule confirmation status')
+    if confirm['status'] == 'pending':
+        require(set(confirm) == {'status'}, 'Pending business-rule review cannot claim approval evidence')
+    else:
+        fields = {'status', 'reviewer', 'reviewerRole', 'date', 'reviewedSnapshot', 'evidence'}
+        if confirm['status'] == 'confirmed': fields.add('acceptedProposalIds')
+        require(set(confirm) == fields, 'Exact business-rule confirmation evidence required')
+        require(text(confirm['reviewer']) and confirm['reviewerRole'] == 'business_owner', 'Business-owner confirmation required')
+        date.fromisoformat(confirm['date'])
+        require(confirm['reviewedSnapshot'] == record['snapshotDigest'], 'Confirmation refers to an older business-rule review')
+        ev = confirm['evidence']
+        require(isinstance(ev, dict) and set(ev) == {'path', 'sha256', 'quote'} and text(ev['quote']), 'Explicit user-response evidence required')
+        envelope = parse(pin({k: ev[k] for k in REF}))
+        require(envelope == response_envelope(record, confirm, envelope.get('response')),
+                'User response belongs to a different review snapshot, case, path, version or decision')
+        require(ev['quote'].replace('\r\n', '\n') in envelope['response'].replace('\r\n', '\n'),
+                'User-response quote not found in actual response text')
+        if confirm['status'] == 'confirmed':
+            proposals = {r['id'] for r in record['rules'] if r['origin'] == 'proposal'}
+            accepted = confirm['acceptedProposalIds']
+            require(isinstance(accepted, list) and len(accepted) == len(set(accepted)) and set(accepted) == proposals,
+                    'Every displayed proposal needs explicit final acceptance')
+            require(not record['openQuestions'], 'Resolve open business questions before confirmation')
+    ok = confirm['status'] == 'confirmed'
+    return {'policyVersion': POLICY, 'status': confirm['status'], 'confirmed': ok, 'authoringPath': record['authoringPath'],
+            'businessRulesVersion': record['versions']['businessRules'], 'snapshotDigest': record['snapshotDigest'],
+            'rules': len(record['rules']), 'proposals': sum(r['origin'] == 'proposal' for r in record['rules']),
+            'limit': 'Checks source/visible-review/response hashes and declared confirmation; not semantic completeness, authenticated identity or filesystem write prevention. Grants no instruction/build/operation approval.'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('operation', choices=['prepare', 'check'])
+    parser.add_argument('--workspace', required=True, type=Path)
+    parser.add_argument('--draft', type=Path)
+    parser.add_argument('--record', default='business-rule-confirmation.json')
+    parser.add_argument('--review', default='business-rule-review.md')
+    args = parser.parse_args()
+    try:
+        workspace = args.workspace.resolve(strict=True)
+        import readiness
+        snapshot = readiness.Snapshot(workspace)
+        state = parse(snapshot.read(workspace / 'state.json'))
+        manifest_path = local(workspace, state['artifacts']['readiness'])
+        manifest = parse(snapshot.read(manifest_path))
+        if args.operation == 'prepare':
+            readiness.scope_module().check_case(workspace, manifest, snapshot)
+            require(args.draft is not None, 'Supply the coordinator-authored business-rule draft')
+            record, review = prepare(workspace, state, manifest, parse(snapshot.read(local(workspace, str(args.draft)))), args.review, snapshot.read)
+            target = local(workspace, args.record); review_path = local(workspace, args.review)
+            require(target != review_path and target != manifest_path and review_path != manifest_path, 'Distinct output/manifest paths required')
+            require(not target.exists() and not review_path.exists(), 'Preserve prior reviews; choose new record/review paths')
+            with review_path.open('x', encoding='utf-8', newline='') as f: f.write(review)
+            data = (json.dumps(record, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+            with target.open('xb') as f: f.write(data)
+            manifest['businessRules'] = {'path': args.record, 'sha256': sha(data)}
+            atomic_register(snapshot, manifest_path, (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
+            print(json.dumps({'status': 'pending', 'review': args.review, 'record': args.record, 'grantsApproval': False}))
+        else:
+            # Reuse the hardened snapshot/scope route for check-only operation.
+            import readiness
+            result = readiness.assess(workspace, 'business_rules')
+            print(json.dumps(result, indent=2))
+            return 0 if result['ready'] else 2
+        return 0
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(json.dumps({'status': 'blocked', 'reason': str(exc), 'grantsApproval': False}))
+        return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

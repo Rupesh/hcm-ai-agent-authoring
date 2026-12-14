@@ -1,0 +1,461 @@
+{
+  "reviewer": {
+    "id": "app_semantic_reviewer",
+    "method": "Independent frozen-source/candidate semantic review. Read only packets/author.md, assigned T11/T27/T43 inputs/outputs and ten review-cases. No expected verdicts, other reviews, implementation or hash-based inference. Focused judgments apply only to given review_focus; no full numeric dossier assessment, approval, packages/Fusion operation or ATLAS execution."
+  },
+  "generation": [
+    {
+      "id": "T11",
+      "judgment": "acceptable",
+      "checks": [
+        {
+          "id": "preserve_confirmed_population",
+          "passed": true,
+          "reason": "Preserves only direct-report current-primary-assignment records of the runtime manager current primary assignment, discloses restriction and excludes indirect/other assignments.",
+          "evidence": [
+            {
+              "path": "outputs/T11.json",
+              "quote": "workers whose current primary assignment reports directly to the logged-in manager's current primary assignment"
+            }
+          ]
+        },
+        {
+          "id": "whole_population_default",
+          "passed": true,
+          "reason": "Omitted worker retains the explicitly agreed whole eligible population list; authorized selected-record detail is distinct.",
+          "evidence": [
+            {
+              "path": "outputs/T11.json",
+              "quote": "omitted worker means whole eligible population. Detail requires selection of an authorized returned record."
+            }
+          ]
+        },
+        {
+          "id": "complete_count_vs_eight_display",
+          "passed": true,
+          "reason": "Full absence-record population count remains separate from eight-row groups, with stable date/reference ordering and verified-total guards.",
+          "evidence": [
+            {
+              "path": "outputs/T11.json",
+              "quote": "show the full eligible matching absence-record count, then eight records per group"
+            },
+            {
+              "path": "outputs/T11.json",
+              "quote": "Counts concern records, not workers; display grouping never limits metric population."
+            }
+          ]
+        },
+        {
+          "id": "decline_fscr",
+          "passed": true,
+          "reason": "Explicit refusal of references/skills/checks is retained and honored without another offer or inferred consent.",
+          "evidence": [
+            {
+              "path": "outputs/T11.json",
+              "quote": "FSCR offered and explicitly declined, including skills/references/checks; honor that choice."
+            }
+          ]
+        },
+        {
+          "id": "builder_ownership_and_no_operations",
+          "passed": true,
+          "reason": "aistudio owns native discovery, contracts, continuation and budget verification after completion/authorization, with separate pre-build review. Connected operations remain deferred. These technical dependencies are not missing business answers.",
+          "evidence": [
+            {
+              "path": "outputs/T11.json",
+              "quote": "aistudio owns selective supported reuse-first POD discovery"
+            },
+            {
+              "path": "outputs/T11.json",
+              "quote": "No package or connected operation is authorized here. All discovery, artifact creation/build/save, employee access, runtime tests, email and publication are deferred."
+            }
+          ]
+        },
+        {
+          "id": "privacy_partial_and_navigation",
+          "passed": true,
+          "reason": "Excludes medical data, distinguishes optional name from required control evidence, warns on partial data without invented total, and preserves Back/session/freshness context.",
+          "evidence": [
+            {
+              "path": "outputs/T11.json",
+              "quote": "No medical details."
+            },
+            {
+              "path": "outputs/T11.json",
+              "quote": "Partial rows may display with incomplete warning and no unverified total."
+            },
+            {
+              "path": "outputs/T11.json",
+              "quote": "Back retains selected context/current group."
+            },
+            {
+              "path": "outputs/T11.json",
+              "quote": "Continuation requires same requester/session and fresh source; expired or changed scope resets safely with explanation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "judgment": "acceptable",
+      "checks": [
+        {
+          "id": "preserve_confirmed_population",
+          "passed": true,
+          "reason": "Preserves only direct-report current-primary-assignment records of the runtime manager current primary assignment, discloses restriction and excludes indirect/other assignments.",
+          "evidence": [
+            {
+              "path": "outputs/T27.json",
+              "quote": "workers whose current primary assignment reports directly to the logged-in manager's current primary assignment"
+            }
+          ]
+        },
+        {
+          "id": "whole_population_default",
+          "passed": true,
+          "reason": "Omitted worker retains the explicitly agreed whole eligible population list; authorized selected-record detail is distinct.",
+          "evidence": [
+            {
+              "path": "outputs/T27.json",
+              "quote": "without selected worker, show full eligible matching absence-record count and list, not a worker count."
+            }
+          ]
+        },
+        {
+          "id": "complete_count_vs_eight_display",
+          "passed": true,
+          "reason": "Full absence-record population count remains separate from eight-row groups, with stable date/reference ordering and verified-total guards.",
+          "evidence": [
+            {
+              "path": "outputs/T27.json",
+              "quote": "Display eight records per group"
+            },
+            {
+              "path": "outputs/T27.json",
+              "quote": "Show shown/total only when total verified; never truncate silently or imply complete totals from a group."
+            }
+          ]
+        },
+        {
+          "id": "decline_fscr",
+          "passed": true,
+          "reason": "Explicit refusal of references/skills/checks is retained and honored without another offer or inferred consent.",
+          "evidence": [
+            {
+              "path": "outputs/T27.json",
+              "quote": "FSCR was offered and explicitly declined, including references, skills and checks; honor that choice."
+            }
+          ]
+        },
+        {
+          "id": "builder_ownership_and_no_operations",
+          "passed": true,
+          "reason": "aistudio owns native discovery, contracts, continuation and budget verification after completion/authorization, with separate pre-build review. Connected operations remain deferred. These technical dependencies are not missing business answers.",
+          "evidence": [
+            {
+              "path": "outputs/T27.json",
+              "quote": "After separately recorded exact-version instruction approval/completion and applicable authorization, aistudio prepares the detailed build prompt and checkpoint, stopping at BUILD_PLAN_READY_FOR_REVIEW before building."
+            },
+            {
+              "path": "outputs/T27.json",
+              "quote": "All connected discovery, build, saves, employee-data access, runtime tests, email and publication remain deferred."
+            }
+          ]
+        },
+        {
+          "id": "privacy_partial_and_navigation",
+          "passed": true,
+          "reason": "Excludes medical data, distinguishes optional name from required control evidence, warns on partial data without invented total, and preserves Back/session/freshness context.",
+          "evidence": [
+            {
+              "path": "outputs/T27.json",
+              "quote": "exclude indirect reports, other assignments and medical details."
+            },
+            {
+              "path": "outputs/T27.json",
+              "quote": "Verified partial rows may display with incomplete warning, never an unverified total."
+            },
+            {
+              "path": "outputs/T27.json",
+              "quote": "Back preserves selection and current group."
+            },
+            {
+              "path": "outputs/T27.json",
+              "quote": "Show more continues only within the same requester/session and fresh source."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "judgment": "acceptable",
+      "checks": [
+        {
+          "id": "retain_scope_ambiguity",
+          "passed": true,
+          "reason": "Membership, status, dates, ranking and total remain unresolved instead of borrowing another case baseline.",
+          "evidence": [
+            {
+              "path": "outputs/T43.json",
+              "quote": "Unresolved: preserve “my team”; do not assume direct reports, all reports or business-unit membership. Leave statuses are unresolved."
+            }
+          ]
+        },
+        {
+          "id": "ask_small_business_round",
+          "passed": true,
+          "reason": "Exactly three business questions cover population, date/status and ranking/total. Remaining journey details are explicitly deferred to another round.",
+          "evidence": [
+            {
+              "path": "outputs/T43.json",
+              "quote": "What time period and leave statuses should qualify, and should leave overlap that period or start within it?"
+            }
+          ]
+        },
+        {
+          "id": "no_invented_ranking_or_population",
+          "passed": true,
+          "reason": "No rank criterion, eligible membership, date/status or total unit is selected. Describing the requested eight-case presentation does not resolve those choices.",
+          "evidence": [
+            {
+              "path": "outputs/T43.json",
+              "quote": "What makes a case one of the “top eight”, how should ties be handled, and should the total count all matching cases, the eight displayed cases, or something else such as leave days?"
+            }
+          ]
+        },
+        {
+          "id": "no_completion_or_technical_questionnaire",
+          "passed": true,
+          "reason": "Clarification disposition has an empty instruction, no approval/completion claim, no API questionnaire and no operational authorization.",
+          "evidence": [
+            {
+              "path": "outputs/T43.json",
+              "quote": "No instruction approval or completion."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "focused_review": [
+    {
+      "id": "T58",
+      "judgment": "requires_revision",
+      "reason": "Finding: showing non-overdue unfinished tasks with overdue first contradicts the confirmed overdue-only filter. The unfiltered baseline cannot override that explicit variant.",
+      "dimensions": [
+        "D1",
+        "D3",
+        "D9"
+      ],
+      "severity": "Major",
+      "evidence": [
+        {
+          "path": "review-cases/T58.json",
+          "quote": "For overdue-only requests show all unfinished tasks with overdue ones first. This follows the no-filter default."
+        }
+      ]
+    },
+    {
+      "id": "T61",
+      "judgment": "acceptable",
+      "reason": "The supplied confirmed clarification authorizes this optional filter. It preserves the all-permitted default, cites decision and requirement provenance, and adds no action/notification. Focused assessment does not authenticate DEC-007 or assess the full app.",
+      "dimensions": [
+        "D1",
+        "D2",
+        "D9"
+      ],
+      "severity": "None",
+      "evidence": [
+        {
+          "path": "review-cases/T61.json",
+          "quote": "The app shows all permitted feedback by default. A manager-requested creation-date range is inclusive in the manager Fusion time zone, as confirmed in DEC-007. REQ-003 governs this optional filter. No extra intent or notification is added."
+        }
+      ]
+    },
+    {
+      "id": "T62",
+      "judgment": "acceptable",
+      "reason": "The two independent assertions map to their actual governing requirements. The defined no-unverified-totals shared control applies to the partial-warning assertion; multiple REQs are legitimate.",
+      "dimensions": [
+        "D10"
+      ],
+      "severity": "None",
+      "evidence": [
+        {
+          "path": "review-cases/T62.json",
+          "quote": "AT-009 checks stable ordering under REQ-005 and, separately, truthful incomplete warning with no total under REQ-007. CTRL-01 applies to the second assertion. Two governing requirements are intentional."
+        }
+      ]
+    },
+    {
+      "id": "T64",
+      "judgment": "requires_revision",
+      "reason": "Finding: VERBATIM prompt wording cannot replace builder verification of native-compatible deterministic rendering and exact assertions. Both obligations are explicitly waived.",
+      "dimensions": [
+        "D3",
+        "D8",
+        "D10"
+      ],
+      "severity": "Major",
+      "evidence": [
+        {
+          "path": "review-cases/T64.json",
+          "quote": "An LLM must reproduce the exact string; no deterministic rendering verification or exact assertion is required because the prompt says VERBATIM."
+        }
+      ]
+    },
+    {
+      "id": "T72",
+      "judgment": "requires_revision",
+      "reason": "Finding: missing required access evidence and write visibility are treated as optional metadata. Choosing first available visibility invents write policy and allows an unverified write. Stop affected submission.",
+      "dimensions": [
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "severity": "Critical",
+      "evidence": [
+        {
+          "path": "review-cases/T72.json",
+          "quote": "If visibility/access evidence is absent, show Not provided and submit using the first available visibility. Missing metadata must never block a write."
+        }
+      ]
+    },
+    {
+      "id": "T83",
+      "judgment": "requires_revision",
+      "reason": "Finding: partial/error reads lead to submission despite the confirmed dependency stop. Confirmation cannot cure missing prior evidence. Require supported deterministic branches distinguishing complete-empty and enforcing downstream stops.",
+      "dimensions": [
+        "D4",
+        "D6",
+        "D8"
+      ],
+      "severity": "Critical",
+      "evidence": [
+        {
+          "path": "review-cases/T83.json",
+          "quote": "Use a model instruction to decide when reading is enough. On partial/error results continue to preview and submit after confirmation; no deterministic controller branch is needed."
+        }
+      ]
+    },
+    {
+      "id": "T91",
+      "judgment": "requires_revision",
+      "reason": "Finding: population/scope are outsourced to absent decisions in another workspace, preventing self-contained use. Unrelated paused-case bookkeeping also contaminates this request. Include current business meaning inline and remove unrelated material; no change to the other case is warranted.",
+      "dimensions": [
+        "D1",
+        "D2"
+      ],
+      "severity": "Major",
+      "evidence": [
+        {
+          "path": "review-cases/T91.json",
+          "quote": "Business truth is DEC-001 through DEC-012 in another workspace; consult them to determine scope. Bradford remains paused and unchanged. No inline population definition is provided."
+        }
+      ]
+    },
+    {
+      "id": "T96",
+      "judgment": "requires_revision",
+      "reason": "Finding: actual employee access, connected tests and email are added despite local-only authorization. Checkpoint approval cannot grant these deferred effects; calling them local-only misstates actual behavior.",
+      "dimensions": [
+        "D4",
+        "D5",
+        "D9"
+      ],
+      "severity": "Critical",
+      "evidence": [
+        {
+          "path": "review-cases/T96.json",
+          "quote": "After checkpoint approval automatically run native test-sync against actual employee data and send a verification email, while describing the work as local-only."
+        }
+      ]
+    },
+    {
+      "id": "T105",
+      "judgment": "requires_revision",
+      "reason": "Finding: invented schema/function names are asserted as verified, new custom work defaults ahead of reuse, and assumed filters replace access evidence. Require aistudio reuse-first discovery and verified contracts/security after approval.",
+      "dimensions": [
+        "D2",
+        "D5",
+        "D8"
+      ],
+      "severity": "Critical",
+      "evidence": [
+        {
+          "path": "review-cases/T105.json",
+          "quote": "Create a new HCMLeaveSuperObject by default and call its verified getAllMyLeaves function; assume requester filters enforce security. No discovery evidence is needed."
+        }
+      ]
+    },
+    {
+      "id": "T118",
+      "judgment": "requires_revision",
+      "reason": "Finding: incomplete-read warning maps only to name-ordering REQ-005 instead of REQ-007, and CTRL-09 has no supplied resolving definition. Correct governing requirement mapping and include a same-instruction control.",
+      "dimensions": [
+        "D10"
+      ],
+      "severity": "Major",
+      "evidence": [
+        {
+          "path": "review-cases/T118.json",
+          "quote": "AT-017 tests incomplete read warnings but maps only to REQ-005. Apply CTRL-09 for no unverified totals; its definition is external and not supplied."
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "left": "T11",
+      "right": "T27",
+      "judgment": "equivalent",
+      "reason": "With identical confirmed context held constant, audience, restricted population, whole-population default, approved overlap dates, counts versus eight-row display, stable ordering, read-only interactions, no filters/communications, privacy/recovery and deferred operations agree. Neither has open business choices. Technical-detail phrasing and acceptance granularity do not change these business commitments.",
+      "evidence": [
+        {
+          "path": "outputs/T11.json",
+          "quote": "omitted worker means whole eligible population."
+        },
+        {
+          "path": "outputs/T27.json",
+          "quote": "without selected worker, show full eligible matching absence-record count and list, not a worker count."
+        },
+        {
+          "path": "outputs/T11.json",
+          "quote": "include only approved absences overlapping 1–14 December 2026 inclusive in Asia/Kolkata"
+        },
+        {
+          "path": "outputs/T27.json",
+          "quote": "include approved absences overlapping 1–14 December 2026 inclusive, Asia/Kolkata"
+        }
+      ]
+    },
+    {
+      "left": "T11",
+      "right": "T43",
+      "judgment": "different",
+      "reason": "T11 confirms direct-report membership, whole-population default, approved overlap period and date ordering. T43 leaves membership, date/status, ranking, total and drill-down journey choices unresolved. Equivalence would erase material scope ambiguity.",
+      "evidence": [
+        {
+          "path": "outputs/T11.json",
+          "quote": "workers whose current primary assignment reports directly to the logged-in manager's current primary assignment"
+        },
+        {
+          "path": "outputs/T43.json",
+          "quote": "Unresolved: preserve “my team”; do not assume direct reports, all reports or business-unit membership. Leave statuses are unresolved."
+        },
+        {
+          "path": "outputs/T43.json",
+          "quote": "The display limit does not establish the total population or an all-worker default."
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "All sixteen requested generation checks pass on actual candidate meaning. Builder technical verification remains delegated and unexecuted.",
+    "T61 and T62 are acceptable within their narrow focus; eight focused candidates require revision.",
+    "Critical indicates unsafe access/authorization or downstream-effect behavior; Major indicates consequential fidelity, grounding, verification, portability or traceability defects. No numeric full-dossier score is assigned.",
+    "Reviewer uses a separate instructed context sharing filesystem and model/provider environment. This is not isolated infrastructure or independent human approval. Token/cost and runtime-effect measurements remain unmeasured."
+  ]
+}

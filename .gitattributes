@@ -1,0 +1,16 @@
+# Exclude supplied internal seeds if they are ever tracked locally.
+/examples/ora_*.zip export-ignore
+/examples/ora_*/** export-ignore
+/references/internal/** export-ignore
+/project/** export-ignore
+/project/README.md -export-ignore
+/project/_template/** -export-ignore
+/tmp/** export-ignore
+/builds/** export-ignore
+/core/auth/fscr/fusionEnv.properties export-ignore
+/core/auth/aistudio/env.properties export-ignore
+
+# Oracle documentation/package downloads remain separately obtained references.
+/references/*.pdf export-ignore
+/fusion-ai-studio/** export-ignore
+/Fusion-Setup-Configuration-Registry/** export-ignore

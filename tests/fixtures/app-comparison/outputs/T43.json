@@ -1,0 +1,57 @@
+{
+  "id": "T43",
+  "disposition": "clarification",
+  "questions": [
+    "Who should “my team” include: direct reports, direct and indirect reports, or another defined group?",
+    "What time period and leave statuses should qualify, and should leave overlap that period or start within it?",
+    "What makes a case one of the “top eight”, how should ties be handled, and should the total count all matching cases, the eight displayed cases, or something else such as leave days?"
+  ],
+  "instruction": "",
+  "meaning": {
+    "population": "Unresolved: preserve “my team”; do not assume direct reports, all reports or business-unit membership. Leave statuses are unresolved.",
+    "target_cardinality": "Team overview with an eight-case ranked display and drill-down. The display limit does not establish the total population or an all-worker default.",
+    "date_rule": "Unresolved: no period or qualifying date relationship is confirmed.",
+    "effects": "Interactive HCM leave viewing is requested; no writes or communications requested. Provisional Agentic App path for HCM AI Agent authoring. FSCR explicitly declined, including references, skills and checks; honor without re-offering. All connected discovery/build/save/data/runtime/email/publication deferred. No instruction approval or completion. After completion aistudio owns technical discovery and returns a detailed plan for separate review before building; ATLAS primary for later authorized tests.",
+    "unresolved_choices": [
+      "Team membership and intended audience/access boundary.",
+      "Period, date inclusion and leave statuses.",
+      "Ranking, direction, ties and missing ranking values.",
+      "Total unit and population, independently of eight displayed cases.",
+      "Drill-down content, selection/back behavior, visible details, filters, first-load defaults, freshness and empty/partial/failure recovery: resolve after this first clarification round."
+    ]
+  },
+  "acceptance": [
+    {
+      "id": "AT-001",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "scenario": "Provisional scope assertion: only “my team” is supplied.",
+      "expected": "Ask membership; do not replace it with a narrower or broader population. No lookup. Not run."
+    },
+    {
+      "id": "AT-002",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "scenario": "Provisional date/status assertion: period and statuses omitted.",
+      "expected": "Clarify rather than assume current, upcoming or approved leave. Not run."
+    },
+    {
+      "id": "AT-003",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "scenario": "Provisional metric assertion: top eight with a total.",
+      "expected": "Clarify ranking, ties, unit and total population; never infer total equals eight or incomplete retrieval equals zero. Not run."
+    },
+    {
+      "id": "AT-004",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "scenario": "Provisional effects assertion: drill-down requested, FSCR declined, execution deferred.",
+      "expected": "Preserve viewing intent without inferred writes/sends. No FSCR consultation or connected operations. Keep instruction review pending consequential decisions. Not run."
+    }
+  ]
+}

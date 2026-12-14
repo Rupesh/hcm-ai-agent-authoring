@@ -1,0 +1,114 @@
+{
+  "version": "1.2",
+  "scope": "Assessed local structural contracts; not Oracle certification or runtime proof. Unknown types/variants require builder assessment.",
+  "source": "Installed aistudio node references, inspected 2026-11-21; source package unchanged.",
+  "nodes": {
+    "START": {
+      "outcomes": [
+        "success"
+      ]
+    },
+    "END": {
+      "terminal": true
+    },
+    "RETURN": {
+      "inputs": [
+        "returnValue"
+      ],
+      "terminal": true
+    },
+    "LLM": {
+      "inputs": [
+        "prompt"
+      ],
+      "outcomes": [
+        "success"
+      ]
+    },
+    "CODE": {
+      "metadata": [
+        "sourceCode",
+        "returnType"
+      ],
+      "outcomes": [
+        "success"
+      ],
+      "output": "code-wrapper"
+    },
+    "SWITCH": {
+      "inputs": [
+        "caseExpression"
+      ],
+      "convergence": true,
+      "nonemptyOutcomes": true
+    },
+    "CONDITION": {
+      "inputs": [
+        "condition"
+      ],
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "convergence": true
+    },
+    "WHILE": {
+      "inputs": [
+        "condition"
+      ],
+      "onlyInputs": [
+        "condition"
+      ],
+      "outcomes": [
+        "success"
+      ],
+      "container": true
+    },
+    "LOOP": {
+      "inputs": [
+        "collection"
+      ],
+      "metadata": [
+        "loopType"
+      ],
+      "outcomes": [
+        "success"
+      ],
+      "container": true
+    },
+    "SET_FIELDS": {
+      "outcomes": [
+        "success"
+      ],
+      "assignments": true
+    },
+    "BO_FUNCTION": {
+      "metadata": [
+        "businessObjectCode",
+        "functionName"
+      ],
+      "outcomes": [
+        "success"
+      ]
+    },
+    "EMAIL": {
+      "inputs": [
+        "toList",
+        "subject",
+        "body"
+      ],
+      "outcomes": [
+        "success"
+      ]
+    },
+    "TOOL": {
+      "metadata": [
+        "toolCode"
+      ],
+      "outcomes": [
+        "success"
+      ],
+      "variant": "ORA_USER_SESSION_TOOL only; other tool variants remain unassessed"
+    }
+  }
+}

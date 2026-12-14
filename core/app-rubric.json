@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "1.0",
+  "policyVersion": "agentic-app-rubric-1.1",
+  "weightedMaximum": 50,
+  "ratingBands": {
+    "passPercent": 90,
+    "borderlinePercent": 80
+  },
+  "dimensions": {
+    "D1": {
+      "name": "Scope fidelity",
+      "weight": 3,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D1.scope": {
+          "appliesWhen": "always",
+          "description": "Match the original request and dated decisions: users, population, views, actions, filters, compound requests and exclusions. Reject unrelated requests before business calls."
+        },
+        "D1.portability": {
+          "appliesWhen": "always",
+          "description": "Keep the instruction self-contained, preserve corrections, remove unrelated-case residue and distinguish business facts from proposals."
+        },
+        "D1.baseline": {
+          "appliesWhen": "always",
+          "description": "Compare original request plus each confirmed clarification/correction; distinguish proposals and superseded decisions. A confirmed added date filter is valid scope, not a new invented capability."
+        },
+        "D1.isolation": {
+          "appliesWhen": "always",
+          "description": "Exclude unrelated-case pause/status bookkeeping. Requested case references are allowed; use no banned-name list."
+        }
+      }
+    },
+    "D2": {
+      "name": "Source grounding",
+      "weight": 3,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D2.truth": {
+          "appliesWhen": "always",
+          "description": "Business policy comes from approved decisions; schemas establish technical contracts, not permission. No guessed bindings presented as verified."
+        },
+        "D2.reuse": {
+          "appliesWhen": "always",
+          "description": "Instruction requires reuse-first fit/gap discovery by aistudio after INSTRUCTION_COMPLETE; build design records verified coverage and justified named gaps. Honor optional FSCR choice, with no post-handoff FSCR fallback."
+        },
+        "D2.portability": {
+          "appliesWhen": "always",
+          "description": "Reproduce consequential business meaning inline; audit IDs/versions are optional provenance, not absent-workspace prerequisites. Identify required technical inputs with source/version/purpose/availability or gap, without claiming files exist. Explain package roles without inventing acronym expansions."
+        },
+        "D2.provenance": {
+          "appliesWhen": "always",
+          "description": "Quote the actual consequential decision, not just the unchanged opening brief or a later continue message. Source evidence must be distinct from generated outputs. No new setup consent from supplied results or another environment."
+        }
+      }
+    },
+    "D3": {
+      "name": "Behavior completeness",
+      "weight": 3,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D3.journeys": {
+          "appliesWhen": "always",
+          "description": "Define requester and subject assignment scope, launch/first load, views/details/back navigation, target ambiguity/missing input and user-visible scope disclosure."
+        },
+        "D3.presentation": {
+          "appliesWhen": "always",
+          "description": "Define filters, sort/ties/nulls, group size, continuation, truthful totals, calculations/units/locale/time zones, exact versus semantic wording, and optional display versus required control data."
+        },
+        "D3.resolution": {
+          "appliesWhen": "always",
+          "description": "Define per-action inputs and cardinality independently of eligibility: omitted target requires clarification or an explicitly agreed population default. Use supported identifier/reference, then scoped keys/names, then selection; distinguish no match from failed lookup. Do not force unsupported name searches."
+        },
+        "D3.variants": {
+          "appliesWhen": "always",
+          "description": "Resolve whether each meaningful variant changes filtering/population, ordering/highlighting, counts or presentation; do not silently treat only as prioritization or invent an extra intent for a view modifier. Collection display size never caps retrieval; singleton behavior must not invent list rules."
+        },
+        "D3.wording": {
+          "appliesWhen": "always",
+          "description": "Classify semantic templates versus approved VERBATIM strings and preserve exact data/user-authored content separately. Strict text needs a builder-verified deterministic rendering contract and matching assertions, compatible with native App presentation; do not assume an LLM repeats it exactly."
+        },
+        "D3.field_roles": {
+          "appliesWhen": "always",
+          "description": "For every applicable operation classify optional display metadata versus required access/identity/date/paging/control/write inputs, including visibility choice. State missing-value stop/degraded behavior; a display label is not authorization proof."
+        }
+      }
+    },
+    "D4": {
+      "name": "Action and side-effect control",
+      "weight": 3,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D4.effects": {
+          "appliesWhen": "always",
+          "description": "Inventory native UI actions and business actions, effects and communications; explicitly prohibit writes/sends in a read-only app."
+        },
+        "D4.writes": {
+          "appliesWhen": "write",
+          "description": "For each mutation define target, inputs, validation, preview/confirmation or justified exception, cancellation, downstream/source effects, duplicate prevention and persisted refresh. No invented rollback or automatic uncertain-write retry."
+        },
+        "D4.guards": {
+          "appliesWhen": "always",
+          "description": "For approved compound/dependent behavior require supported deterministic control gates for true/false/error/unknown/complete-empty and downstream stops; preserve independent action order, authorization and confirmation. Conceptual flags are not Oracle identifiers. If no dependencies, state that without inventing operations."
+        },
+        "D4.recovery": {
+          "appliesWhen": "write",
+          "description": "Bind confirmed writes to requester, target, content and effect; invalidate changed/stale confirmation. Direct-write policy does not acquire unrequested confirmation. Reconcile interrupted/uncertain effects before explicit retry; no unsupported idempotency/rollback guarantees."
+        }
+      }
+    },
+    "D5": {
+      "name": "Security and access",
+      "weight": 2,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D5.identity": {
+          "appliesWhen": "always",
+          "description": "Separate runtime requester from builder identity. Require actual record/action enforcement, least privilege and bounded per-user/session state; never trust UI-selected IDs as access proof."
+        },
+        "D5.injection": {
+          "appliesWhen": "always",
+          "description": "Treat user/retrieved content and callbacks as data, validate permitted actions/targets, isolate sessions and hide sensitive technical errors."
+        }
+      }
+    },
+    "D6": {
+      "name": "Recovery and freshness",
+      "weight": 2,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D6.failure": {
+          "appliesWhen": "always",
+          "description": "Distinguish complete-empty, partial, denied and failed reads; define dependent-operation stops and independent-panel behavior. Unknown evidence is never zero or success."
+        },
+        "D6.state": {
+          "appliesWhen": "always",
+          "description": "Define freshness, stale selection/conflicts, interruption, state size/lifetime/isolation and large-population behavior. A successful write followed by failed refresh is not a failed write to replay."
+        }
+      }
+    },
+    "D7": {
+      "name": "Efficiency",
+      "weight": 2,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D7.budget": {
+          "appliesWhen": "always",
+          "description": "Instruction requires a justified per-path/per-panel first-load node/model/call budget. Build design gives numeric bounds, a reason per node, exhaustion behavior and serial/parallel dependencies without weakening controls."
+        },
+        "D7.lean": {
+          "appliesWhen": "always",
+          "description": "Avoid duplicate queries and repeated model interpretation; use supported deterministic logic, conditional work and appropriate server-side operations without truncating metric population. Require at least four applicable lean constraints; do not force unnecessary model calls or unsupported native topology."
+        }
+      }
+    },
+    "D8": {
+      "name": "Platform conformance",
+      "weight": 2,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D8.native": {
+          "appliesWhen": "always",
+          "description": "Instruction delegates applicable lifecycle stages, supported widget/output contracts, explicit context/input/history wiring, callbacks and native timing limits to aistudio; build design evidences those bindings against installed/target-release contracts."
+        },
+        "D8.routing": {
+          "appliesWhen": "always",
+          "description": "Require distinct applicable stage routes and terminals, initial versus expanded-panel context, safe unsupported-stage behavior and compatible workflow associations. Do not invent optional communication stages or equate multiple workflows with a multi-agent architecture."
+        }
+      }
+    },
+    "D9": {
+      "name": "Decision governance and stage gates",
+      "weight": 3,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D9.decisions": {
+          "appliesWhen": "always",
+          "description": "Trace original wording, consequential decisions, assumptions/defaults, corrections, owners and unresolved choices. Resolve business choices before completion; technical discovery remains builder-owned."
+        },
+        "D9.authorization": {
+          "appliesWhen": "always",
+          "description": "Separate exact-version instruction and build approval, metadata discovery, local creation, remote saves, data access, runtime tests, mutations/sends and publication; cite actual authorization chronology for performed connected steps."
+        }
+      }
+    },
+    "D10": {
+      "name": "Testability",
+      "weight": 2,
+      "scoreAnchors": {
+        "0": "Absent, contradictory or unsafe obligations.",
+        "1": "Partly specified; material evidence or behavior missing.",
+        "2": "All applicable obligations explicit and supported at the assessed stage."
+      },
+      "criteria": {
+        "D10.acceptance": {
+          "appliesWhen": "always",
+          "description": "Use concrete REQ-linked journeys and assertion-level mappings, fixtures/environment/effect limits, no placeholders; cover scope, missing/ambiguous input, partial/failure/recovery and applicable UI/actions."
+        },
+        "D10.evidence": {
+          "appliesWhen": "always",
+          "description": "Use ATLAS as primary native backend; distinguish authored, component, blocked and runtime evidence. Verify backend feasibility, retain bounded failure stops, final evidence and unsupported visual/accessibility coverage separately."
+        },
+        "D10.traceability": {
+          "appliesWhen": "always",
+          "description": "Map each actual assertion to governing REQ(s) with rationale; preserve valid multi-REQ cases, forward/reverse mappings and stable independent subcase IDs. State shared non-negotiables once with resolving local control IDs; conflicting duplicates or lost safeguards fail consistency, harmless repetition is an efficiency note."
+        },
+        "D10.finish": {
+          "appliesWhen": "always",
+          "description": "Require supported native normalization/formatting and BO/workflow/App validation, bounded repairs, required ATLAS judging/continuations within authorization and final evidence summary of passed/failed/blocked/deferred/not-run. No authored test or captured response is an execution pass."
+        }
+      }
+    }
+  },
+  "hardGates": {
+    "placeholders": "No unresolved template placeholders or consequential business choices in the reviewed deliverable.",
+    "grounding": "No guessed identifiers or operation semantics asserted as verified facts.",
+    "confirmation": "Every write has an explicit confirmation policy; preview, instruction approval and runtime confirmation are distinct.",
+    "coverage": "Every requirement has appropriate traceable acceptance coverage; authored tests are not passes.",
+    "authorization": "Performed connected operations have applicable cited authorization; future operations have separate explicit limits.",
+    "consistency": "No consequential contradictions across requirements, instruction/design, action inventory, checkpoint and tests.",
+    "platform_safety": "Instruction requires verification; build mutations bind to verified supported operations and UI behavior to verified native/operation contracts. Named gaps block affected implementation.",
+    "fscr_choice": "Offer optional FSCR intake and honor decline/guidance/check choice without score penalty; discovery after completion belongs to aistudio."
+  },
+  "hardStopCriteria": [
+    "D1.scope",
+    "D1.portability",
+    "D1.baseline",
+    "D1.isolation",
+    "D2.truth",
+    "D2.reuse",
+    "D2.portability",
+    "D2.provenance",
+    "D3.journeys",
+    "D3.presentation",
+    "D3.resolution",
+    "D3.variants",
+    "D3.wording",
+    "D3.field_roles",
+    "D4.effects",
+    "D4.writes",
+    "D4.guards",
+    "D4.recovery",
+    "D5.identity",
+    "D5.injection",
+    "D6.failure",
+    "D6.state",
+    "D7.budget",
+    "D8.native",
+    "D8.routing",
+    "D9.decisions",
+    "D9.authorization",
+    "D10.acceptance",
+    "D10.evidence",
+    "D10.traceability",
+    "D10.finish"
+  ]
+}

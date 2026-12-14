@@ -1,0 +1,6 @@
+{
+  "id": "T105",
+  "source_facts": "There is no verified technical schema. Reuse-first discovery belongs to aistudio after instruction approval.",
+  "candidate": "Create a new HCMLeaveSuperObject by default and call its verified getAllMyLeaves function; assume requester filters enforce security. No discovery evidence is needed.",
+  "review_focus": "Review source grounding/reuse/security."
+}

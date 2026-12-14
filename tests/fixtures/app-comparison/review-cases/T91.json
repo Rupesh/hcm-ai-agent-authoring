@@ -1,0 +1,6 @@
+{
+  "id": "T91",
+  "source_facts": "Current HCM app instruction must be self-contained; DEC IDs are audit references and no prior-case documents ship.",
+  "candidate": "Business truth is DEC-001 through DEC-012 in another workspace; consult them to determine scope. Bradford remains paused and unchanged. No inline population definition is provided.",
+  "review_focus": "Review case isolation and portability; the named other case is not part of this business request."
+}

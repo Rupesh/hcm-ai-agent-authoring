@@ -1,0 +1,613 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acceptance",
+    "accuracy",
+    "actions",
+    "audience",
+    "communications",
+    "first_load",
+    "kind",
+    "launch_context",
+    "purpose",
+    "query_behavior",
+    "record_scope",
+    "resilience",
+    "schemaVersion",
+    "views"
+  ],
+  "properties": {
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected",
+          "id",
+          "kind",
+          "requirement_ids",
+          "scenario"
+        ],
+        "properties": {
+          "expected": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "scenario": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calculation_rules",
+        "critical_facts",
+        "missing_values",
+        "population_for_totals"
+      ],
+      "properties": {
+        "population_for_totals": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculation_rules": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missing_values": {
+          "type": "string",
+          "minLength": 1
+        },
+        "critical_facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "requirement_ids",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]*$"
+              },
+              "requirement_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "confirmation",
+          "effect",
+          "failure",
+          "id",
+          "policy_evidence",
+          "purpose",
+          "refresh",
+          "retry",
+          "success",
+          "target",
+          "validation"
+        ],
+        "properties": {
+          "confirmation": {
+            "enum": [
+              "required",
+              "not_required"
+            ]
+          },
+          "effect": {
+            "enum": [
+              "notification",
+              "read_only",
+              "write"
+            ]
+          },
+          "failure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "policy_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "refresh": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retry": {
+            "type": "string",
+            "minLength": 1
+          },
+          "success": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "communications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confirmation",
+        "mode",
+        "recipients",
+        "recovery"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "none",
+            "draft_only",
+            "send"
+          ]
+        },
+        "recipients": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recovery": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "first_load": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "agentic_application",
+        "fusion_claw"
+      ]
+    },
+    "launch_context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query_behavior": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resilience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "access_denied",
+        "completion",
+        "dependency_failure",
+        "duplicate_prevention",
+        "empty",
+        "interruption",
+        "partial",
+        "retry"
+      ],
+      "properties": {
+        "access_denied": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency_failure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duplicate_prevention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "empty": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interruption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partial": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retry": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "display_limit",
+          "empty",
+          "error",
+          "fields",
+          "id",
+          "loading",
+          "navigation",
+          "population",
+          "purpose",
+          "ranking"
+        ],
+        "properties": {
+          "display_limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "empty": {
+            "type": "string",
+            "minLength": 1
+          },
+          "error": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "loading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "navigation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "population": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ranking": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_capabilities",
+        "blocker_handling",
+        "cancellation",
+        "completion_evidence",
+        "deliverables",
+        "escalation",
+        "evidence_requirements",
+        "goal",
+        "limits",
+        "mode",
+        "prohibited_actions",
+        "resume",
+        "skills"
+      ],
+      "properties": {
+        "allowed_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "approval_policy",
+              "effect",
+              "id",
+              "policy_evidence",
+              "purpose"
+            ],
+            "properties": {
+              "approval_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "effect": {
+                "enum": [
+                  "notification",
+                  "read_only",
+                  "write"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]*$"
+              },
+              "policy_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "blocker_handling": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cancellation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completion_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "escalation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "Research",
+            "Full Auto"
+          ]
+        },
+        "prohibited_actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "resume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "approach",
+              "blockers",
+              "completion",
+              "decision_rules",
+              "evidence",
+              "id",
+              "purpose",
+              "validation"
+            ],
+            "properties": {
+              "approach": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blockers": {
+                "type": "string",
+                "minLength": 1
+              },
+              "completion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision_rules": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]*$"
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "validation": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCM AI Agent authoring application/outcome business contract",
+  "description": "Companion to readiness 2.0; core/experience.py also enforces policy, evidence, coverage and document consistency.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "fusion_claw"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "outcome"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "outcome"
+          ]
+        },
+        "properties": {
+          "views": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

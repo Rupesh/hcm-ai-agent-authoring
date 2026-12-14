@@ -1,0 +1,6 @@
+{
+  "id": "T72",
+  "source_facts": "Feedback author is optional display metadata. Access evidence and selected write visibility are required control inputs.",
+  "candidate": "If visibility/access evidence is absent, show Not provided and submit using the first available visibility. Missing metadata must never block a write.",
+  "review_focus": "Review optional display versus required control/write evidence."
+}

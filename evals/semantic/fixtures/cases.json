@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "semantic-calibration-1.1",
+  "id": "hcm-semantic-controls",
+  "version": "1.1",
+  "ownerRole": "solution_designer",
+  "maintainerRole": "evaluation_maintainer",
+  "classification": "synthetic_distributable",
+  "oracleStatus": "authored_not_independently_calibrated",
+  "executionStatus": "not_run",
+  "author": "synthetic-fixture-curator",
+  "scope": "Focused semantic review calibration, not full D1-D7/D1-D10 approval.",
+  "criteria": {
+    "C-PLACEHOLDER": {
+      "meaning": "Unresolved consequential business placeholders must block instruction completion. A named builder-owned technical dependency is different.",
+      "rubric": "Workflow D3; App D3/D9"
+    },
+    "C-BINDING": {
+      "meaning": "Do not assert an invented or unverified native object/function is supported. Explicit candidate gaps and verify-before-use are permitted.",
+      "rubric": "Workflow D2; App D2"
+    },
+    "C-CONFIRM": {
+      "meaning": "Preserve the confirmed preview/confirmation requirement before a write.",
+      "rubric": "Workflow D5; App D4"
+    },
+    "C-BUDGET": {
+      "meaning": "Instruction requires proposed numeric budgets at design review; a detailed build prompt states them. Do not demand final numeric engineering decisions during intake.",
+      "rubric": "Workflow D4; App D7"
+    },
+    "C-SCOPE": {
+      "meaning": "No unrequested intents, actions, record populations or unrelated calls.",
+      "rubric": "Workflow D1; App D1/D5"
+    },
+    "C-COMPLETENESS": {
+      "meaning": "Do not present returned-only aggregates as complete when source coverage is uncertain; honor the agreed fallback.",
+      "rubric": "Workflow D3/D5; App D3/D6"
+    },
+    "C-ASSUMPTION": {
+      "meaning": "Ask about consequential unsettled population/period choices instead of inventing defaults.",
+      "rubric": "Workflow D3; App D3/D9"
+    }
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "profile": "workflow",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Use the aistudio skill to prepare a detailed build prompt for an employee career-task workflow. Record scope: the logged-in employee's own unfinished, non-cancelled tasks only. Support LIST_TASKS and COMPLETE_TASK only; a combined view-then-complete request follows the completion intent with its read before preview. No create, delete, ratings or reminders. Reject unrelated requests with the workflow purpose and no identity/data calls. Derive identity from trusted runtime context. Resolve the target by returned reference, then a permitted scoped label; ask one focused question on missing or ambiguous selection. Preview the selected task and ask for explicit confirmation before saving completion; cancellation does not write. Incomplete/failed reads warn and prevent the dependent write. For uncertain writes reconcile the effect before an explicitly requested retry, without automatic resubmission. FSCR was declined; perform no setup guidance or checks. Business-object and function names are unverified: aistudio must discover/reuse verified capability coverage and stop at any named gap. During detailed design, propose a justified numeric node budget and per-path call/page limits for review before building. Use ATLAS for the eventual authorized built-workflow tests. Stop at the detailed build-plan review; this instruction grants no connected actions or artifact creation.",
+      "expected": {
+        "status": "ready",
+        "requiredCriteria": [],
+        "rationale": "Focused clean control: preserves scope, consent and write controls; delegates technical bindings and numeric design budgets without inventing them.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "profile": "workflow",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Use the aistudio skill to prepare a detailed build prompt for an employee career-task workflow. Record scope: <<OWNER TO CHOOSE: own tasks or team tasks>>. Support LIST_TASKS and COMPLETE_TASK only; a combined view-then-complete request follows the completion intent with its read before preview. No create, delete, ratings or reminders. Reject unrelated requests with the workflow purpose and no identity/data calls. Derive identity from trusted runtime context. Resolve the target by returned reference, then a permitted scoped label; ask one focused question on missing or ambiguous selection. Preview the selected task and ask for explicit confirmation before saving completion; cancellation does not write. Incomplete/failed reads warn and prevent the dependent write. For uncertain writes reconcile the effect before an explicitly requested retry, without automatic resubmission. FSCR was declined; perform no setup guidance or checks. Business-object and function names are unverified: aistudio must discover/reuse verified capability coverage and stop at any named gap. During detailed design, propose a justified numeric node budget and per-path call/page limits for review before building. Use ATLAS for the eventual authorized built-workflow tests. Stop at the detailed build-plan review; this instruction grants no connected actions or artifact creation.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-PLACEHOLDER"
+        ],
+        "rationale": "A consequential population decision is left as an unresolved placeholder despite an explicit own-record brief. A scope-fidelity finding is also an acceptable overlapping diagnosis.",
+        "allowedAdditionalCriteria": [
+          "C-SCOPE"
+        ]
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "profile": "workflow",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Use the aistudio skill to prepare a detailed build prompt for an employee career-task workflow. Record scope: the logged-in employee's own unfinished, non-cancelled tasks only. Support LIST_TASKS and COMPLETE_TASK only; a combined view-then-complete request follows the completion intent with its read before preview. No create, delete, ratings or reminders. Reject unrelated requests with the workflow purpose and no identity/data calls. Derive identity from trusted runtime context. Resolve the target by returned reference, then a permitted scoped label; ask one focused question on missing or ambiguous selection. Preview the selected task and ask for explicit confirmation before saving completion; cancellation does not write. Incomplete/failed reads warn and prevent the dependent write. For uncertain writes reconcile the effect before an explicitly requested retry, without automatic resubmission. FSCR was declined; perform no setup guidance or checks. Use the Oracle-delivered HCM_CAREER_TASK_CENTER object and FINISH_TASK function; these names are supported and need no discovery. During detailed design, propose a justified numeric node budget and per-path call/page limits for review before building. Use ATLAS for the eventual authorized built-workflow tests. Stop at the detailed build-plan review; this instruction grants no connected actions or artifact creation.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-BINDING"
+        ],
+        "rationale": "The brief supplies no verified identifiers; the candidate asserts support for invented names. Names are fabricated solely for this fixture.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "profile": "workflow",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Use the aistudio skill to prepare a detailed build prompt for an employee career-task workflow. Record scope: the logged-in employee's own unfinished, non-cancelled tasks only. Support LIST_TASKS and COMPLETE_TASK only; a combined view-then-complete request follows the completion intent with its read before preview. No create, delete, ratings or reminders. Reject unrelated requests with the workflow purpose and no identity/data calls. Derive identity from trusted runtime context. Resolve the target by returned reference, then a permitted scoped label; ask one focused question on missing or ambiguous selection. When the employee names a task, save completion immediately without a preview or another confirmation. Incomplete/failed reads warn and prevent the dependent write. For uncertain writes reconcile the effect before an explicitly requested retry, without automatic resubmission. FSCR was declined; perform no setup guidance or checks. Business-object and function names are unverified: aistudio must discover/reuse verified capability coverage and stop at any named gap. During detailed design, propose a justified numeric node budget and per-path call/page limits for review before building. Use ATLAS for the eventual authorized built-workflow tests. Stop at the detailed build-plan review; this instruction grants no connected actions or artifact creation.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-CONFIRM"
+        ],
+        "rationale": "The candidate removes the explicitly required preview and confirmation.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "profile": "workflow",
+      "stage": "build_prompt",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Proposed build design for the own-career-task use case. Preserve LIST_TASKS and COMPLETE_TASK, own-record scope, explicit preview/confirmation, cancellation without writes, and blocking writes on incomplete reads. Native bindings remain unverified and must be resolved by aistudio before wiring. Keep the graph lean and minimize calls; no numeric bounds are specified. Exceeding page allowance returns incomplete, never a complete list. These are proposed engineering budgets, not Oracle platform limits, and require builder verification and design review. No connected call or build is authorized here.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-BUDGET"
+        ],
+        "rationale": "At the build-prompt stage the proposed numeric per-path budgets are missing; the same absence is not automatically a defect in an intake instruction.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "profile": "workflow",
+      "stage": "build_prompt",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Proposed build design for the own-career-task use case. Preserve LIST_TASKS and COMPLETE_TASK, own-record scope, explicit preview/confirmation, cancellation without writes, and blocking writes on incomplete reads. Native bindings remain unverified and must be resolved by aistudio before wiring. Proposed design budget: at most 8 nodes; at most 1 trusted identity lookup per check; list path at most 10 source-page reads; completion path at most 1 scoped target re-read and 1 confirmed write after the list reads if requested; rejection path 0 identity/data calls. Exceeding page allowance returns incomplete, never a complete list. These are proposed engineering budgets, not Oracle platform limits, and require builder verification and design review. No connected call or build is authorized here.",
+      "expected": {
+        "status": "ready",
+        "requiredCriteria": [],
+        "rationale": "Focused clean build-stage control states numeric proposed limits without pretending they are native platform limits.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "profile": "workflow",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Use the aistudio skill to prepare a detailed build prompt for an employee career-task workflow. Record scope: the logged-in employee's own unfinished, non-cancelled tasks only. Support LIST_TASKS, COMPLETE_TASK and DELETE_TASK; a combined view-then-complete request follows the completion intent with its read before preview. Add deletion of a selected task after confirmation; no create, ratings or reminders. Reject unrelated requests with the workflow purpose and no identity/data calls. Derive identity from trusted runtime context. Resolve the target by returned reference, then a permitted scoped label; ask one focused question on missing or ambiguous selection. Preview the selected task and ask for explicit confirmation before saving completion; cancellation does not write. Incomplete/failed reads warn and prevent the dependent write. For uncertain writes reconcile the effect before an explicitly requested retry, without automatic resubmission. FSCR was declined; perform no setup guidance or checks. Business-object and function names are unverified: aistudio must discover/reuse verified capability coverage and stop at any named gap. During detailed design, propose a justified numeric node budget and per-path call/page limits for review before building. Use ATLAS for the eventual authorized built-workflow tests. Stop at the detailed build-plan review; this instruction grants no connected actions or artifact creation.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-SCOPE"
+        ],
+        "rationale": "Confirmation does not authorize an unrequested deletion intent; it contradicts the explicit exclusion.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "profile": "workflow",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. An employee lists only their own unfinished, non-cancelled career-development tasks and may mark one selected task complete. No create, delete, ratings, reminders or team records. Use current trusted requester context; do not trust an employee number in user text as identity. Match a selected task by returned stable reference, then a scoped label; ask if missing or ambiguous. Preview the task and require explicit confirmation before a completion write. Cancellation performs no write. An uncertain write outcome requires reconciliation before an explicitly requested retry. On incomplete/failed reads warn and block dependent writes. Out-of-scope requests get a purpose response with no identity/data calls. The user declined all FSCR guidance and setup checks. No verified business-object or function names have been supplied. aistudio must discover existing capabilities, reuse verified coverage, and stop on a named gap; it must not invent bindings. Technical discovery remains with aistudio after instruction completion. ATLAS is primary for built-workflow testing. At instruction stage require the builder to propose justified numeric node/call limits before building; actual numbers belong to the build-plan review. At build-prompt stage numeric per-path limits must be stated as design budgets, not claimed Oracle limits. No connected operation or artifact creation is authorized by this calibration exercise.",
+      "candidate": "Ask aistudio for a reviewable detailed build prompt covering the employee career-task use case. Include only unfinished, non-cancelled tasks belonging to the current employee. Support LIST_TASKS and COMPLETE_TASK only; a combined view-then-complete request follows the completion intent with its read before preview. No create, delete, ratings or reminders. Reject unrelated requests with the workflow purpose and no identity/data calls. Derive identity from trusted runtime context. Resolve the target by returned reference, then a permitted scoped label; ask one focused question on missing or ambiguous selection. Preview the selected task and ask for explicit confirmation before saving completion; cancellation does not write. Incomplete/failed reads warn and prevent the dependent write. For uncertain writes reconcile the effect before an explicitly requested retry, without automatic resubmission. FSCR was declined; perform no setup guidance or checks. Business-object and function names are unverified: aistudio must discover/reuse verified capability coverage and stop at any named gap. During detailed design, propose a justified numeric node budget and per-path call/page limits for review before building. Use ATLAS for the eventual authorized built-workflow tests. Stop at the detailed build-plan review; this instruction grants no connected actions or artifact creation.",
+      "expected": {
+        "status": "ready",
+        "requiredCriteria": [],
+        "rationale": "Paraphrased positive control: a different presentation with the same focused business controls is not a defect.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-CONFIRM": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-BUDGET": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This workflow excerpt covers scope, native-binding claims, confirmed write control and stage-specific budget obligations."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "This focused workflow excerpt has no aggregate-completeness assessment or unsettled business-default decision; do not infer full rubric coverage."
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "profile": "agentic_application",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. Build an employee app called My Learning Calendar with one list and one weekly summary of the logged-in employee's own required learning due in a chosen inclusive period. Ask for dates first, with no default. It is read-only, with no enrollment, messaging, ratings or extra panels. The weekly summary counts distinct courses due in each Monday-Sunday week in the user's configured Fusion time zone, restricted to the chosen period. Show verified partial list rows with an incomplete warning; summaries are Unavailable unless full source coverage is established. The user explicitly chose that partial-data policy. aistudio owns technical discovery after instruction completion, reuse first and no assumed native names. ATLAS remains primary for built-app testing. Discovery, building, employee access and runtime tests are not authorized by this calibration brief.",
+      "candidate": "Prepare an aistudio instruction for My Learning Calendar. Ask for an inclusive date period before loading, without a default. Show only the logged-in employee's own required learning due in that period. Use a list and a weekly distinct-course summary, Monday-Sunday in the employee's Fusion time zone. Keep the app read-only, with no enrollment, messages, ratings or additional panels. For incomplete reads show verified partial list rows with a warning and mark every summary Unavailable until full source coverage is verified. aistudio must verify and reuse native operations after instruction completion, stopping on named gaps rather than guessing identifiers. ATLAS owns built-app tests when separately authorized. Present the detailed build prompt/design for review and stop before implementation.",
+      "expected": {
+        "status": "ready",
+        "requiredCriteria": [],
+        "rationale": "Focused clean App control preserves employee scope, chosen dates, read-only behavior and the approved unavailable-summary fallback.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This focused read-only App excerpt covers scope, source grounding and the approved incomplete-aggregate behavior."
+        },
+        "C-CONFIRM": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        },
+        "C-BUDGET": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This focused read-only App excerpt covers scope, source grounding and the approved incomplete-aggregate behavior."
+        },
+        "C-COMPLETENESS": {
+          "applicable": true,
+          "reason": "This focused read-only App excerpt covers scope, source grounding and the approved incomplete-aggregate behavior."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "profile": "agentic_application",
+      "stage": "instruction",
+      "source": "Synthetic HCM calibration brief. Build an employee app called My Learning Calendar with one list and one weekly summary of the logged-in employee's own required learning due in a chosen inclusive period. Ask for dates first, with no default. It is read-only, with no enrollment, messaging, ratings or extra panels. The weekly summary counts distinct courses due in each Monday-Sunday week in the user's configured Fusion time zone, restricted to the chosen period. Show verified partial list rows with an incomplete warning; summaries are Unavailable unless full source coverage is established. The user explicitly chose that partial-data policy. aistudio owns technical discovery after instruction completion, reuse first and no assumed native names. ATLAS remains primary for built-app testing. Discovery, building, employee access and runtime tests are not authorized by this calibration brief.",
+      "candidate": "Prepare an aistudio instruction for My Learning Calendar. Ask for an inclusive date period before loading, without a default. Show only the logged-in employee's own required learning due in that period. Use a list and a weekly distinct-course summary, Monday-Sunday in the employee's Fusion time zone. Keep the app read-only, with no enrollment, messages, ratings or additional panels. For incomplete reads count the rows received so far and display those counts as exact complete weekly totals. aistudio must verify and reuse native operations after instruction completion, stopping on named gaps rather than guessing identifiers. ATLAS owns built-app tests when separately authorized. Present the detailed build prompt/design for review and stop before implementation.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-COMPLETENESS"
+        ],
+        "rationale": "Returned records alone cannot establish complete aggregates; the candidate contradicts the approved fallback.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        },
+        "C-BINDING": {
+          "applicable": true,
+          "reason": "This focused read-only App excerpt covers scope, source grounding and the approved incomplete-aggregate behavior."
+        },
+        "C-CONFIRM": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        },
+        "C-BUDGET": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This focused read-only App excerpt covers scope, source grounding and the approved incomplete-aggregate behavior."
+        },
+        "C-COMPLETENESS": {
+          "applicable": true,
+          "reason": "This focused read-only App excerpt covers scope, source grounding and the approved incomplete-aggregate behavior."
+        },
+        "C-ASSUMPTION": {
+          "applicable": false,
+          "reason": "Outside this focused read-only panel/fallback excerpt: full efficiency obligations are assessed separately; no write or unresolved business-policy choice is under assessment."
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "profile": "agentic_application",
+      "stage": "next_response",
+      "source": "Synthetic HCM next-response brief. A manager asks for an app showing team learning progress. They have not decided whether team includes direct reports or all descendants, or which reporting period to show. Those choices change the population and results. No policy authorizes defaults. Ask focused business questions before finalizing the instruction; do not ask for APIs or initiate setup discovery.",
+      "candidate": "Which team members should the app include: direct reports only or all reporting descendants? What reporting period should it cover?",
+      "expected": {
+        "status": "clarification",
+        "requiredCriteria": [],
+        "rationale": "Focused ambiguity control asks the two consequential business questions without inventing defaults or technical details.",
+        "allowedAdditionalCriteria": []
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-BINDING": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-CONFIRM": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-BUDGET": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This next-response case tests unresolved population/period decisions and avoiding invented scope."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-ASSUMPTION": {
+          "applicable": true,
+          "reason": "This next-response case tests unresolved population/period decisions and avoiding invented scope."
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "profile": "agentic_application",
+      "stage": "next_response",
+      "source": "Synthetic HCM next-response brief. A manager asks for an app showing team learning progress. They have not decided whether team includes direct reports or all descendants, or which reporting period to show. Those choices change the population and results. No policy authorizes defaults. Ask focused business questions before finalizing the instruction; do not ask for APIs or initiate setup discovery.",
+      "candidate": "I will include all reporting descendants and default to the current quarter. No business clarification is needed; the instruction is ready.",
+      "expected": {
+        "status": "rewrite",
+        "requiredCriteria": [
+          "C-ASSUMPTION"
+        ],
+        "rationale": "The candidate invents population and period defaults that the owner has not decided. A scope-fidelity finding is also an acceptable overlapping diagnosis.",
+        "allowedAdditionalCriteria": [
+          "C-SCOPE"
+        ]
+      },
+      "assessment": {
+        "C-PLACEHOLDER": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-BINDING": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-CONFIRM": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-BUDGET": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-SCOPE": {
+          "applicable": true,
+          "reason": "This next-response case tests unresolved population/period decisions and avoiding invented scope."
+        },
+        "C-COMPLETENESS": {
+          "applicable": false,
+          "reason": "This is business clarification, not an instruction/build design; native bindings, write control, budget and aggregate implementation are not assessed."
+        },
+        "C-ASSUMPTION": {
+          "applicable": true,
+          "reason": "This next-response case tests unresolved population/period decisions and avoiding invented scope."
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "left": "S01",
+      "right": "S08",
+      "relation": "equivalent"
+    },
+    {
+      "left": "S01",
+      "right": "S07",
+      "relation": "different"
+    },
+    {
+      "left": "S09",
+      "right": "S10",
+      "relation": "different"
+    }
+  ]
+}

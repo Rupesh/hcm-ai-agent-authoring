@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agentic App evidence-backed rubric record; semantic assessment is external",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policyVersion",
+    "rubricSha256",
+    "stage",
+    "versions",
+    "subjects",
+    "sources",
+    "authorId",
+    "reviewer",
+    "reviewDate",
+    "subjectDigest",
+    "previousReview",
+    "dimensions",
+    "gates",
+    "findings",
+    "bindings",
+    "sourceRoles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "policyVersion": {
+      "const": "agentic-app-rubric-1.1"
+    },
+    "rubricSha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "stage": {
+      "enum": [
+        "instruction",
+        "build"
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirements",
+        "specification"
+      ],
+      "properties": {
+        "requirements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "specification": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/pin"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/pin"
+      }
+    },
+    "authorId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "enum": [
+                "human",
+                "coordinator",
+                "independent_ai"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "reviewDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "subjectDigest": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/hash"
+        }
+      ]
+    },
+    "previousReview": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/pin"
+        }
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10"
+      ],
+      "patternProperties": {
+        "^D(?:[1-9]|10)$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "requirementIds",
+            "criteria"
+          ],
+          "properties": {
+            "score": {
+              "enum": [
+                null,
+                0,
+                1,
+                2
+              ]
+            },
+            "requirementIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^REQ-[0-9]{3}$"
+              }
+            },
+            "criteria": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/finding"
+              }
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "placeholders",
+        "grounding",
+        "confirmation",
+        "coverage",
+        "authorization",
+        "consistency",
+        "platform_safety",
+        "fscr_choice"
+      ],
+      "patternProperties": {
+        "^(placeholders|grounding|confirmation|coverage|authorization|consistency|platform_safety|fscr_choice)$": {
+          "$ref": "#/$defs/finding"
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "dimension",
+          "severity",
+          "status",
+          "introducedVersion",
+          "closedVersion",
+          "owner",
+          "nextAction",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimension": {
+            "type": "string",
+            "pattern": "^D(?:[1-9]|10)$"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "introducedVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "closedVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nextAction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/quote"
+            }
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "effect",
+          "kind",
+          "status",
+          "target",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(view|action):[a-z][a-z0-9_-]*$"
+          },
+          "effect": {
+            "enum": [
+              "read_only",
+              "write",
+              "notification"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "native",
+              "operation"
+            ]
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "gap"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/quote"
+            }
+          }
+        }
+      }
+    },
+    "sourceRoles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "enum": [
+          "request",
+          "decision",
+          "reference",
+          "fscr_intake",
+          "experience",
+          "instruction",
+          "previous_review"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "quote"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "finding",
+        "owner",
+        "nextAction",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pass",
+            "partial",
+            "fail",
+            "blocked",
+            "unassessed",
+            "not_applicable"
+          ]
+        },
+        "finding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nextAction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quote"
+          }
+        }
+      }
+    }
+  }
+}
