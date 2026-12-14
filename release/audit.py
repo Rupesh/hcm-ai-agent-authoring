@@ -1,6 +1,7 @@
 """Audit an explicit public-source inventory. Never copy, package, approve or publish."""
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
@@ -9,7 +10,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_FIELDS = {'schemaVersion', 'status', 'license', 'copyright', 'repository', 'contentReview',
                    'provenanceReview', 'installationValidation', 'candidateValidation', 'publicationApproval',
-                   'files', 'scannerReviews', 'literalDocuments', 'expectedOfflineTests', 'validationEvidence'}
+                   'files', 'scannerReviews', 'literalDocuments', 'expectedOfflineTests', 'validationEvidence', 'imageAssets'}
 TEXT_SUFFIXES = {'.py', '.md', '.json', '.yaml', '.yml', '.txt', '.example', '.toml'}
 SAFE_ROOTS = {'authoring', 'core', 'docs', 'evals', 'governance', 'integrations',
               'knowledge', 'router', 'schemas', 'templates', 'tests', 'release', 'references'}
@@ -76,7 +77,7 @@ def relative(value):
     return path
 
 
-def allowed(value, source=False):
+def allowed(value, source=False, reviewed_image=False):
     p = relative(value)
     value = value.casefold()
     # Public overlays do not make an otherwise private logical location public.
@@ -100,7 +101,9 @@ def allowed(value, source=False):
         raise ValueError('Internal history and evidence are excluded')
     if logical.startswith('core/auth/') and not (p.name.casefold() == 'readme.md' or p.name.casefold().endswith('.properties.example')):
         raise ValueError('Actual connection files are excluded')
-    if p.name.casefold() not in {s.casefold() for s in SAFE_FILES} and p.suffix.casefold() not in TEXT_SUFFIXES:
+    image = (reviewed_image and logical.startswith('docs/images/') and len(PurePosixPath(logical).parts) == 3
+             and re.fullmatch(r'[a-z0-9][a-z0-9-]*\.png', p.name) is not None)
+    if p.name.casefold() not in {s.casefold() for s in SAFE_FILES} and p.suffix.casefold() not in TEXT_SUFFIXES and not image:
         raise ValueError('Binary/archive/unapproved file type')
     if source and value.startswith('references/') and not (
             value in {'references/authoring-practices.md', 'references/source-versions.md',
@@ -124,10 +127,10 @@ def contained_file(root, value):
     return resolved
 
 
-def source_file(root, value):
-    allowed(value, source=True)
+def source_file(root, value, reviewed_image=False):
+    allowed(value, source=True, reviewed_image=reviewed_image)
     resolved = contained_file(root, value)
-    allowed(resolved.relative_to(Path(root).resolve(strict=True)).as_posix(), source=True)
+    allowed(resolved.relative_to(Path(root).resolve(strict=True)).as_posix(), source=True, reviewed_image=reviewed_image)
     return resolved
 
 
@@ -137,6 +140,7 @@ def audit(root, manifest):
     reviewed, consumed, review_rows = {}, set(), []
     literal_documents = manifest.get('literalDocuments', []) if isinstance(manifest, dict) else []
     literal_by_target = {}
+    images = {}
 
     def finding(rule, source=None, target=None, line=None):
         item = {'rule': rule, 'severity': 'blocker'}
@@ -166,6 +170,32 @@ def audit(root, manifest):
     for rule, pattern in PATTERNS.items():
         if re.search(pattern, metadata):
             finding('control-metadata-' + rule)
+    for entry in manifest.get('imageAssets', []):
+        if (not isinstance(entry, dict) or set(entry) != {'target', 'sha256', 'width', 'height', 'review'}
+                or not isinstance(entry['target'], str) or not entry['target'].startswith('docs/images/')
+                or not entry['target'].endswith('.png') or entry['target'] in images
+                or not isinstance(entry['sha256'], str) or not re.fullmatch('[0-9a-f]{64}', entry['sha256'])
+                or any(type(entry[k]) is not int or not 0 < entry[k] <= 8192 for k in ('width', 'height'))):
+            raise ValueError('Exact pinned PNG review declaration required')
+        allowed(entry['target'], reviewed_image=True)
+        review = entry['review']
+        if (not isinstance(review, dict) or set(review) != {'status', 'reviewer', 'evidence'}
+                or review['status'] != 'reviewed' or not isinstance(review['reviewer'], str) or not review['reviewer'].strip()):
+            raise ValueError('Actual image review evidence required')
+        ev = review['evidence']
+        if not isinstance(ev, dict) or set(ev) != {'path', 'sha256', 'quote'}:
+            raise ValueError('Pinned textual image review required')
+        evidence_path = source_file(root, ev['path'])
+        if evidence_path.stat().st_size > 2_000_000:
+            raise ValueError('Oversized image review evidence')
+        raw = evidence_path.read_bytes()
+        if (sha(raw) != ev['sha256'] or not isinstance(ev['quote'], str) or not ev['quote'].strip()
+                or ev['quote'] not in raw.decode('utf-8-sig')):
+            raise ValueError('Image review evidence changed')
+        if not any(r.get('target') == ev['path'] and r.get('sha256') == ev['sha256']
+                   for r in manifest['files'] if isinstance(r, dict)):
+            raise ValueError('Image review must be included in the public inventory')
+        images[entry['target']] = entry
     for entry in literal_documents:
         if (not isinstance(entry, dict) or set(entry) != {'target', 'sha256', 'reason'}
                 or not entry['target'].startswith('tests/fixtures/') or not entry['target'].endswith('.md')
@@ -210,19 +240,32 @@ def audit(root, manifest):
                 raise ValueError('Invalid inventory row')
             if not isinstance(row['component'], str) or not row['component'].strip():
                 raise ValueError('Inventory component must be named')
-            allowed(source, source=True)
-            allowed(target)
+            image = images.get(target)
+            if image and (not source.casefold().removeprefix('release/public/').startswith('docs/images/')
+                          or PurePosixPath(source).name != PurePosixPath(target).name):
+                raise ValueError('Reviewed image source must be the named documentation PNG')
+            allowed(source, source=True, reviewed_image=bool(image))
+            allowed(target, reviewed_image=bool(image))
+            if image and (row['sha256'] != image['sha256'] or not target.endswith('.png')):
+                raise ValueError('Image declaration and inventory differ')
             if target.casefold() in targets:
                 raise ValueError('Duplicate public target')
             targets.add(target.casefold())
-            path = source_file(root, source)
-            if not path.is_file() or path.stat().st_size > 2_000_000:
+            path = source_file(root, source, reviewed_image=bool(image))
+            if not path.is_file() or path.stat().st_size > (5 * 1024 * 1024 if image else 2_000_000):
                 raise ValueError('Missing/oversized source')
             data = path.read_bytes()
             if sha(data) != row['sha256']:
                 finding('source-fingerprint-changed', source, target)
                 continue
-            text = data.decode('utf-8-sig')
+            if image:
+                spec = importlib.util.spec_from_file_location('_reviewed_png', Path(__file__).with_name('image_assets.py'))
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                module.inspect_png(data, image['width'], image['height'], PATTERNS)
+                text = ''  # Binary targets resolve links but never masquerade as scanned prose.
+            else:
+                text = data.decode('utf-8-sig')
             sources[target] = text
             files.append({'source': source, 'target': target, 'sha256': sha(data), 'bytes': len(data)})
             for rule, pattern in PATTERNS.items():
@@ -241,6 +284,9 @@ def audit(root, manifest):
             finding('excluded-invalid-or-unreadable-source', source, target)
     target_paths = {PurePosixPath(t) for t in sources}
     pinned_targets = {r['target']: r['sha256'] for r in files}
+    for target, entry in images.items():
+        if pinned_targets.get(target) != entry['sha256']:
+            finding('stale-or-unselected-image', target=target)
     for target, entry in literal_by_target.items():
         if target not in sources or pinned_targets.get(target) != entry['sha256']:
             finding('stale-literal-document', target=target)

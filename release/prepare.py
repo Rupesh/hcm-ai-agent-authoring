@@ -25,19 +25,20 @@ def prepare(root, manifest, output):
     incomplete = output / 'CANDIDATE_INCOMPLETE.json'
     incomplete.write_text('{"status":"incomplete","publicationAuthorized":false}\n', encoding='utf-8')
     captured = {}
+    images = {r['target'] for r in manifest.get('imageAssets', [])}
     for row in manifest['files']:
-        source = audit_module.source_file(root, row['source'])
+        source = audit_module.source_file(root, row['source'], reviewed_image=row['target'] in images)
         data = source.read_bytes()
         if audit_module.sha(data) != row['sha256']:
             raise ValueError('A selected source changed during candidate preparation')
-        captured[source] = data
+        captured[source] = (data, row['target'] in images)
         target = output / row['target']
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('xb') as handle:
             if handle.write(data) != len(data):
                 raise OSError('Short candidate write; retain incomplete attempt')
-    for source, data in captured.items():
-        if audit_module.source_file(root, source.relative_to(root).as_posix()).read_bytes() != data:
+    for source, (data, image) in captured.items():
+        if audit_module.source_file(root, source.relative_to(root).as_posix(), reviewed_image=image).read_bytes() != data:
             raise ValueError('A captured source changed; retain incomplete candidate and use a new path')
     # Public source tree can audit/restage itself without the development overlays.
     normalized = {key: manifest[key] for key in audit_module.MANIFEST_FIELDS - {'validationEvidence', 'files'} if key in manifest}

@@ -1,5 +1,9 @@
 # Architecture
 
+![High-level logical architecture](images/hcm-ai-agent-authoring-architecture-v1.png)
+
+See [the full-size image](images/hcm-ai-agent-authoring-architecture-v1.png) and [component/boundary guide](architecture-diagram.md). The banner is a decorative authoring metaphor; this diagram maps responsibilities and gates. Both images are included only through explicit pinned image review entries in the release inventory.
+
 HCM AI Agent authoring uses one business-facing Codex coordinator. A separately requested independent development review is assurance work, not a multi-agent product runtime.
 
 | Component | Responsibility |

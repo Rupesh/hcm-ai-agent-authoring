@@ -104,6 +104,14 @@ Use the installed aistudio skill's supported catalogue/metadata and authenticati
 
 ## Independent release-review controls
 
+### Reviewed PNG assets
+
+Only explicitly registered static PNGs directly under docs/images/ may supplement text sources. The inventory's imageAssets entry pins target, SHA256, width/height and a reviewed status/reviewer with a quoted, hashed text review that is itself selected for distribution. This records review evidence; it does not authenticate identity, infer image meaning or grant publication. Do not register an image until its visible labels, provenance and privacy have actually been reviewed.
+
+The checker preserves lexical/canonical path exclusions and rejects missing/stale/unselected review declarations before admitting an image. It checks size (5 MiB maximum), dimensions (8192 per axis, 16 million pixels maximum), RGB/RGBA 8-bit non-interlaced format, PNG structure/chunk CRCs, bounded decompression and raster length, and no appended data. Only declared structural/color chunks and caBX provenance metadata are allowed; metadata receives nonwaivable sensitive-pattern screening. Provenance bytes are retained, not stripped. Other metadata, animation, SVG, other binary formats and arbitrary images remain blocked. This is structural/heuristic checking, not pixel-content DLP or comprehensive legal/privacy clearance.
+
+Both preparation and candidate verification recheck image bytes using the same reviewed declarations. Removing an image requires reconciling the inventory, its declaration and image links; changing bytes, dimensions or review evidence invalidates the old snapshot. Keep the actual author/visual review, exact image prompt and source/version record. Build a fresh candidate and run the release regressions; never add PNG to the general text suffix list or copy an entire image folder to bypass selection.
+
 Release selection rejects Windows case/trailing-dot/trailing-space/device aliases and applies exclusions again to canonical source paths before reading, including scanner-classification evidence. Public projections cannot relabel a private logical project/auth/history path as public. Symlinks and junctions are excluded from selected/evidence paths; these checks are observed-path protection, not an OS sandbox or full content DLP.
 
 Every newly staged candidate resets content/provenance review and execution-validation markers to pending and keeps publication not granted. Earlier source-tree validation evidence is not copied into the new candidate. The preparation receipt must have the exact known schema, prepared_not_validated status, false publication authority, expected fields and valid hash shapes. Unknown or approval-claiming metadata blocks verification. The source origin hash is a declaration, not an authenticated ownership signature.

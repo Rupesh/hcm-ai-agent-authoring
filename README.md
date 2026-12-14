@@ -1,5 +1,7 @@
 # HCM AI Agent authoring
 
+![HCM AI Agent authoring banner: an original AI author writing by lamplight.](docs/images/hcm-ai-agent-authoring-banner-v1.png)
+
 Turn a functional HCM request into reviewed requirements, a complete instruction for Oracle's aistudio skill, and traceable acceptance tests.
 
 ## Contents
@@ -19,6 +21,12 @@ Each use case produces versioned business requirements, a self-contained instruc
 Start with [the administrator/user manual](docs/configuration-user-manual.md), [architecture](docs/architecture.md), [agent instructions](AGENTS.md) and [readiness boundaries](docs/production-readiness.md). Framework scope is Fusion HCM AI Agent authoring; Procurement, Finance and Supply Chain remain excluded by the baseline scope policy. Designer-only controls require protected deployment configuration and do not make GitHub source unmodifiable.
 
 Business flow: request → optional FSCR setup checkpoint → clarification → final business-rule confirmation → instruction review/approval → authorized aistudio discovery and build plan → separate build review → authorized artifacts and ATLAS tests.
+
+## High-level architecture
+
+![Logical architecture: one Codex coordinator, business approval gates, external Oracle builder, native ATLAS testing and shared controls.](docs/images/hcm-ai-agent-authoring-architecture-v1.png)
+
+[Open the full-size diagram](docs/images/hcm-ai-agent-authoring-architecture-v1.png) · [Component and trust-boundary guide](docs/architecture-diagram.md). The image describes logical responsibilities, not a deployment certification or proof of native access. Oracle ATLAS remains primary, and optional FSCR checks stop at instruction completion.
 
 ## External packages
 

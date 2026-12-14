@@ -1,17 +1,29 @@
 {
-  "expectedOfflineTests": 550,
+  "license": "MIT",
+  "publicationApproval": "not_granted",
+  "contentReview": "pending",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
+  "copyright": "2026 HCM AI Agent authoring contributors",
   "provenanceReview": "pending",
   "candidateValidation": "pending",
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "schemaVersion": "1.0",
   "scannerReviews": [
     {
       "target": "release/audit.py",
       "rule": "historical-fixture-reference",
-      "line": 99,
+      "line": 100,
       "lineSha256": "8cfb2fcfc3d003e45020da1634e7995b3a8a26b2a4da4f7d0cea60b85b049268",
       "reason": "Excluded historical-folder policy literal, not a data dependency.",
       "evidence": {
         "path": "release/scanner-review.json",
-        "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+        "sha256": "97f22eb1e77934e4af988e2d7628c028e29e6272832ca76b08833bfe3bd745e3",
         "quote": "SR-001 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
       }
     },
@@ -23,7 +35,7 @@
       "reason": "Synthetic negative control exercising exclusion or content detection, not a historical-file read.",
       "evidence": {
         "path": "release/scanner-review.json",
-        "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+        "sha256": "97f22eb1e77934e4af988e2d7628c028e29e6272832ca76b08833bfe3bd745e3",
         "quote": "SR-002 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
       }
     },
@@ -35,26 +47,46 @@
       "reason": "Synthetic negative control exercising exclusion or content detection, not a historical-file read.",
       "evidence": {
         "path": "release/scanner-review.json",
-        "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+        "sha256": "97f22eb1e77934e4af988e2d7628c028e29e6272832ca76b08833bfe3bd745e3",
         "quote": "SR-003 source-inspected exact exclusion/negative-control literal; no private-data or secret waiver."
       }
     }
   ],
-  "license": "MIT",
-  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
-  "contentReview": "pending",
-  "copyright": "2026 HCM AI Agent authoring contributors",
-  "schemaVersion": "1.0",
   "status": "draft_not_for_publication",
-  "literalDocuments": [
+  "imageAssets": [
     {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+      "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
+      "sha256": "4bbfb2a57f38c1cc83f3109f12a9bd9d1364f84474dcd1f3f1b83a4ddee1e18e",
+      "width": 1536,
+      "height": 1024,
+      "review": {
+        "status": "reviewed",
+        "reviewer": "Codex coordinator visual review, 15 December 2026",
+        "evidence": {
+          "path": "release/architecture-image-review.json",
+          "sha256": "1a2a50ee47fee0a9b4d3acb18ca48a5af737a7ace72e3ee88d80482547cb2ed7",
+          "quote": "ARCH-001: Logical diagram visually checked against architecture, router, core and integration contracts: canonical labels, forward arrows, human gates, FSCR pre-handoff only, ATLAS primary, optional-tooling status and no private customer data."
+        }
+      }
+    },
+    {
+      "target": "docs/images/hcm-ai-agent-authoring-banner-v1.png",
+      "sha256": "ba248c1da9c642d0e3ba03e44da9b73222985d2c55f8b88233d2060762e3ad03",
+      "width": 2172,
+      "height": 724,
+      "review": {
+        "status": "reviewed",
+        "reviewer": "Codex coordinator visual review, 15 December 2026",
+        "evidence": {
+          "path": "release/architecture-image-review.json",
+          "sha256": "1a2a50ee47fee0a9b4d3acb18ca48a5af737a7ace72e3ee88d80482547cb2ed7",
+          "quote": "BANNER-001: Original generated decorative robot-writing banner visually checked for exact title/subtitle, legibility and no real personal/customer data or third-party logos; supplied style reference is not redistributed."
+        }
+      }
     }
   ],
-  "publicationApproval": "not_granted",
   "installationValidation": "pending",
+  "expectedOfflineTests": 558,
   "files": [
     {
       "source": ".gitattributes",
@@ -113,7 +145,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "ffa145f0890ab054b3e6630fb6f378f8b5bf1321d69fc34499eecb1954ddfada",
+      "sha256": "d9e33fc19be1f3193203a58b36b15fc254ac6545683ebb7423e92500fecf3e6c",
       "component": "entry"
     },
     {
@@ -347,7 +379,7 @@
     {
       "source": "docs/architecture.md",
       "target": "docs/architecture.md",
-      "sha256": "814f1d3c04f8760dc3d84614c8e3d0f7e349d1ed35e98dfa1a13654644bb16b5",
+      "sha256": "8679408053a121b089fc734c2bca930e235bd4570a0c0b58def43f666d4f8b2f",
       "component": "docs"
     },
     {
@@ -359,7 +391,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "d0e1ba65494fab3a2251743d02cf8a5455f96c58da1c9bfd5c067026b18a6f30",
+      "sha256": "176bbb71a64a62c153ef0dfafc7205bdd519d500a52acfaec06d09884d7b2150",
       "component": "docs"
     },
     {
@@ -983,19 +1015,19 @@
     {
       "source": "release/audit.py",
       "target": "release/audit.py",
-      "sha256": "62b0a36d2a6c589f9d9c0a487d1231b40c46d6583a5129f10fe8cf90d268fd15",
+      "sha256": "3998a50d8d8b33b29ec24c81c8acf35521a7f6723304354acf13b5c9a5cc1b12",
       "component": "release"
     },
     {
       "source": "release/prepare.py",
       "target": "release/prepare.py",
-      "sha256": "ce02b789cc8a9af10077066cbbd3ce8d38bb58384fcceeb392ec513e0cdb4510",
+      "sha256": "42e74882901de8d19b61e33fe553a267bb7cb2ca5a466324a3a6bd28338cfef8",
       "component": "release"
     },
     {
       "source": "release/scanner-review.json",
       "target": "release/scanner-review.json",
-      "sha256": "e704ae95e3f00b30607a865d04bac4a8b71cf19c7ddeb6be3ce05620f2511cd7",
+      "sha256": "97f22eb1e77934e4af988e2d7628c028e29e6272832ca76b08833bfe3bd745e3",
       "component": "release"
     },
     {
@@ -1555,6 +1587,54 @@
       "target": "integrations/aistudio/env.properties.example",
       "sha256": "dd8cbc151425cfe4d2c27ba9303c7064703c6e10702ebabe5724a18894296d86",
       "component": "integrations"
+    },
+    {
+      "source": "release/image_assets.py",
+      "target": "release/image_assets.py",
+      "sha256": "491e7040ab95cd0f1d5a496cc6f68c50b52f7716f23efb72e04888eb83e00223",
+      "component": "release"
+    },
+    {
+      "source": "tests/test_release_images.py",
+      "target": "tests/test_release_images.py",
+      "sha256": "6fdd012edee072f4686cca90dae7d055d2963e5f54ecba5a04b1a7373c215489",
+      "component": "tests"
+    },
+    {
+      "source": "release/architecture-image-review.json",
+      "target": "release/architecture-image-review.json",
+      "sha256": "1a2a50ee47fee0a9b4d3acb18ca48a5af737a7ace72e3ee88d80482547cb2ed7",
+      "component": "release"
+    },
+    {
+      "source": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
+      "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
+      "sha256": "4bbfb2a57f38c1cc83f3109f12a9bd9d1364f84474dcd1f3f1b83a4ddee1e18e",
+      "component": "docs"
+    },
+    {
+      "source": "docs/images/hcm-ai-agent-authoring-banner-v1.png",
+      "target": "docs/images/hcm-ai-agent-authoring-banner-v1.png",
+      "sha256": "ba248c1da9c642d0e3ba03e44da9b73222985d2c55f8b88233d2060762e3ad03",
+      "component": "docs"
+    },
+    {
+      "source": "docs/images/architecture-v1-generation-prompt.md",
+      "target": "docs/images/architecture-v1-generation-prompt.md",
+      "sha256": "88ee33b00fab29fe20eb7b364d587c856a8d1e33494b0e2d55b7508f1e84b640",
+      "component": "docs"
+    },
+    {
+      "source": "docs/images/banner-v1-generation-prompt.md",
+      "target": "docs/images/banner-v1-generation-prompt.md",
+      "sha256": "95b1c81459bc2e5c119c8f28bb4eedd99ca727b0ae3ac2af0ba479bfdb867ce4",
+      "component": "docs"
+    },
+    {
+      "source": "docs/architecture-diagram.md",
+      "target": "docs/architecture-diagram.md",
+      "sha256": "08b2afef7badc599943c969cadb32b3ba9fe9c9a7cb48ee00272a961a40db456",
+      "component": "docs"
     }
   ]
 }

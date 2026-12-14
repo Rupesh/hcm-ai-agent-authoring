@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "Exact two selected generated PNGs only; no image-content DLP, authenticated approval, legal certification or publication authority",
+  "images": [
+    {
+      "id": "ARCH-001",
+      "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
+      "sha256": "4bbfb2a57f38c1cc83f3109f12a9bd9d1364f84474dcd1f3f1b83a4ddee1e18e",
+      "width": 1536,
+      "height": 1024,
+      "reviewer": "Codex coordinator visual review, 15 December 2026",
+      "statement": "ARCH-001: Logical diagram visually checked against architecture, router, core and integration contracts: canonical labels, forward arrows, human gates, FSCR pre-handoff only, ATLAS primary, optional-tooling status and no private customer data."
+    },
+    {
+      "id": "BANNER-001",
+      "target": "docs/images/hcm-ai-agent-authoring-banner-v1.png",
+      "sha256": "ba248c1da9c642d0e3ba03e44da9b73222985d2c55f8b88233d2060762e3ad03",
+      "width": 2172,
+      "height": 724,
+      "reviewer": "Codex coordinator visual review, 15 December 2026",
+      "statement": "BANNER-001: Original generated decorative robot-writing banner visually checked for exact title/subtitle, legibility and no real personal/customer data or third-party logos; supplied style reference is not redistributed."
+    }
+  ],
+  "publicationAuthorized": false
+}
