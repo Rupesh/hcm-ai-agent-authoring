@@ -2,8 +2,8 @@
   "schemaVersion": "1.0",
   "pathBase": "framework-root",
   "packages": {
-    "fscr": { "root": "../Fusion-Setup-Configuration-Registry", "readOnly": true, "oauth": "preconfigured-assumption", "properties": "core/auth/fscr/fusionEnv.properties" },
-    "aistudio": { "root": "../fusion-ai-studio", "readOnly": true, "oauth": "preconfigured-assumption", "properties": "core/auth/aistudio/env.properties", "launcher": "integrations/aistudio/run.py" }
+    "fscr": { "root": "../Fusion-Setup-Configuration-Registry", "readOnly": true, "oauth": "preconfigured-assumption", "properties": "integrations/fscr/fusionEnv.properties" },
+    "aistudio": { "root": "../fusion-ai-studio", "readOnly": true, "oauth": "preconfigured-assumption", "properties": "integrations/aistudio/env.properties", "launcher": "integrations/aistudio/run.py" }
   },
   "projectRoot": "project",
   "credentialStorage": "package-approved-external-secure-storage",

@@ -2,9 +2,19 @@
 
 Turn a functional HCM request into reviewed requirements, a complete instruction for Oracle's aistudio skill, and traceable acceptance tests.
 
+## Contents
+
+[Purpose](#purpose) · [Scope and outputs](#scope-and-outputs) · [Getting Started](#getting-started) · [Prerequisites](#prerequisites) · [Package locations](#package-locations) · [Configuration](#configuration) · [How to use](#how-to-use) · [Best practices](#best-practices) · [Testing](#testing-and-quality) · [Security](#security-and-contributing)
+
+## Purpose
+
 This community-preview framework runs through one Codex conversation. Business users describe the outcome; the coordinator clarifies consequential choices, presents all business rules for confirmation, and obtains exact-version instruction approval. The separately installed aistudio skill owns technical discovery and detailed build planning. Artifact creation and connected operations require their own reviewed scope.
 
+## Scope and outputs
+
 Supported authoring paths are Workflow, Agentic App and the Fusion Claw outcome profile. Native implementation/runtime support depends on the installed Oracle tooling and target environment. Oracle ATLAS remains the primary built-workflow/application test layer. Offline component tests, semantic authoring review and native runtime tests are distinct evidence.
+
+Each use case produces versioned business requirements, a self-contained instruction for aistudio, mapped acceptance tests and an approval record. A generated instruction is not permission to build, access employee records or publish.
 
 Start with [the administrator/user manual](docs/configuration-user-manual.md), [architecture](docs/architecture.md), [agent instructions](AGENTS.md) and [readiness boundaries](docs/production-readiness.md). Framework scope is Fusion HCM AI Agent authoring; Procurement, Finance and Supply Chain remain excluded by the baseline scope policy. Designer-only controls require protected deployment configuration and do not make GitHub source unmodifiable.
 
@@ -17,6 +27,8 @@ Business flow: request → optional FSCR setup checkpoint → clarification → 
 Neither Oracle package is included in this framework. Their licenses, release requirements and setup procedures remain their own. No Oracle CLI, skill implementation, binaries, downloaded manuals or seeded exports are redistributed here. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Prerequisites
+
+See [Getting Started](#getting-started) for business-user conversation examples and [the installation guide](docs/getting-started.md) for administrator setup.
 
 | Mode | What is needed |
 | --- | --- |
@@ -40,14 +52,73 @@ workspace/
 
 From the hcm-agent-authoring root the package references are **../Fusion-Setup-Configuration-Registry** and **../fusion-ai-studio**. They are directories beside this repository, never children of it. Do not rename existing installations blindly: a differently named/location package must be selected through the private connection registry, while relative documentation links assume the layout above. Runtime/dependency installations, generated artifacts and credential stores must not be written into either Oracle checkout. See [setup steps](docs/getting-started.md) and [package configuration](integrations/configuration.md).
 
-## Getting started
+## Configuration
+
+Configure the two Oracle packages' **non-secret environment properties inside this framework's integrations/ folder**, outside the external Oracle checkouts:
+
+| Package | Private properties file | Sanitized starter |
+| --- | --- | --- |
+| FSCR | integrations/fscr/fusionEnv.properties | [fusionEnv.properties.example](integrations/fscr/fusionEnv.properties.example) |
+| AI Studio | integrations/aistudio/env.properties | [env.properties.example](integrations/aistudio/env.properties.example) |
+
+Set packages.fscr.properties and packages.aistudio.properties in private project/local-setup/package-config.json to the actual absolute paths above; see [the structural example](integrations/package-config.example.json). The launchers use the selected paths; merely creating a file does not activate it. FSCR receives its selected properties through the supported argument, and the managed Studio launcher prepares the required build-root copy. Existing installations using core/auth/ can retain that selection until an administrator explicitly migrates it. Use one selected master per package, not independently edited duplicates.
+
+Actual properties files are ignored and excluded from releases; only sanitized .example files ship. Keep passwords, client secrets and tokens in the packages' approved private credential stores, never in these files, Git or chat. Follow [the configuration manual](docs/configuration-user-manual.md#3-configure-private-local-settings) for setup and recovery.
+
+## How to use
+
+### First use
 
 1. **Administrator:** obtain the framework and the separate packages needed for the chosen mode. Arrange the sibling layout above; use [the installation guide](docs/getting-started.md) for clone examples, configuration paths and acceptance checks.
 2. **Administrator:** configure supported runtimes, private connection settings and package OAuth through the owning package's supported process. Protect local files and designer authority. Verify local invocation separately from connected access. No setup credentials are supplied here.
 3. **Business user:** open hcm-agent-authoring in Codex and ask, for example: "Help me prepare an instruction for an HCM workflow that lists my career development tasks." Keep the same conversation; the coordinator offers the optional FSCR checkpoint and asks focused business questions.
 4. Confirm the consolidated business rules, then separately review and approve the versioned requirements/instruction. The instruction completion marker does not authorize building or data access. aistudio prepares its detailed build plan for review before artifacts are created.
 
+### Resume a use case
+
 Returning users can ask: "Resume my HCM AI Agent authoring use case and summarize the last approved stage and remaining decisions." Select the customer/use-case workspace explicitly; do not rely on another conversation's history.
+
+## Getting Started
+
+**Begin with the HCM business outcome you want to support.** Open this framework in Codex and describe the users, their work and what a successful result should look like. You do not need to choose a technical artifact or write an API specification. The coordinator helps identify the appropriate authoring path and clarifies consequential business choices in the same conversation.
+
+### First-time users
+
+Try requests such as:
+
+- "Explain what HCM AI Agent authoring can help me prepare and which decisions I need to make."
+- "I want managers to see their team's upcoming absences. Help me define the behavior and success criteria."
+- "What business information is missing before we can draft an instruction for my HCM agent?"
+- "Before finalizing the requirement, can we check which absence types are configured in our Fusion environment?"
+- "Help our administrator review the connection setup for the separate FSCR and AI Studio packages."
+
+Setup checks are optional and require the selected supported route and authorized access. A setup question does not authorize changes, employee-data access or building.
+
+### Returning users
+
+Name the saved customer/use-case workspace and ask, for example:
+
+- "For my selected use case, show the confirmed rules, latest approval and unresolved decisions."
+- "Which step can we take next, and what is currently blocked?"
+- "Continue drafting the instruction for our manager feedback App from the recorded decisions."
+- "The business wants to change the record scope. Show which requirements, instruction sections and tests need another review."
+- "Present the full business-rule summary so I can confirm it before we finalize the instruction."
+
+Saved project records preserve continuity. Resuming a conversation does not renew stale approvals or resume a paused use case automatically. See [the user manual](docs/configuration-user-manual.md) for the complete process.
+
+## Best practices
+
+- State the audience, record scope, allowed actions and successful outcome in business language. Clarify consequential ambiguity instead of guessing policy.
+- Keep sources, decisions, proposals and verified results distinct. Review all business rules before approving an exact instruction version.
+- Preserve separate instruction, design/build, data/send, testing and publication approvals. Leave technical discovery to aistudio after instruction completion.
+- Use synthetic examples and isolated customer workspaces. Keep Oracle checkouts read-only and secrets out of prompts, issues and source control.
+- Test alternate wording, ambiguity, incomplete results and failure/recovery paths. A fluent answer or document score does not prove native runtime behavior.
+
+These headings and concise sections apply the clarity principles in [OpenAI's prompt-engineering guidance](https://developers.openai.com/api/docs/guides/prompt-engineering). They are project documentation choices, not an OpenAI-mandated README template or endorsement.
+
+## Testing and quality
+
+Run the documented [offline checks](docs/getting-started.md#5-validate-in-separate-stages) with pinned test dependencies. Keep authoring evaluations separate from Oracle ATLAS workflow/application tests and record blocked or unrun checks honestly. Passing offline tests does not establish production certification or live Oracle permissions.
 
 ## Repository guide and help
 
@@ -60,10 +131,14 @@ Returning users can ask: "Resume my HCM AI Agent authoring use case and summariz
 | project/_template/ | Starter for private customer/use-case workspaces; actual projects are excluded from release |
 | docs/ | [Installation](docs/getting-started.md), [user manual](docs/configuration-user-manual.md), [architecture](docs/architecture.md) and [readiness limits](docs/production-readiness.md) |
 
-Use [contribution guidance](CONTRIBUTING.md), [support boundaries](SUPPORT.md) and [security reporting](SECURITY.md). No private security-reporting channel is claimed enabled until the maintainer configures and announces it. Build behavior and supported native operations depend on the separately installed Oracle release. Oracle ATLAS remains primary for workflow/application runtime testing; offline authoring scores are separate evidence.
+## Security and contributing
+
+Use [contribution guidance](CONTRIBUTING.md), [support boundaries](SUPPORT.md) and [security reporting](SECURITY.md). While this repository is private, existing authorized collaborators may report sanitized security findings through its private Issues. This is not GitHub's built-in private vulnerability-reporting feature and does not grant repository access. Branch-protection enforcement is currently blocked by the repository's GitHub account eligibility; see [repository governance](docs/repository-governance.md). Build behavior and supported native operations depend on the separately installed Oracle release.
 
 Use synthetic data in community examples and issues. Never post employee records, customer configuration, OAuth properties, logs containing private data or credentials. Follow [security reporting](SECURITY.md), [contribution guidance](CONTRIBUTING.md) and [support boundaries](SUPPORT.md).
 
-Framework-owned material is released under [MIT](LICENSE); retained third-party notices apply to their respective material. This is an independent community project, not an Oracle product or endorsement. The preview is not a production-readiness, security, compliance or certification claim.
+## License and status
+
+Framework-owned material is released under [MIT](LICENSE); retained third-party notices apply to their respective material. This is an independent community project, not an Oracle product or endorsement. The preview is not a production-readiness, security, compliance or certification claim. Repository visibility remains private and publication remains deferred.
 
 Full regression validation requires [pinned development dependencies](requirements-dev.txt) in a fresh virtual environment. These are test-only dependencies, installed separately; no dependency wheels or installed packages are included in the source release.

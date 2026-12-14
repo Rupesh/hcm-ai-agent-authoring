@@ -1,0 +1,9 @@
+# Sanitized public-client settings. Replace placeholders; never add secrets/tokens.
+environment=REPLACE_LOCAL_PROFILE
+restBaseUrl=https://REPLACE_FUSION_HOST
+clientId=REPLACE_PUBLIC_CLIENT_ID
+redirectUrl=http://127.0.0.1:8765/oauth/callback
+scope=REPLACE_EXACT_STANDARD_FUSION_SCOPE
+ai_scope=REPLACE_EXACT_FUSION_AI_SCOPE
+boss_scope=REPLACE_EXACT_BOSS_SCOPE
+fusion_common_scope=REPLACE_EXACT_FUSION_COMMON_SCOPE

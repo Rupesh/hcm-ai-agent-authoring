@@ -20,7 +20,9 @@ Choose Python and Node versions supported by the installed Oracle packages; reco
 
 Use [the location example](../integrations/package-locations.example.json) as a descriptive guide, not a live registry. An administrator copies [the structural registry example](../integrations/package-config.example.json) to private `project/local-setup/package-config.json`, replacing every placeholder with the actual absolute paths and approved non-secret settings required by [the integration contract](../integrations/configuration.md). This sample is not usable until completed.
 
-Generated non-secret master properties belong at `core/auth/fscr/fusionEnv.properties` and `core/auth/aistudio/env.properties`. Start from the `.example` files under those directories. Keep passwords, client secrets, tokens, authorization codes, cookies and private credential stores outside all repositories, using each external package's approved storage. Git exclusions do not replace filesystem access controls.
+For new installations, configure non-secret master properties at integrations/fscr/fusionEnv.properties and integrations/aistudio/env.properties inside this framework. Start from the .properties.example files in those folders. Set the private registry's packages.fscr.properties and packages.aistudio.properties to their actual absolute paths; the launchers honor this selection. Existing installations may retain their selected core/auth/ masters until deliberately migrated. Keep passwords, client secrets, tokens, authorization codes, cookies and private credential stores outside all repositories, using each external package's approved storage. Git exclusions do not replace filesystem access controls.
+
+For a deliberate migration, preserve a private rollback copy of the registry/old non-secret settings, create the new selected master from approved settings, update both registry pointers and validate only local invocation first. Do not copy credential stores or independently edit duplicate masters. Studio workspace/master drift still requires reconciliation; changing a path does not authorize authentication, Fusion calls or refresh of paused cases. This documentation change does not migrate any existing installation automatically.
 
 Do not copy local registry/properties/credential files from another installation. Follow the installed packages' declared configuration/authentication workflows. FSCR consumes the selected properties through its supported argument. The managed AI Studio launcher prepares a build-root copy from the central master and stops on conflicting workspace edits; edit the master and reconcile actual drift rather than overwriting it blindly.
 
@@ -55,6 +57,8 @@ Preparation stages a complete manifest, rechecks observed inputs and atomically 
 A failed native operation follows managed outcome/failure-stop controls. Reconcile uncertain effects before retry; never resend or rerun a business operation to attach judging. Missing environment/dependency/permission evidence remains blocked or deferred, never passed.
 
 ## 8. Verification and community support
+
+For repository settings, see [repository governance](repository-governance.md). Main-branch enforcement is blocked by the current GitHub private-repository account eligibility; no rule has been saved as a cosmetic substitute. Existing authorized collaborators use private repository Issues for sanitized security findings under [SECURITY.md](../SECURITY.md). This is not GitHub's public-repository private vulnerability-reporting feature. No access, plan or visibility change is implied.
 
 Run the release's offline tests only after the candidate inventory and fixtures are complete. Record clean-candidate results separately from prior development results. Use synthetic examples in contributions/issues and follow [security reporting](../SECURITY.md). No native runtime success or production approval is implied by passing offline checks.
 

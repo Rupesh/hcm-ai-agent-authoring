@@ -5,6 +5,8 @@ env.properties
 .env.*
 !.env.example
 /core/auth/fscr/fusionEnv.properties
+/integrations/fscr/fusionEnv.properties
+/integrations/aistudio/env.properties
 /core/auth/aistudio/env.properties
 /project/*
 !/project/README.md

@@ -9,6 +9,8 @@
 /builds/** export-ignore
 /core/auth/fscr/fusionEnv.properties export-ignore
 /core/auth/aistudio/env.properties export-ignore
+/integrations/fscr/fusionEnv.properties export-ignore
+/integrations/aistudio/env.properties export-ignore
 
 # Oracle documentation/package downloads remain separately obtained references.
 /references/*.pdf export-ignore

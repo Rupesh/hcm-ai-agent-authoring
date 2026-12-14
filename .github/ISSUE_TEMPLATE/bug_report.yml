@@ -3,7 +3,7 @@ description: Report a reproducible HCM AI Agent authoring framework issue using 
 body:
   - type: markdown
     attributes:
-      value: Do not post employee records, customer configuration, credentials or private logs. Security vulnerabilities belong on the announced private reporting route.
+      value: Do not post employee records, customer configuration, credentials or private logs. While this repository is private, existing authorized collaborators may use this form for a sanitized security report with [Security] in the title, following SECURITY.md. Reports are visible to existing repository issue readers; do not post sensitive evidence. No external reporting access is granted.
   - type: input
     id: version
     attributes:

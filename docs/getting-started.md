@@ -46,12 +46,14 @@ An administrator creates project/local-setup/package-config.json from [the struc
 | Location relative to framework root | Owner/purpose |
 | --- | --- |
 | project/local-setup/package-config.json | Selected absolute Oracle roots, runtimes, launchers and default writable Studio workspace |
-| core/auth/fscr/fusionEnv.properties | Private, ignored non-secret FSCR master settings; start from its .example file |
-| core/auth/aistudio/env.properties | Private, ignored non-secret Studio master settings; start from its .example file |
+| integrations/fscr/fusionEnv.properties | Private, ignored non-secret FSCR master settings; start from its .example file |
+| integrations/aistudio/env.properties | Private, ignored non-secret Studio master settings; start from its .example file |
 | project/customer-context/use-case/ | Private requirements, decisions, reviews, evidence and generated studio/ artifacts |
 | External native credential stores | Package-owned secrets/tokens; never copied into these directories or Git |
 
 Use integrations/fscr/run.py as the solution-owned FSCR adapter when configuring a new installation. Invoke the managed integrations/aistudio/run.py launcher for Studio so the central master is prepared in the selected writable build root. Follow the owning package's supported OAuth onboarding using the correct environment/identity and the framework's declared execution scope. Do not place client secrets, tokens, passwords or authorization codes in the registry, properties examples, prompts or issues. Assumed OAuth configuration is not evidence of authentication or record access.
+
+Both registry properties values must point to the chosen actual absolute integration-local file paths. Existing installations can keep their configured core/auth/ paths until an administrator deliberately migrates them using the manual. Merely copying a starter to integrations/ does not switch a configured installation; actual files and credentials never ship.
 
 ## 5. Validate in separate stages
 

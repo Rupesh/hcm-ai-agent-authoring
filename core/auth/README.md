@@ -12,7 +12,7 @@ The actual settings files are ignored by Git and excluded from Git archives. Pas
 
 ## Active configuration
 
-The files here are the active master connection settings. FSCR reads its master through `--properties`. [The AI Studio launcher](../../integrations/aistudio/run.py) validates its master and prepares the CLI-required `env.properties` in the selected Studio build root. The CLI continues to run from that build root; credentials stay in its approved external store.
+Existing installations may select the files here as master connection settings. New-installation guidance uses integrations/fscr/fusionEnv.properties and integrations/aistudio/env.properties instead. The private registry selects each actual absolute path; no migration or active-settings change is automatic. FSCR reads its selected master through --properties. [The AI Studio launcher](../../integrations/aistudio/run.py) validates its selected master and prepares the CLI-required env.properties in the selected Studio build root. The CLI continues to run from that build root; credentials stay in its approved external store.
 
 Edit master settings only, then request validation in Codex. The launcher propagates master changes only when its workspace copy is absent, already identical, or unchanged since the last managed preparation. A conflicting workspace edit stops the invocation for reconciliation. It never overwrites package files or implements OAuth itself.
 
