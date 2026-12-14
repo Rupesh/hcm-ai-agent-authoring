@@ -131,6 +131,20 @@ Run the documented [offline checks](docs/getting-started.md#5-validate-in-separa
 | project/_template/ | Starter for private customer/use-case workspaces; actual projects are excluded from release |
 | docs/ | [Installation](docs/getting-started.md), [user manual](docs/configuration-user-manual.md), [architecture](docs/architecture.md) and [readiness limits](docs/production-readiness.md) |
 
+### References and optional tooling
+
+These references have different roles; they are not a list of required installations. **Oracle ATLAS remains the primary test layer for built workflows and agentic applications.** Authoring evaluations provide separate evidence and do not replace ATLAS or human approval.
+
+| Reference | Relevance to this framework | Adoption status and details |
+| --- | --- | --- |
+| [Matt Pocock skills](https://github.com/mattpocock/skills) | Selected interviewing/documentation practices informed focused clarification, shared language and durable decisions. | Adapted practices, not unchanged skill invocation or a required upstream plugin. See [the adaptation record](references/authoring-practices.md) and retained [MIT notice](references/licenses/mattpocock-skills-MIT.txt). |
+| [Spec Kit](https://github.com/github/spec-kit) | An optional entry point brings specification drafts into the existing HCM authoring process. | A framework-owned intake extension is supplied; Specify CLI is obtained separately and registration is verified per installation. See [the integration](integrations/spec-kit/README.md). It does not replace this framework's approvals or aistudio handoff. |
+| [Harbor](https://github.com/harbor-framework/harbor) | Isolated authoring trials and trusted verification informed an optional evaluation proof of concept. | Current scope is local verifier smoke only; Harbor itself is not installed and isolated model/container/remote trials have not run. No Docker dependency is introduced. See [the proof-of-concept boundary](evals/harbor/README.md). |
+| [Langfuse](https://github.com/langfuse/langfuse) | Dataset, experiment and evaluation concepts informed the portable evaluation approach. | Not adopted or deployed; no SDK instrumentation, hosted service, prompt/customer-data export or telemetry is enabled. Framework-owned [portable checks](evals/portable/README.md) are not a Langfuse implementation. See [the decision](docs/langfuse-enhancement-reference.md). |
+| Other QA references and practices | Selected ideas informed requirement-linked cases, deliberate semantic defects, blind review and evidence-backed quality gates. | Used selectively in framework-owned controls and documented [evaluation practices](evals/README.md); no blanket adoption of another QA package or test backend is claimed. |
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, licenses and distribution boundaries. These references do not imply upstream endorsement, native runtime validation or permission to export enterprise data.
+
 ## Security and contributing
 
 Use [contribution guidance](CONTRIBUTING.md), [support boundaries](SUPPORT.md) and [security reporting](SECURITY.md). While this repository is private, existing authorized collaborators may report sanitized security findings through its private Issues. This is not GitHub's built-in private vulnerability-reporting feature and does not grant repository access. Branch-protection enforcement is currently blocked by the repository's GitHub account eligibility; see [repository governance](docs/repository-governance.md). Build behavior and supported native operations depend on the separately installed Oracle release.

@@ -1,12 +1,7 @@
 {
+  "expectedOfflineTests": 550,
+  "provenanceReview": "pending",
   "candidateValidation": "pending",
-  "publicationApproval": "not_granted",
-  "schemaVersion": "1.0",
-  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
-  "copyright": "2026 HCM AI Agent authoring contributors",
-  "status": "draft_not_for_publication",
-  "contentReview": "pending",
-  "installationValidation": "pending",
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -45,6 +40,12 @@
       }
     }
   ],
+  "license": "MIT",
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "contentReview": "pending",
+  "copyright": "2026 HCM AI Agent authoring contributors",
+  "schemaVersion": "1.0",
+  "status": "draft_not_for_publication",
   "literalDocuments": [
     {
       "target": "tests/fixtures/app-comparison/packets/author.md",
@@ -52,9 +53,8 @@
       "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
     }
   ],
-  "expectedOfflineTests": 550,
-  "license": "MIT",
-  "provenanceReview": "pending",
+  "publicationApproval": "not_granted",
+  "installationValidation": "pending",
   "files": [
     {
       "source": ".gitattributes",
@@ -113,7 +113,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "eccf867cc161fecc93fef2962da5d433e6268611ea613b98d2b770ad5dfbae78",
+      "sha256": "ffa145f0890ab054b3e6630fb6f378f8b5bf1321d69fc34499eecb1954ddfada",
       "component": "entry"
     },
     {
