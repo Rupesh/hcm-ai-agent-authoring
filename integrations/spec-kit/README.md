@@ -39,7 +39,7 @@ Open that registration project in Codex for the optional invocation check. Invok
 
 For an existing Spec Kit project with the Codex integration active, an administrator can instead run `specify extension add --dev <absolute-path-to-hcm-authoring>/integrations/spec-kit` from that project. On command changes, review the source diff, remove the old registered copy and install the updated local copy. For rollback, run `specify extension remove hcm-authoring` in the same registration project and check that the generated skill is gone. HCM cases can continue through the regular Codex chat entry point. [Extension setup and removal](https://github.github.io/spec-kit/extensions/cli.html)
 
-For this optional integration, validate registration/removal/reinstall against the selected Specify and Python versions in a disposable project. Verify removal preserves unrelated skills and reinstall produces a single HCM command with the expected prompt body. Repeat after source/version changes. The community offline suite does not establish real Specify registration or live Codex invocation.
+For this optional integration, validate registration/removal/reinstall against the selected Specify and Python versions in a disposable project. Verify removal preserves unrelated skills and reinstall produces a single HCM command with the expected prompt body. Repeat after source/version changes. The framework offline suite does not establish real Specify registration or live Codex invocation.
 
 ## Stage boundary
 

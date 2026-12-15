@@ -6,7 +6,7 @@ Turn a functional HCM request into reviewed requirements, a complete instruction
 
 **Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Measured validation evidence](docs/validation-evidence.md) · [Runtime/package matrix](docs/compatibility.md).
 
-The walkthrough shows a manager's upcoming-leave request through clarification, rule confirmation and instruction review. It is synthetic and unexecuted; the evidence page separately identifies actual offline results. Current delivery status: private community preview, no published release, native customer acceptance still required.
+The walkthrough shows a manager's upcoming-leave request through clarification, rule confirmation and instruction review. It is synthetic and unexecuted; the evidence page separately identifies actual offline results. Positioning: **enterprise grade HCM AI Agent authoring**. Delivery status: private repository, no published release; target-deployment acceptance remains required.
 
 ## Contents
 
@@ -14,7 +14,7 @@ The walkthrough shows a manager's upcoming-leave request through clarification, 
 
 ## Purpose
 
-This community-preview framework runs through one Codex conversation. Business users describe the outcome; the coordinator clarifies consequential choices, presents all business rules for confirmation, and obtains exact-version instruction approval. The separately installed aistudio skill owns technical discovery and detailed build planning. Artifact creation and connected operations require their own reviewed scope.
+This enterprise grade framework runs through one Codex conversation. Business users describe the outcome; the coordinator clarifies consequential choices, presents all business rules for confirmation, and obtains exact-version instruction approval. The separately installed aistudio skill owns technical discovery and detailed build planning. Artifact creation and connected operations require their own reviewed scope.
 
 ## Scope and outputs
 
@@ -163,10 +163,10 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, licenses and 
 
 Use [contribution guidance](CONTRIBUTING.md), [support boundaries](SUPPORT.md) and [security reporting](SECURITY.md). While this repository is private, existing authorized collaborators may report sanitized security findings through its private Issues. This is not GitHub's built-in private vulnerability-reporting feature and does not grant repository access. Branch-protection enforcement is currently blocked by the repository's GitHub account eligibility; see [repository governance](docs/repository-governance.md). Build behavior and supported native operations depend on the separately installed Oracle release.
 
-Use synthetic data in community examples and issues. Never post employee records, customer configuration, OAuth properties, logs containing private data or credentials. Follow [security reporting](SECURITY.md), [contribution guidance](CONTRIBUTING.md) and [support boundaries](SUPPORT.md).
+Use synthetic data in shared examples and issues. Never post employee records, customer configuration, OAuth properties, logs containing private data or credentials. Follow [security reporting](SECURITY.md), [contribution guidance](CONTRIBUTING.md) and [support boundaries](SUPPORT.md).
 
 ## License and status
 
-Framework-owned material is released under [MIT](LICENSE); retained third-party notices apply to their respective material. This is an independent community project, not an Oracle product or endorsement. The preview is not a production-readiness, security, compliance or certification claim. Repository visibility remains private and publication remains deferred.
+Framework-owned material is released under [MIT](LICENSE); retained third-party notices apply to their respective material. This is an independent enterprise grade HCM AI Agent authoring framework, not an Oracle product or endorsement. Enterprise grade describes the engineering standard and controls; production deployment, security and compliance acceptance must be evidenced for the target installation. Repository visibility remains private and publication remains deferred.
 
 Full regression validation requires [pinned development dependencies](requirements-dev.txt) in a fresh virtual environment. These are test-only dependencies, installed separately; no dependency wheels or installed packages are included in the source release.

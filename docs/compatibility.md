@@ -5,6 +5,7 @@ Recorded 15 December 2026. These are observations with explicit limits, not an O
 | Component | Observed version/source | Evidence and limit |
 | --- | --- | --- |
 | Framework offline checks | Python 3.12.14; earlier candidate also checked on 3.14.5 | Exact source/test scope is in [validation evidence](validation-evidence.md). A result for an earlier candidate does not prove the current revision. CI requests the latest available patch in 3.12/3.14 and records the actual resolved version. |
+| Hosted framework CI | Python 3.12.10 and 3.14.10 on Windows | Both jobs passed 566 tests for commit 13e664d, with zero failures/errors/skips; see the linked evidence page. These are framework checks, not Oracle-package compatibility tests. |
 | FSCR current source observation | 7cc94a6c93e5178f90e29dede61b661e67ea63da | Read-only local HEAD observation, 15 December; no integration test at this hash is claimed |
 | fusion-ai-studio current source observation | e60b14fa19590809bcf15c706d17e9ea1e1a9cba | Read-only local HEAD observation, 15 December; no integration test at this hash is claimed |
 | Managed external-package help | Python 3.12.14, Node 24.22.3 | Local invocation-only evidence recorded 14 December; package commits were not pinned in that report, so this does not validate the HEADs above, OAuth or native operations |

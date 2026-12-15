@@ -1,6 +1,6 @@
 # External source/version policy
 
-FSCR and Oracle fusion-ai-studio remain separately installed, read-only references and tool sources. Record each actual installed version/commit and the target product release at authorized handoff; no development checkout version establishes community compatibility. FSCR source availability is controlled by its owner. [Oracle fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) is obtained separately.
+FSCR and Oracle fusion-ai-studio remain separately installed, read-only references and tool sources. Record each actual installed version/commit and the target product release at authorized handoff; no development checkout version establishes customer deployment compatibility. FSCR source availability is controlled by its owner. [Oracle fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) is obtained separately.
 
 Use public Oracle documentation as product reference, including the [code-assistant workflow example](https://docs.oracle.com/en/cloud/saas/fusion-ai/26d/aiaas/build-a-workflow-with-a-code-assistant.html) and [ATLAS overview](https://docs.oracle.com/en/cloud/saas/fusion-ai/26d/aiaas/overview-of-atlas.html). These are reference links, not a claim that every function is available in an installed environment. Record product/release, access date and relevant section when relying on product details.
 

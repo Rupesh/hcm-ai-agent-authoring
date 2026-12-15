@@ -1,6 +1,20 @@
 {
-  "candidateValidation": "pending",
+  "publicationApproval": "not_granted",
+  "expectedOfflineTests": 566,
+  "status": "draft_not_for_publication",
   "provenanceReview": "pending",
+  "copyright": "2026 HCM AI Agent authoring contributors",
+  "contentReview": "pending",
+  "installationValidation": "pending",
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "license": "MIT",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -39,20 +53,6 @@
       }
     }
   ],
-  "literalDocuments": [
-    {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
-    }
-  ],
-  "license": "MIT",
-  "status": "draft_not_for_publication",
-  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
-  "copyright": "2026 HCM AI Agent authoring contributors",
-  "installationValidation": "pending",
-  "publicationApproval": "not_granted",
-  "contentReview": "pending",
   "imageAssets": [
     {
       "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
@@ -85,8 +85,8 @@
       }
     }
   ],
+  "candidateValidation": "pending",
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 566,
   "files": [
     {
       "source": ".gitattributes",
@@ -115,13 +115,13 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "d22fe7d6383ff5c8b0ab60ff771b09e1a8f6fd8e8d4cdd2a5e0cc619c615884b",
+      "sha256": "73855c3849184265719075e2af665f1929f5968bb53fc8d9dd675b8ba594bda8",
       "component": "entry"
     },
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "261f2f4ba7911ba8d8a1727a8bfa6437cbc5312418cbd4d99f6361f759ffba15",
+      "sha256": "fe365ec593b52f8da78b62324982d6dc51fb764c759d0c4c08a1a84232b973bd",
       "component": "entry"
     },
     {
@@ -145,7 +145,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "c0920817c1f6f34aca4bc2af7de9eb58bad6a280f19e264228a80ef0c0ff851e",
+      "sha256": "c3821b4aa44d0cc2fd6039ca53b316099ab39748f1c7ad9f4b656cedfd9ff30e",
       "component": "entry"
     },
     {
@@ -163,7 +163,7 @@
     {
       "source": "SUPPORT.md",
       "target": "SUPPORT.md",
-      "sha256": "cf7b18b35e7e75e40d5c269b9555b986c1d17d743b3a384a5ef8605d19566780",
+      "sha256": "6dff20ee61b5d496e9d22897b9d98b23e385a87e75b1a4e0ee99d97f219c985e",
       "component": "entry"
     },
     {
@@ -391,7 +391,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "106ba55f83b3a20e600f72de749cb92d7db086d35eeca56d8e72a1c06f2f0a5a",
+      "sha256": "ef85994ff3114204b77bac52906ed76508d7e40844ae520028bfdf8ce8948e6b",
       "component": "docs"
     },
     {
@@ -421,13 +421,13 @@
     {
       "source": "docs/production-readiness.md",
       "target": "docs/production-readiness.md",
-      "sha256": "c046a2d42629f79c1d4cbfc958d7fffa6360656d181f356c77e724bf41f80c95",
+      "sha256": "74e2ec13d7bcd2e2f35bb6456c95e5fc9227044be1bf3fe8ea0ee925a36f567c",
       "component": "docs"
     },
     {
       "source": "docs/project-brief.md",
       "target": "docs/project-brief.md",
-      "sha256": "0eeaff046458d38f7f400bf1f2aa83080e14590b2676b442ca568038550b4262",
+      "sha256": "dc85f88a66904af91e8da86b81fdba9a869d8f6a08c67e430afadaceef0c6882",
       "component": "docs"
     },
     {
@@ -889,7 +889,7 @@
     {
       "source": "integrations/spec-kit/README.md",
       "target": "integrations/spec-kit/README.md",
-      "sha256": "a2e23663dc9bd22c9599538bc6d51caf9ae77d20f773d108a4493d0f449e713f",
+      "sha256": "4c116c54ce3d122a3d5049d3248bd67c2762f9f77226db0ae2a25efd651a8e6f",
       "component": "integrations"
     },
     {
@@ -1009,7 +1009,7 @@
     {
       "source": "references/source-versions.md",
       "target": "references/source-versions.md",
-      "sha256": "63675357bdba4860dd6c65ab47d28da1c605f7cc35b08016fe21852431c4bd60",
+      "sha256": "391f129bd0ef5f6c9f6e403c7f65a0145fd93385fc6b562e063a15a6426849df",
       "component": "references"
     },
     {
@@ -1567,7 +1567,7 @@
     {
       "source": "docs/getting-started.md",
       "target": "docs/getting-started.md",
-      "sha256": "a1f0dcbb3ca1e59347a93f3ef369b7f40bfc2dcae6553e5a66382360473f63a5",
+      "sha256": "03efce14188996e581d5439878fc1e30f531b619348011668250777a67b31da3",
       "component": "docs"
     },
     {
@@ -1651,7 +1651,7 @@
     {
       "source": ".github/workflows/offline.yml",
       "target": ".github/workflows/offline.yml",
-      "sha256": "0fc1a54cf99cee4d43ee8da4e7deec6f229ffbfa798700702af9a2073e9166e9",
+      "sha256": "514cecc18a3a2851dfbe94327da6bf89b38b4d6b9f14fbc7834166e7f9c3f1ba",
       "component": ".github"
     },
     {
@@ -1663,13 +1663,13 @@
     {
       "source": "docs/validation-evidence.md",
       "target": "docs/validation-evidence.md",
-      "sha256": "3fe7bae4507cd89b4c0d574fd697123198f3ef8a2f557adb94318c4ef6f3abdb",
+      "sha256": "377caaeaff1b3a0e7d517aa4e38956773206c8cb4a613a4716e99a7d4013ffa0",
       "component": "docs"
     },
     {
       "source": "docs/compatibility.md",
       "target": "docs/compatibility.md",
-      "sha256": "c44f727390375782bdb632445a3bdec851f5b20fcb1e4d9ac199d3e5c1e86acd",
+      "sha256": "b1f9b9ca1b24a7b34138e8ad4ba1c48c9d503c7861a6a6425043845acdf6731c",
       "component": "docs"
     }
   ]

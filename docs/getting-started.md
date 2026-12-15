@@ -1,6 +1,6 @@
 # Getting started with HCM AI Agent authoring
 
-This guide separates administrator installation from business-user authoring. The current repository is a community-preview source framework; it supplies no Fusion tenant, Oracle package, model subscription or credentials. Docker is not required.
+This guide separates administrator installation from business-user authoring. The current repository is an enterprise grade HCM AI Agent authoring framework; it supplies no Fusion tenant, Oracle package, model subscription or credentials. Docker is not required.
 
 ## 1. Select your mode
 

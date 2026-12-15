@@ -1,6 +1,8 @@
-# Community setup and user manual — release draft
+# Enterprise grade HCM AI Agent authoring — setup and user manual
 
-This is the portable community guide. Consult the exact candidate validation receipt for tested source/runtime scope. Offline validation on a clean local tree does not establish another customer server or live Oracle access.
+This is the portable enterprise deployment and user guide. Consult the exact candidate validation receipt for tested source/runtime scope. Offline validation on a clean local tree does not establish another customer server or live Oracle access.
+
+The product positioning is **enterprise grade HCM AI Agent authoring**. Existing technical identifiers such as release/community-files.json and the private project/local-setup/community-release/ validation path are retained for compatibility with installed tools and historical fingerprints; they are not product branding or production-approval markers. Do not rename an installed evidence directory or regenerate sealed records merely to change terminology. Production use still requires the target installation's acceptance evidence.
 
 Start with [Getting started](getting-started.md) for prerequisites, sibling package placement, initial configuration and local validation commands. **FSCR is Fusion-Setup-Configuration-Registry**, obtained separately from [Oracle](https://github.com/oracle/Fusion-Setup-Configuration-Registry). The companion [fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) is also separate. From this framework's root their normal locations are ../Fusion-Setup-Configuration-Registry and ../fusion-ai-studio. For connected deployments both are assumed installed and preconfigured with OAuth by an administrator; verify that assumption and the selected operation's access before use.
 
@@ -56,7 +58,7 @@ Preparation stages a complete manifest, rechecks observed inputs and atomically 
 
 A failed native operation follows managed outcome/failure-stop controls. Reconcile uncertain effects before retry; never resend or rerun a business operation to attach judging. Missing environment/dependency/permission evidence remains blocked or deferred, never passed.
 
-## 8. Verification and community support
+## 8. Verification and support
 
 For repository settings, see [repository governance](repository-governance.md). Main-branch enforcement is blocked by the current GitHub private-repository account eligibility; no rule has been saved as a cosmetic substitute. Existing authorized collaborators use private repository Issues for sanitized security findings under [SECURITY.md](../SECURITY.md). This is not GitHub's public-repository private vulnerability-reporting feature. No access, plan or visibility change is implied.
 
@@ -88,7 +90,7 @@ The release/ci.py entry point audits the explicit inventory, prepares a fresh se
 
 To reproduce outside GitHub, use the isolated environment procedure below, then run its Python with `-B release/ci.py --output project/local-setup/community-release/NEW-RUN`. This works without GitHub Actions or Docker. For customer deployments, keep real configuration and native execution evidence in approved private storage; these source-only checks do not run ATLAS. See [measured evidence](validation-evidence.md), [compatibility observations](compatibility.md) and [the synthetic walkthrough](five-minute-example.md).
 
-The CI design follows [GitHub's Python testing guidance](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) and [secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use), reviewed 15 December 2026. Official checkout v4.3.1 and setup-python v5.6.0 tags were resolved to full commits for this revision. Reassess and repin upstream updates through review; do not replace them silently with moving branches.
+The CI design follows [GitHub's Python testing guidance](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) and [secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use), reviewed 15 December 2026. Official checkout and setup-python v6 tags were resolved to full commits for this revision; their pinned action definitions declare Node 24. This replaces the earlier pins after the first successful hosted run reported Node 20 deprecation warnings. Reassess and repin upstream updates through review; do not replace them silently with moving branches.
 
 The selected .gitattributes disables automatic text normalization so checkout preserves the exact bytes pinned by the inventory on Windows and other hosts. Do not reformat sealed sources or run line-ending conversion to repair a fingerprint failure; compare the actual commit and selected hashes, then prepare a newly reviewed candidate when source changes are intentional.
 

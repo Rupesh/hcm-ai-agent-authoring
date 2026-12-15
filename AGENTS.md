@@ -1,4 +1,4 @@
-# HCM AI Agent authoring — community agent instructions
+# HCM AI Agent authoring — enterprise grade agent instructions
 
 Read [SOUL.md](SOUL.md) at session start and when its version changes. It owns role, voice and scope, not execution permission. Use the canonical solution term **HCM AI Agent authoring**.
 

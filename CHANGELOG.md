@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased — proposed community preview
+## Unreleased — enterprise grade HCM AI Agent authoring
+
+- Adopted owner-confirmed enterprise grade positioning in active documentation; retained historical evidence and compatibility identifiers. No production-ready or certification claim is introduced.
+- First hosted source-assurance run passed 566 tests on each Python 3.12/3.14 Windows job for commit 13e664d. Replaced deprecated Action runtimes with pinned official Node 24 versions for the next run.
 
 - Added a synthetic five-minute business walkthrough, scoped offline evidence and external-package observation matrix; aligned fresh clone examples with hcm-ai-agent-authoring.
 - Added Docker-free source audit/candidate/regression CI with isolated Python 3.12/3.14, read-only permissions and pinned official Actions. Actual CI results remain separate from the workflow definition.
