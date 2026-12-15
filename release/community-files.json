@@ -1,8 +1,10 @@
 {
-  "expectedOfflineTests": 576,
-  "schemaVersion": "1.0",
+  "status": "draft_not_for_publication",
+  "installationValidation": "pending",
+  "copyright": "2026 HCM AI Agent authoring contributors",
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "license": "MIT",
   "contentReview": "pending",
-  "provenanceReview": "pending",
   "imageAssets": [
     {
       "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
@@ -35,6 +37,16 @@
       }
     }
   ],
+  "candidateValidation": "pending",
+  "publicationApproval": "not_granted",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
+  "provenanceReview": "pending",
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -73,20 +85,8 @@
       }
     }
   ],
-  "license": "MIT",
-  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
-  "candidateValidation": "pending",
-  "literalDocuments": [
-    {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
-    }
-  ],
-  "publicationApproval": "not_granted",
-  "copyright": "2026 HCM AI Agent authoring contributors",
-  "installationValidation": "pending",
-  "status": "draft_not_for_publication",
+  "schemaVersion": "1.0",
+  "expectedOfflineTests": 576,
   "files": [
     {
       "source": ".gitattributes",
@@ -145,7 +145,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "9d76bf3ec470478ebc12c966e4cd28274aaa67a591220349ea439d7e0884e129",
+      "sha256": "c0f124931187f7baeb4d26e198561b834262c71d13b60aee849e6c7fe61a5126",
       "component": "entry"
     },
     {

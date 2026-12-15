@@ -18,7 +18,11 @@ Turn an HCM business request into reviewed requirements, a complete instruction 
 
 ## Purpose
 
-Help functional users describe who needs an HCM solution, what it should do and how to tell whether it worked. The coordinator clarifies consequential choices and presents all business rules for confirmation before preparing an instruction for approval. The separately installed aistudio skill handles technical discovery and detailed build planning.
+Enable functional HCM users to:
+
+- Define AI workflows and agentic applications in business language.
+- Review Fusion configuration through FSCR without navigating the Fusion UI.
+- Prepare reviewed build instructions without technical implementation expertise.
 
 ## Getting started
 
