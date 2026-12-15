@@ -70,7 +70,8 @@ def relative(value):
             raise ValueError('Nonportable Windows path alias or reserved name')
     folded = value.casefold()
     public_github = folded in {'.github/pull_request_template.md', '.github/issue_template/bug_report.yml',
-                              'release/public/.github/pull_request_template.md', 'release/public/.github/issue_template/bug_report.yml'}
+                              'release/public/.github/pull_request_template.md', 'release/public/.github/issue_template/bug_report.yml',
+                              '.github/workflows/offline.yml', 'release/public/.github/workflows/offline.yml'}
     if any(not p or p.startswith('.') for p in value.split('/')) and not public_github and folded not in {
             '.gitignore', '.gitattributes', 'release/public/.gitignore', 'release/public/.gitattributes'}:
         raise ValueError('Hidden paths cannot enter the public inventory')
@@ -93,7 +94,8 @@ def allowed(value, source=False, reviewed_image=False):
     elif len(parts) == 1:
         if value not in {s.casefold() for s in SAFE_FILES}:
             raise ValueError('Unreviewed root artifact')
-    elif parts[0] == '.github' and value in {'.github/pull_request_template.md', '.github/issue_template/bug_report.yml'}:
+    elif parts[0] == '.github' and value in {'.github/pull_request_template.md', '.github/issue_template/bug_report.yml',
+                                          '.github/workflows/offline.yml'}:
         pass
     elif parts[0] not in SAFE_ROOTS:
         raise ValueError('Unreviewed source area')
@@ -192,6 +194,31 @@ def audit(root, manifest):
         if (sha(raw) != ev['sha256'] or not isinstance(ev['quote'], str) or not ev['quote'].strip()
                 or ev['quote'] not in raw.decode('utf-8-sig')):
             raise ValueError('Image review evidence changed')
+        record = load(raw)
+        if (not isinstance(record, dict) or set(record) != {'schemaVersion', 'scope', 'images', 'publicationAuthorized'}
+                or record['schemaVersion'] != '1.0' or record['publicationAuthorized'] is not False
+                or not isinstance(record['scope'], str) or not record['scope'].strip()
+                or not isinstance(record['images'], list) or not record['images']):
+            raise ValueError('Structured image review record required')
+        review_targets, review_ids = set(), set()
+        for reviewed_image in record['images']:
+            if (not isinstance(reviewed_image, dict)
+                    or set(reviewed_image) != {'id', 'target', 'sha256', 'width', 'height', 'reviewer', 'statement'}
+                    or any(not isinstance(reviewed_image[k], str) or not reviewed_image[k].strip()
+                           for k in ('id', 'target', 'sha256', 'reviewer', 'statement'))
+                    or not re.fullmatch('[0-9a-f]{64}', reviewed_image['sha256'])
+                    or any(type(reviewed_image[k]) is not int or not 0 < reviewed_image[k] <= 8192 for k in ('width', 'height'))
+                    or reviewed_image['target'] in review_targets or reviewed_image['id'] in review_ids):
+                raise ValueError('Invalid or duplicate structured image review')
+            allowed(reviewed_image['target'], reviewed_image=True)
+            if not reviewed_image['target'].startswith('docs/images/') or not reviewed_image['target'].endswith('.png'):
+                raise ValueError('Review must name a documentation PNG')
+            review_targets.add(reviewed_image['target'])
+            review_ids.add(reviewed_image['id'])
+        matches = [r for r in record['images'] if r['target'] == entry['target']]
+        if (len(matches) != 1 or any(matches[0][k] != entry[k] for k in ('sha256', 'width', 'height'))
+                or matches[0]['reviewer'] != review['reviewer'] or matches[0]['statement'] != ev['quote']):
+            raise ValueError('Image visual review is stale or bound to different bytes')
         if not any(r.get('target') == ev['path'] and r.get('sha256') == ev['sha256']
                    for r in manifest['files'] if isinstance(r, dict)):
             raise ValueError('Image review must be included in the public inventory')

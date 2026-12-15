@@ -2,6 +2,11 @@
 
 ## Unreleased — proposed community preview
 
+- Added a synthetic five-minute business walkthrough, scoped offline evidence and external-package observation matrix; aligned fresh clone examples with hcm-ai-agent-authoring.
+- Added Docker-free source audit/candidate/regression CI with isolated Python 3.12/3.14, read-only permissions and pinned official Actions. Actual CI results remain separate from the workflow definition.
+- Tightened image review binding, encoded metadata screening and parser resource limits after independent review; selected image bytes are unchanged.
+- Documented full-commit pinning and the future maintainer release process. No version tag or release was created.
+
 - Added readable Purpose, Scope, Configuration, How to use, Best practices, Testing and Security sections to the README.
 - Added integration-local sanitized environment-property starters and aligned registry examples; existing selected masters are not automatically moved.
 - Documented the owner-selected private collaborator issue-reporting route and the observed GitHub branch-protection enforcement blocker.
@@ -16,4 +21,4 @@
 - Workflow/App rubrics, traceability, offline component/evaluation controls and managed builder failure/recovery boundaries.
 - External Oracle package integrations; aistudio technical discovery and Oracle ATLAS native testing remain separate.
 
-No public version, release date, repository or compatibility matrix is approved by this file. Clean-candidate installation/tests and maintainer release review remain required.
+No public version or release date is approved by this file. The compatibility matrix records observations and limits, not certification. Clean-candidate installation/tests and maintainer release review remain required.

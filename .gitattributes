@@ -1,3 +1,6 @@
+# Candidate hashes describe exact bytes; preserve line endings on every checkout.
+* -text
+
 # Exclude supplied internal seeds if they are ever tracked locally.
 /examples/ora_*.zip export-ignore
 /examples/ora_*/** export-ignore

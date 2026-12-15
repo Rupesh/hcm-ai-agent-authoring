@@ -3,19 +3,49 @@
 This is not pixel-content DLP, semantic review, authentication or a renderer.
 """
 import struct
+import re
 import zlib
 
 MAX_BYTES = 5 * 1024 * 1024
 MAX_PIXELS = 16_000_000
-CHUNKS = {b'IHDR', b'IDAT', b'IEND', b'caBX', b'sRGB', b'gAMA', b'cHRM', b'pHYs'}
+MAX_CHUNKS = 1024
+MAX_METADATA_BYTES = 256 * 1024
+CHUNKS = {b'IHDR', b'IDAT', b'IEND', b'caBX'}
+
+
+def metadata_views(content):
+    """Bounded common text views; not an arbitrary embedded-format decoder."""
+    views = {content.decode('utf-8', errors='ignore')}
+    if b'\x00' in content or content.startswith((b'\xff\xfe', b'\xfe\xff')):
+        for encoding in ('utf-16', 'utf-16-le', 'utf-16-be'):
+            try:
+                views.add(content.decode(encoding))
+            except UnicodeError:
+                pass
+    escapes = re.compile(r'\\(?:u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|(["\\/nrtbf]))')
+    controls = {'n': '\n', 'r': '\r', 't': '\t', 'b': '\b', 'f': '\f'}
+    def decoded(match):
+        if match[1] or match[2]:
+            return chr(int(match[1] or match[2], 16))
+        return controls.get(match[3], match[3])
+    for text in tuple(views):
+        for _ in range(4):
+            normalized = escapes.sub(decoded, text)
+            if normalized == text:
+                break
+            views.add(normalized)
+            text = normalized
+    return views
 
 
 def inspect_png(data, width, height, patterns):
-    import re
     if len(data) > MAX_BYTES or data[:8] != b'\x89PNG\r\n\x1a\n':
         raise ValueError('Invalid PNG signature or size')
     offset, seen, compressed, metadata, ended = 8, [], [], [], False
+    idat_started, metadata_bytes = False, 0
     while offset < len(data):
+        if len(seen) >= MAX_CHUNKS:
+            raise ValueError('PNG chunk-count budget exceeded')
         if offset + 12 > len(data):
             raise ValueError('Truncated PNG chunk')
         length = struct.unpack('>I', data[offset:offset + 4])[0]
@@ -38,14 +68,18 @@ def inspect_png(data, width, height, patterns):
                 raise ValueError('Unsupported or mismatched PNG dimensions/format')
             stride = 1 + w * (3 if color == 2 else 4)
         elif kind == b'IDAT':
-            if b'IDAT' in seen and seen[-1] != b'IDAT':
+            if idat_started and seen[-1] != b'IDAT':
                 raise ValueError('PNG IDAT chunks must be consecutive')
+            idat_started = True
             compressed.append(content)
         elif kind == b'IEND':
             if length or not compressed or end != len(data):
                 raise ValueError('Invalid PNG end or appended content')
             ended = True
         else:
+            metadata_bytes += length
+            if metadata_bytes > MAX_METADATA_BYTES:
+                raise ValueError('PNG provenance metadata budget exceeded')
             metadata.append(content)
         seen.append(kind)
         offset = end
@@ -60,7 +94,6 @@ def inspect_png(data, width, height, patterns):
             or decoder.unconsumed_tail or any(raster[i] > 4 for i in range(0, len(raster), stride))):
         raise ValueError('Invalid or excessive PNG raster')
     for content in metadata:
-        text = content.decode('utf-8', errors='ignore')
-        if any(re.search(pattern, text) for pattern in patterns.values()):
+        if any(re.search(pattern, text) for text in metadata_views(content) for pattern in patterns.values()):
             raise ValueError('PNG metadata requires privacy review')
     return {'width': width, 'height': height, 'chunks': [v.decode('ascii') for v in seen]}

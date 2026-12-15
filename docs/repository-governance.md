@@ -11,7 +11,7 @@ The intended main-branch policy, to configure after eligibility is resolved, is:
 - Require a pull request and one approving reviewer, with stale approvals dismissed after new changes.
 - Require conversation resolution before merge and apply protection to administrators/bypass roles.
 - Disallow force pushes and branch deletion.
-- Require only actual configured, observed CI checks; no check name or CI success is invented here. Offline local tests are separate evidence until integrated.
+- Require only actual configured, observed CI checks; no check name or CI success is invented here. Offline local tests remain separate from GitHub CI evidence until an actual CI run is observed.
 
 This is a proposed pending configuration, not an enabled GitHub setting. One approval requires another eligible reviewer; a sole owner cannot approve their own pull request. Do not invite collaborators, upgrade a plan, transfer ownership, enable bypass or change visibility without the corresponding authorization. Once eligible, configure the policy, read it back and verify enforcement through a disposable branch/PR under explicit test scope. A written policy is not equivalent to server enforcement.
 
@@ -22,5 +22,13 @@ The owner selected private repository Issues for **existing authorized collabora
 GitHub's [built-in private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) is documented for public repositories. It was not enabled here, and the repository was not made public to obtain it. Reassess reporting and issue confidentiality before any future visibility change. No mailbox or response-time SLA is invented.
 
 ## Release gates
+
+### Version pinning and release discipline
+
+Until the owner approves a release, pin the full reviewed framework commit rather than main. Record it together with the tested files/control fingerprints, exact external package commits/releases, runtimes and native acceptance scope. The CHANGELOG's Unreleased section describes pending changes; it is not a release record. Commit count, stars and forks are not release-quality gates.
+
+For a future version, the maintainer reviews the exact source snapshot, provenance, private-data exclusions, actual CI results, target compatibility and security-reporting route. Obtain explicit publication/release authorization before creating a version tag or GitHub Release; identify pre-release status and attach only the tested source archive and sanitized evidence. Verify repository visibility and issue confidentiality before and after the operation. Never include local installation settings, real cases, Oracle package contents or old development Git history. This procedure is pending release work, not authorization to execute it now.
+
+The offline workflow supplies observable checks after it actually runs. It does not resolve private-repository branch-protection eligibility or prove native ATLAS behavior. No upgrade, account transfer or public visibility change is implied.
 
 Keep exact candidate hashes, human approval and actual test evidence separate. Source upload to this private repository does not grant publication or production readiness. The remaining protection eligibility and external-reporting decisions cannot be closed by a passing local suite. Preserve failures/blocked settings rather than claiming success from documentation alone.

@@ -11,7 +11,7 @@ For business clarification, rule confirmation and instruction drafting, start wi
 From a new, administrator-chosen parent directory, obtain the authorized sources separately. The following are installation examples, not commands for modifying an existing reference checkout:
 
 ```text
-git clone https://github.com/Rupesh/hcm-ai-agent-authoring.git hcm-agent-authoring
+git clone https://github.com/Rupesh/hcm-ai-agent-authoring.git
 git clone https://github.com/oracle/Fusion-Setup-Configuration-Registry.git Fusion-Setup-Configuration-Registry
 git clone https://github.com/oracle/fusion-ai-studio.git fusion-ai-studio
 ```
@@ -20,12 +20,12 @@ The framework repository currently requires authorized private GitHub access. Se
 
 ```text
 parent/
-  hcm-agent-authoring/
+  hcm-ai-agent-authoring/
   Fusion-Setup-Configuration-Registry/
   fusion-ai-studio/
 ```
 
-Open hcm-agent-authoring in Codex. Relative to this root, FSCR (Fusion-Setup-Configuration-Registry) is ../Fusion-Setup-Configuration-Registry and Studio is ../fusion-ai-studio. Both package repositories are read-only during framework use: reading and declared tool invocation are permitted; generated files, dependencies, caches and Git changes are not. Administrators separately manage upstream installation/upgrades outside authoring operations.
+Open hcm-ai-agent-authoring in Codex. This is the default clone-directory name. Existing installations named hcm-agent-authoring need no rename; use their actual root and retain configured paths. Relative to either root, FSCR (Fusion-Setup-Configuration-Registry) is ../Fusion-Setup-Configuration-Registry and Studio is ../fusion-ai-studio. Both package repositories are read-only during framework use: reading and declared tool invocation are permitted; generated files, dependencies, caches and Git changes are not. Administrators separately manage upstream installation/upgrades outside authoring operations. See [the version/evidence matrix](compatibility.md).
 
 ## 3. Check prerequisites against installed versions
 

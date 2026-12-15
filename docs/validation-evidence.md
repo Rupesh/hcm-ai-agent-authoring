@@ -1,0 +1,23 @@
+# Validation evidence and remaining acceptance
+
+## Measured source snapshot
+
+The prior source snapshot [5a85954](https://github.com/Rupesh/hcm-ai-agent-authoring/commit/5a85954ae32524aec8df7245e29351f37ebdaf4b) passed 558 offline tests on Windows with isolated Python 3.12.14 on 15 December 2026: zero failures, errors or skips. Its 260 remote blobs were verified against the prepared candidate. An independent reviewer separately fetched that snapshot, verified its inventory/receipt and ran the original 36 focused release tests successfully. Later fixes require their own fresh results; these counts do not approve newer bytes.
+
+| Snapshot fingerprint | Value |
+| --- | --- |
+| Files digest | 56865aabe813e567ffd316eb3c87094793d651d6a44bf7d1aa8926c3ca31d40c |
+| Controls digest | ab53dc6a66dcf279e4fa42058528461ac9c58153d34741507aabbaa22cdb871c |
+| Candidate identity | d742e62e3fca13487f7ae032c43c6e8a3133bb34754b3a1d9d2bd76bd57de143 |
+
+The checked-in CANDIDATE_MANIFEST.json records preparation, not a claim that tests had already run or publication was approved. New CI results identify their tested commit, exact source/control fingerprints, runtime and counts in the job log. Use [the CI procedure](configuration-user-manual.md#offline-ci-and-evidence) to reproduce checks. A local run and an observed GitHub Actions result are distinct evidence.
+
+## What these results cover
+
+Offline tests exercise version/confirmation gates, refusal and evidence boundaries, local adapters with fake packages, portable evaluation checks, failure/recovery controls and release exclusions. Synthetic deliberate-defect and semantic fixtures help assess interpretation; a structural check is not independent semantic judgment. [Portable evaluations](../evals/portable/README.md) and [semantic calibration](../evals/semantic/README.md) describe their ownership and limits.
+
+## What remains unproven
+
+No customer-installation native ATLAS, OAuth, record-level access, production resilience/performance or security certification result is supplied by this community package. Customer execution evidence is deliberately excluded. Oracle ATLAS remains the primary native workflow/application test backend, invoked through the separately installed aistudio skill under the customer's approved scope. Harbor and Langfuse adoption are not prerequisites for this evidence, and enabling either would not itself prove quality.
+
+Before a production decision, obtain the target installation's package compatibility, protected identity/deployment checks, business acceptance, native ATLAS results, operational/security review and release approval. Stars, forks and commit counts are adoption/activity indicators, not correctness or production-readiness evidence.

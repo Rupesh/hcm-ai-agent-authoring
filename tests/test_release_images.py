@@ -41,7 +41,12 @@ class ReviewedImageTests(unittest.TestCase):
         self.image.write_bytes(png())
         review = self.root / 'release/image-review.json'
         review.parent.mkdir()
-        review.write_text('SYNTHETIC-IMAGE-REVIEW: inspected synthetic architecture fixture.', encoding='utf-8')
+        self.statement = 'SYNTHETIC-IMAGE-REVIEW: inspected synthetic architecture fixture.'
+        review.write_text(json.dumps({'schemaVersion': '1.0', 'scope': 'Synthetic image review fixture',
+                                     'images': [{'id': 'SYNTHETIC-001', 'target': self.target,
+                                                 'sha256': audit.sha(self.image.read_bytes()), 'width': 1, 'height': 1,
+                                                 'reviewer': 'Synthetic test reviewer', 'statement': self.statement}],
+                                     'publicationAuthorized': False}), encoding='utf-8')
         self.manifest = {'schemaVersion': '1.0', 'license': 'MIT', 'repository': None,
                          'files': [], 'imageAssets': [{
                              'target': self.target, 'sha256': audit.sha(self.image.read_bytes()), 'width': 1, 'height': 1,
@@ -54,11 +59,53 @@ class ReviewedImageTests(unittest.TestCase):
             self.manifest['files'].append({'source': name, 'target': name,
                                           'sha256': audit.sha((self.root / name).read_bytes()), 'component': 'synthetic'})
 
-    def update_image(self, data):
+    def update_image(self, data, renew_review=True):
         self.image.write_bytes(data)
         digest = audit.sha(data)
         self.manifest['imageAssets'][0]['sha256'] = digest
         next(r for r in self.manifest['files'] if r['target'] == self.target)['sha256'] = digest
+        if renew_review:
+            p = self.root / 'release/image-review.json'
+            record = json.loads(p.read_text())
+            record['images'][0]['sha256'] = digest
+            p.write_text(json.dumps(record), encoding='utf-8')
+            self.manifest['imageAssets'][0]['review']['evidence']['sha256'] = audit.sha(p.read_bytes())
+            next(r for r in self.manifest['files'] if r['target'] == 'release/image-review.json')['sha256'] = audit.sha(p.read_bytes())
+
+    def test_rehashed_image_cannot_reuse_old_visual_review(self):
+        self.update_image(png(extra=chunk(b'caBX', b'Changed valid image')), renew_review=False)
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            audit.audit(self.root, self.manifest)
+        out = self.root / 'project/local-setup/community-release/candidate'
+        with self.assertRaises(ValueError): prepare.prepare(self.root, self.manifest, out)
+        self.assertFalse(out.exists())
+
+    def test_optional_color_chunks_are_explicitly_unsupported(self):
+        for kind, payload in ((b'sRGB', b'\x00' * 20), (b'gAMA', b'123'), (b'pHYs', b'x' * 14),
+                              (b'sRGB', b'\x00'), (b'gAMA', struct.pack('>I', 45455))):
+            with self.subTest(kind=kind):
+                self.update_image(png(extra=chunk(kind, payload)))
+                self.assertFalse(audit.audit(self.root, self.manifest)['technicalReady'])
+
+    def test_common_encoded_sensitive_metadata_is_rejected(self):
+        key = 'client_' + 'secret'
+        value = 'SYNTHETIC_NOT_A_REAL_CREDENTIAL'
+        assignment = key + '="' + value + '"'
+        escaped = json.dumps({key: value}).replace(key, r'client_\u0073ecret')
+        payloads = [escaped.encode(), json.dumps(assignment).encode(), json.dumps(json.dumps(assignment)).encode()]
+        payloads += [assignment.encode(enc) for enc in ('utf-16', 'utf-16-le', 'utf-16-be')]
+        for payload in payloads:
+            with self.subTest(payloadSize=len(payload)):
+                self.update_image(png(extra=chunk(b'caBX', payload)))
+                result = audit.audit(self.root, self.manifest)
+                self.assertFalse(result['technicalReady'])
+                self.assertNotIn(value, json.dumps(result))
+
+    def test_chunk_count_and_metadata_budgets_fail_closed(self):
+        for payload in (png(extra=chunk(b'caBX', b'') * 1024),
+                        png(extra=chunk(b'caBX', b'x' * (256 * 1024 + 1)))):
+            self.update_image(payload)
+            self.assertFalse(audit.audit(self.root, self.manifest)['technicalReady'])
 
     def test_reviewed_png_stages_and_verifies_exact_bytes(self):
         self.assertTrue(audit.audit(self.root, self.manifest)['technicalReady'])
@@ -97,7 +144,10 @@ class ReviewedImageTests(unittest.TestCase):
                 if change == 'hash': self.manifest['imageAssets'][0]['sha256'] = '0' * 64
                 if change == 'dimensions': self.manifest['imageAssets'][0]['width'] = 2
                 if change == 'unselected': self.manifest['files'] = [r for r in self.manifest['files'] if r['target'] != self.target]
-                self.assertFalse(audit.audit(self.root, self.manifest)['technicalReady'])
+                if change in ('hash', 'dimensions'):
+                    with self.assertRaises(ValueError): audit.audit(self.root, self.manifest)
+                else:
+                    self.assertFalse(audit.audit(self.root, self.manifest)['technicalReady'])
 
     def test_corrupt_disguised_appended_or_excessive_png_rejected(self):
         for data in (b'<svg/>', png()[:-1], png() + b'appended', png(width=8193),

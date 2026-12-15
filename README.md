@@ -4,6 +4,10 @@
 
 Turn a functional HCM request into reviewed requirements, a complete instruction for Oracle's aistudio skill, and traceable acceptance tests.
 
+**Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Measured validation evidence](docs/validation-evidence.md) · [Runtime/package matrix](docs/compatibility.md).
+
+The walkthrough shows a manager's upcoming-leave request through clarification, rule confirmation and instruction review. It is synthetic and unexecuted; the evidence page separately identifies actual offline results. Current delivery status: private community preview, no published release, native customer acceptance still required.
+
 ## Contents
 
 [Purpose](#purpose) · [Scope and outputs](#scope-and-outputs) · [Getting Started](#getting-started) · [Prerequisites](#prerequisites) · [Package locations](#package-locations) · [Configuration](#configuration) · [How to use](#how-to-use) · [Best practices](#best-practices) · [Testing](#testing-and-quality) · [Security](#security-and-contributing)
@@ -53,12 +57,12 @@ Use three sibling directories beneath an administrator-chosen parent:
 
 ```text
 workspace/
-  hcm-agent-authoring/                    # this framework; writable private project state
+  hcm-ai-agent-authoring/                 # this framework; writable private project state
   Fusion-Setup-Configuration-Registry/    # external FSCR package; read-only during use
   fusion-ai-studio/                       # external Studio package; read-only during use
 ```
 
-From the hcm-agent-authoring root the package references are **../Fusion-Setup-Configuration-Registry** and **../fusion-ai-studio**. They are directories beside this repository, never children of it. Do not rename existing installations blindly: a differently named/location package must be selected through the private connection registry, while relative documentation links assume the layout above. Runtime/dependency installations, generated artifacts and credential stores must not be written into either Oracle checkout. See [setup steps](docs/getting-started.md) and [package configuration](integrations/configuration.md).
+From the hcm-ai-agent-authoring root the package references are **../Fusion-Setup-Configuration-Registry** and **../fusion-ai-studio**. They are directories beside this repository, never children of it. The clone's default directory matches the GitHub repository name. Existing installations named hcm-agent-authoring remain valid; do not rename them blindly or change absolute registry paths without migration. Runtime/dependency installations, generated artifacts and credential stores must not be written into either Oracle checkout. See [setup steps](docs/getting-started.md), [version observations](docs/compatibility.md) and [package configuration](integrations/configuration.md).
 
 ## Configuration
 
@@ -79,7 +83,7 @@ Actual properties files are ignored and excluded from releases; only sanitized .
 
 1. **Administrator:** obtain the framework and the separate packages needed for the chosen mode. Arrange the sibling layout above; use [the installation guide](docs/getting-started.md) for clone examples, configuration paths and acceptance checks.
 2. **Administrator:** configure supported runtimes, private connection settings and package OAuth through the owning package's supported process. Protect local files and designer authority. Verify local invocation separately from connected access. No setup credentials are supplied here.
-3. **Business user:** open hcm-agent-authoring in Codex and ask, for example: "Help me prepare an instruction for an HCM workflow that lists my directs upcoming leave plans in next 30 days" Keep the same conversation; the coordinator offers the optional FSCR checkpoint and asks focused business questions.
+3. **Business user:** open hcm-ai-agent-authoring in Codex and ask, for example: "Help me prepare an instruction for an HCM workflow that lists my directs upcoming leave plans in next 30 days" Keep the same conversation; the coordinator offers the optional FSCR checkpoint and asks focused business questions.
 4. Confirm the consolidated business rules, then separately review and approve the versioned requirements/instruction. The instruction completion marker does not authorize building or data access. aistudio prepares its detailed build plan for review before artifacts are created.
 
 ### Resume a use case
@@ -127,6 +131,8 @@ These headings and concise sections apply the clarity principles in [OpenAI's pr
 ## Testing and quality
 
 Run the documented [offline checks](docs/getting-started.md#5-validate-in-separate-stages) with pinned test dependencies. Keep authoring evaluations separate from Oracle ATLAS workflow/application tests and record blocked or unrun checks honestly. Passing offline tests does not establish production certification or live Oracle permissions.
+
+The [Offline assurance workflow](.github/workflows/offline.yml) audits selected sources, prepares a fresh candidate and checks the full denominator with zero skips/errors on Windows/Python 3.12 and 3.14. It uses no Oracle credentials, Docker, employee data or model calls. Check the [actual Actions runs](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/workflows/offline.yml); a workflow definition alone is not a passing CI result. [Evidence and remaining acceptance](docs/validation-evidence.md) distinguish measured results from pending native tests. Until a release is approved, pin a reviewed full commit SHA; see [release discipline](docs/repository-governance.md#version-pinning-and-release-discipline).
 
 ## Repository guide and help
 
