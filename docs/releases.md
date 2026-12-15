@@ -6,6 +6,19 @@ The current released framework version is **1.0.0**, published privately on 15 D
 
 Each repository has its own version sequence: Socratic Thinking v1.0.1 does not make this framework v1.0.1. [The comparison record](release-consistency.md) explains which distribution conventions were adopted.
 
+## Release provenance and preservation
+
+The [exact tagged commit CI run](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49433460811) passed 576 tests on each Windows/Python 3.12.10 and 3.14.10 job. The four uploaded asset SHA-256 values were verified against the approved local files:
+
+| Asset | SHA-256 |
+| --- | --- |
+| hcm-ai-agent-authoring-v1.0.0.zip | 249cd505a4d87cb20636b1f36efe2b538623b8b460fb0e01487a4244816d7a23 |
+| BUNDLE_MANIFEST.json | b8758be6e7f8ccc83e04ed0ce97d2bf30d3113a7d4e6924f53c40d4b71eabb22 |
+| RELEASE_NOTES.md | a5fdb84c351e9059749994f7c2b204cd93c5b3178fc25b586e82ec965c87d743 |
+| SHA256SUMS | 561fd2d9a1082f7d2e90565a4b80d545a9bcc75bb717eb181f1014b9ef255d10 |
+
+Assets retain preparation-time status; the release page records subsequent owner authorization. Main-branch documentation changes do not rewrite those bytes. Preservation of existing v1.0.0 is a maintainer policy; the newly enabled GitHub immutable-release setting covers future releases only. [Governance and enforcement limits](repository-governance.md#release-and-tag-enforcement) distinguish this policy from server protection. No new version or replacement release asset is created by this documentation update.
+
 ## Choose the right package
 
 | Distribution | Contents and status |

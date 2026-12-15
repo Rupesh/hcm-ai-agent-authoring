@@ -1,6 +1,6 @@
 # Readiness and evidence limits
 
-This enterprise grade HCM AI Agent authoring framework provides authoring guidance, structured contracts, local component checks and evaluation tools. It is not certified or approved for production deployment by this document.
+This HCM AI Agent authoring preview provides authoring guidance, structured contracts, local component checks and evaluation tools. Enterprise-grade engineering is the target, not an achieved deployment certification. No sanitized native ATLAS result accompanies v1.0.0; the exact-tag offline CI evidence is linked from [validation evidence](validation-evidence.md).
 
 Workflow and plain-App instruction rubrics are distinct from native build/runtime evidence; Fusion Claw has its own authoring contract. Technical capability, authentication and record-level access must be established for the actual installed Oracle versions and customer environment. Oracle ATLAS remains primary for built workflow/application tests.
 

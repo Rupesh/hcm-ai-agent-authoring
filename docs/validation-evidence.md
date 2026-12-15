@@ -1,6 +1,14 @@
 # Validation evidence and remaining acceptance
 
-## Hosted CI and measured source snapshot
+## Exact v1.0.0 evidence
+
+[Offline assurance run 49433460811](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49433460811) passed on commit [5356814b1aa1ca49894f2c1dfec0f4edbd914301](https://github.com/Rupesh/hcm-ai-agent-authoring/commit/5356814b1aa1ca49894f2c1dfec0f4edbd914301), the exact target of [v1.0.0](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0). It was triggered by the source push before the tag was created, not by a separate tag event. Both Windows jobs passed **576 tests, zero failures/errors/skips**, on Python **3.12.10** and **3.14.10**, and completed local distribution preparation. Observed 15 December 2026.
+
+The tagged selected-source files digest is 7c411e259bfae364ccc72dd3374bd433483350c4938497665292244900f85af9. The approved local distribution was validated on Python 3.12.14 with 576 passes; its controls digest is 8d5feef0f966ed81f4c7e3d977ca51e1a4e4cb5dccd0973a0c27c34ed38f5519 and candidate identity is d7875936a1893eebc4f9c8d85f7a9db3567c9f7888fd7c8538b2ce1c6f99ea89. Hosted restaging records its own control fingerprints; it does not replace the owner-approved release assets. See [release provenance](releases.md).
+
+Later main-branch changes require their own [observed CI result](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/workflows/offline.yml); the tagged result does not approve changed bytes.
+
+## Historical hosted source snapshot
 
 The independently reviewed source snapshot [13e664d](https://github.com/Rupesh/hcm-ai-agent-authoring/commit/13e664d2ba631be8dab286b48b71b71de901038b) passed its first [hosted Offline assurance run](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49428013861) on 15 December 2026. Both Windows jobs audited the inventory, prepared a fresh candidate and passed all 566 tests with zero failures, errors or skips: Python 3.12.10 and Python 3.14.10. The same source files passed local final-candidate validation on isolated Python 3.12.14. These are actual observed results, not an inferred status from the workflow definition.
 
@@ -26,6 +34,6 @@ Offline tests exercise version/confirmation gates, refusal and evidence boundari
 
 ## What remains unproven
 
-No customer-installation native ATLAS, OAuth, record-level access, production resilience/performance or security certification result is supplied by this community package. Customer execution evidence is deliberately excluded. Oracle ATLAS remains the primary native workflow/application test backend, invoked through the separately installed aistudio skill under the customer's approved scope. Harbor and Langfuse adoption are not prerequisites for this evidence, and enabling either would not itself prove quality.
+No customer-installation native ATLAS, OAuth, record-level access, production resilience/performance or security certification result is supplied by this released framework. Customer execution evidence is deliberately excluded. Oracle ATLAS remains the primary native workflow/application test backend, invoked through the separately installed aistudio skill under the customer's approved scope. Harbor and Langfuse adoption are not prerequisites for this evidence, and enabling either would not itself prove quality.
 
 Before a production decision, obtain the target installation's package compatibility, protected identity/deployment checks, business acceptance, native ATLAS results, operational/security review and release approval. Stars, forks and commit counts are adoption/activity indicators, not correctness or production-readiness evidence.

@@ -15,6 +15,14 @@ The intended main-branch policy, to configure after eligibility is resolved, is:
 
 This is a proposed pending configuration, not an enabled GitHub setting. One approval requires another eligible reviewer; a sole owner cannot approve their own pull request. Do not invite collaborators, upgrade a plan, transfer ownership, enable bypass or change visibility without the corresponding authorization. Once eligible, configure the policy, read it back and verify enforcement through a disposable branch/PR under explicit test scope. A written policy is not equivalent to server enforcement.
 
+## Release and tag enforcement
+
+The authenticated settings were checked on 15 December 2026: repository visibility is **Private**. **Enable release immutability** was enabled and read back as checked after reload. GitHub applies this setting only to future releases; it does not retroactively make the already-published v1.0.0 immutable. See [GitHub immutable-release configuration](https://docs.github.com/en/enterprise-cloud%40latest/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/prevent-release-changes).
+
+The Rulesets page also states that rulesets will not be enforced on this private repository until it moves to a GitHub Team organization account. No unenforced tag rule was created. No account transfer, plan upgrade or visibility change was performed. See [ruleset availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
+
+For existing v1.0.0, preserving the tag and four asset bytes is a **maintainer policy**, supported by recorded checksums and readback, not a server-enforced immutability guarantee. Do not delete/recreate the release, move its tag or replace assets to retrofit protection. For the next separately authorized release, verify the immutable state after publishing and retain the resulting evidence. Until branch/tag enforcement is available, restrict write access and review exact commits and fingerprints; those procedural controls do not prevent an authorized writer from changing an unprotected ref.
+
 ## Supported private reporting route
 
 The owner selected private repository Issues for **existing authorized collaborators only**. The Issues page and New issue control were observed available. [SECURITY.md](../SECURITY.md) describes how to submit a sanitized report, who can see it and the lack of an external intake channel. No live issue was submitted just to test configuration or trigger notifications. No repository access was expanded.

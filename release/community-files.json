@@ -1,12 +1,5 @@
 {
-  "contentReview": "pending",
-  "literalDocuments": [
-    {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
-    }
-  ],
+  "license": "MIT",
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -45,13 +38,22 @@
       }
     }
   ],
-  "schemaVersion": "1.0",
-  "license": "MIT",
-  "provenanceReview": "pending",
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
   "installationValidation": "pending",
-  "candidateValidation": "pending",
-  "status": "draft_not_for_publication",
+  "contentReview": "pending",
   "copyright": "2026 HCM AI Agent authoring contributors",
+  "provenanceReview": "pending",
+  "schemaVersion": "1.0",
+  "status": "draft_not_for_publication",
+  "expectedOfflineTests": 576,
+  "candidateValidation": "pending",
   "imageAssets": [
     {
       "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
@@ -84,8 +86,6 @@
       }
     }
   ],
-  "expectedOfflineTests": 576,
-  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
   "publicationApproval": "not_granted",
   "files": [
     {
@@ -121,7 +121,7 @@
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "ff50079a83532a603134485585b47d3708eb982bfea4eda26b2e174e2127a1b1",
+      "sha256": "406ddeb492c2e5a822c3552a4efc4d1daa47d63b6847bd704d1dfc3c06e37523",
       "component": "entry"
     },
     {
@@ -145,7 +145,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "2bc13ba44335de48b7457d655d9a77f017eb25294d556f41b34ec97ab67130ed",
+      "sha256": "609f3a9aeb4f18d4e948c95644c725a7d5e10ec8e2c219e36025ab9b186b0b30",
       "component": "entry"
     },
     {
@@ -379,7 +379,7 @@
     {
       "source": "docs/architecture.md",
       "target": "docs/architecture.md",
-      "sha256": "8679408053a121b089fc734c2bca930e235bd4570a0c0b58def43f666d4f8b2f",
+      "sha256": "febb5a83afa3edf2c99f4c9ff07e3bb9e2c0bd8fc028cc488deceb1bbabe0a77",
       "component": "docs"
     },
     {
@@ -391,7 +391,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "8ad04205a043ad6ba1a4e9efcbe71bd134c67b23dc0a9a1f793d38fe32489012",
+      "sha256": "d1830b94e51cd54d947fe669a7d7eb7eb5d6ef4a95acf26e67f4ad30e9957969",
       "component": "docs"
     },
     {
@@ -421,7 +421,7 @@
     {
       "source": "docs/production-readiness.md",
       "target": "docs/production-readiness.md",
-      "sha256": "74e2ec13d7bcd2e2f35bb6456c95e5fc9227044be1bf3fe8ea0ee925a36f567c",
+      "sha256": "62126b00490f2d93da9ccd416968dfc9dea90a967d1e8db2681ca6469d9c9d40",
       "component": "docs"
     },
     {
@@ -1567,13 +1567,13 @@
     {
       "source": "docs/getting-started.md",
       "target": "docs/getting-started.md",
-      "sha256": "5559f0c97dd0a353350a18a3dc39d6323676d27a2fa32bb63d465d369e849464",
+      "sha256": "49e50c61fc1d6eb2fbcdcb3d34ce458cdbeaa07cb9e83f4548bf437b00832546",
       "component": "docs"
     },
     {
       "source": "docs/repository-governance.md",
       "target": "docs/repository-governance.md",
-      "sha256": "8395e1310a66597a86e0e09f3d7e65cad744310d33a5372ce3de069844a913bb",
+      "sha256": "0c5675589f6e7c92819ca9a72e564e4505d03779796b536e6cbd392722398ad6",
       "component": "docs"
     },
     {
@@ -1633,7 +1633,7 @@
     {
       "source": "docs/architecture-diagram.md",
       "target": "docs/architecture-diagram.md",
-      "sha256": "08b2afef7badc599943c969cadb32b3ba9fe9c9a7cb48ee00272a961a40db456",
+      "sha256": "9901e1890dd220fa8be0b41993e18abf8aad468df210e441e8fe579e1d703ae0",
       "component": "docs"
     },
     {
@@ -1657,19 +1657,19 @@
     {
       "source": "docs/five-minute-example.md",
       "target": "docs/five-minute-example.md",
-      "sha256": "9fe47473837d41f4a0fbc4df5495f26e95b561576101ce46f276519680224863",
+      "sha256": "13c5c18b85669b9e1eb186d199953496628366f1990b635b57f9230d41a47a41",
       "component": "docs"
     },
     {
       "source": "docs/validation-evidence.md",
       "target": "docs/validation-evidence.md",
-      "sha256": "377caaeaff1b3a0e7d517aa4e38956773206c8cb4a613a4716e99a7d4013ffa0",
+      "sha256": "9b80ed5d3835e82ed7cf8be5880cfb9fa912a53f7d8a024dd27a74d13e382ef6",
       "component": "docs"
     },
     {
       "source": "docs/compatibility.md",
       "target": "docs/compatibility.md",
-      "sha256": "b1f9b9ca1b24a7b34138e8ad4ba1c48c9d503c7861a6a6425043845acdf6731c",
+      "sha256": "d37fc9e5a2df5ca4860ee90c831dbf8e0d7d27416809f2dd33155ae2df424c97",
       "component": "docs"
     },
     {
@@ -1693,13 +1693,13 @@
     {
       "source": "docs/releases.md",
       "target": "docs/releases.md",
-      "sha256": "3a049c3027bf03ba5d8348b74b5affc6eaa4976d000ba2679127eeab1b22aaa5",
+      "sha256": "2419b0708e9c148122455c5bcb76ab528342ddef242a96dab39e5c39cf195e80",
       "component": "docs"
     },
     {
       "source": "docs/release-consistency.md",
       "target": "docs/release-consistency.md",
-      "sha256": "d07f58b198a8bb7db33b4c678580fb27ba83879c21c8f86f87ea7538fbca193b",
+      "sha256": "470e43039f6db7f3e189e91b64ce7c4dae73518dd589943abb7b6bc830162713",
       "component": "docs"
     }
   ]

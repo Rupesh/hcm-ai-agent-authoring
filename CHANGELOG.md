@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Simplified README navigation, terminology and setup examples; made authoring-preview status and missing distributable native ATLAS evidence explicit.
+- Linked 576-test CI results on the exact v1.0.0 commit; moved release audit metadata into the release guide.
+- Consolidated architecture in docs/architecture.md with a compatibility pointer; updated manual and links.
+- Verified Private visibility; enabled immutability for future releases. Existing v1.0.0 remains unchanged and not retroactively immutable; tag/branch protection remains blocked.
+
 - Main-branch release-state documentation now links the verified v1.0.0 downloads. No runtime behavior changed.
 
 ## 1.0.0 — 2026-12-15

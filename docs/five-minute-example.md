@@ -4,7 +4,7 @@ This is an independently authored, synthetic walkthrough, not a tenant export, e
 
 ## 1. Start with the outcome
 
-> Help me prepare an instruction for an HCM workflow that lists my directs upcoming leave plans in next 30 days.
+> Help me prepare an instruction for an HCM workflow that lists my direct reports' upcoming leave in the next 30 days.
 
 The assistant offers optional Fusion setup guidance/checks. In this example the user declines. No package call is needed to draft the instruction.
 

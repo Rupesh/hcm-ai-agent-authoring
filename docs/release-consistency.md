@@ -15,3 +15,7 @@ Reviewed 15 December 2026. Reference: [Socratic Thinking v1.0.1](https://github.
 Two inconsistencies in the reference were deliberately not adopted: the v1.0.1 tagged README still links v1.0.0 downloads (current main corrects them), and SECURITY.md contains template support-version/reporting text. HCM retains its actual private-collaborator reporting policy, does not invent a supported release/SLA, and documents download links only after the corresponding assets exist. The reference changelog also labels its changes Unreleased; HCM explicitly distinguishes a proposed version from a real dated release.
 
 This review aligns distribution discipline, not business behavior. FSCR/aistudio remain external; ATLAS remains primary for built artifacts; the single coordinator, HCM scope, approval gates and paused use cases are unchanged. No Socratic coaching, learner-grading or assessment mode is added to HCM business intake.
+
+## Documentation reference
+
+Concise headings and task-first examples follow the clarity principles in [OpenAI prompt-engineering guidance](https://developers.openai.com/api/docs/guides/prompt-engineering). This is a documentation choice, not an OpenAI-required README template or endorsement.
