@@ -2,12 +2,14 @@
 
 ## Unreleased
 
-- Prepare a proposed 1.0.0 framework distribution with version metadata, a verified ZIP, SHA256SUMS, bundle manifest and generated notes. Source-only CI prepares these locally only after full validation; it does not publish.
-- Align distribution, installation/rollback and release-state documentation with the reviewed Socratic Thinking v1.0.1 conventions, while retaining HCM-specific architecture and security controls.
+- Main-branch release-state documentation now links the verified v1.0.0 downloads. No runtime behavior changed.
 
-## 1.0.0 — Planned, not released
+## 1.0.0 — 2026-12-15
 
-This section describes the proposed initial scope, not a historical release or support commitment. A real release date, tag, commit and verified asset links are recorded only after separate owner authorization.
+Published privately at [v1.0.0](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0), commit 5356814b1aa1ca49894f2c1dfec0f4edbd914301. The four owner-approved prepared assets retain their exact original bytes. All 576 tests passed locally and on each hosted Python job; native customer acceptance remains separate.
+
+- Prepared the 1.0.0 framework distribution with version metadata, a verified ZIP, SHA256SUMS, bundle manifest and generated notes. Source-only CI prepares these locally only after full validation; it does not publish.
+- Aligned distribution, installation/rollback and release-state documentation with the reviewed Socratic Thinking v1.0.1 conventions, while retaining HCM-specific architecture and security controls.
 
 - Adopted owner-confirmed enterprise grade positioning in active documentation; retained historical evidence and compatibility identifiers. No production-ready or certification claim is introduced.
 - First hosted source-assurance run passed 566 tests on each Python 3.12/3.14 Windows job for commit 13e664d. Replaced deprecated Action runtimes with pinned official Node 24 versions for the next run.
@@ -15,7 +17,7 @@ This section describes the proposed initial scope, not a historical release or s
 - Added a synthetic five-minute business walkthrough, scoped offline evidence and external-package observation matrix; aligned fresh clone examples with hcm-ai-agent-authoring.
 - Added Docker-free source audit/candidate/regression CI with isolated Python 3.12/3.14, read-only permissions and pinned official Actions. Actual CI results remain separate from the workflow definition.
 - Tightened image review binding, encoded metadata screening and parser resource limits after independent review; selected image bytes are unchanged.
-- Documented full-commit pinning and the future maintainer release process. No version tag or release was created.
+- Documented full-commit pinning and the future maintainer release process. The initial preparation created no tag; the separately approved v1.0.0 tag/release was created on 15 December 2026.
 
 - Added readable Purpose, Scope, Configuration, How to use, Best practices, Testing and Security sections to the README.
 - Added integration-local sanitized environment-property starters and aligned registry examples; existing selected masters are not automatically moved.
@@ -31,4 +33,4 @@ This section describes the proposed initial scope, not a historical release or s
 - Workflow/App rubrics, traceability, offline component/evaluation controls and managed builder failure/recovery boundaries.
 - External Oracle package integrations; aistudio technical discovery and Oracle ATLAS native testing remain separate.
 
-No public version or release date is approved by this file. The compatibility matrix records observations and limits, not certification. Clean-candidate installation/tests and maintainer release review remain required.
+The owner-approved private v1.0.0 release is recorded above; public visibility remains deferred. The compatibility matrix records observations and limits, not certification. Clean-candidate installation/tests and maintainer release review remain required.

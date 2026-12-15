@@ -6,8 +6,6 @@ Turn a functional HCM request into reviewed requirements, a complete instruction
 
 **Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Measured validation evidence](docs/validation-evidence.md) · [Runtime/package matrix](docs/compatibility.md).
 
-The walkthrough shows a manager's upcoming-leave request through clarification, rule confirmation and instruction review. It is synthetic and unexecuted; the evidence page separately identifies actual offline results. Positioning: **enterprise grade HCM AI Agent authoring**. Delivery status: private repository, no published release; target-deployment acceptance remains required.
-
 ## Contents
 
 [Versions and downloads](#versions-and-downloads) · [Purpose](#purpose) · [Scope and outputs](#scope-and-outputs) · [Getting Started](#getting-started) · [Prerequisites](#prerequisites) · [Package locations](#package-locations) · [Configuration](#configuration) · [How to use](#how-to-use) · [Best practices](#best-practices) · [Testing](#testing-and-quality) · [Security](#security-and-contributing)
@@ -36,7 +34,7 @@ Business flow: request → optional FSCR setup checkpoint → clarification → 
 
 ## Versions and downloads
 
-The next proposed version is **1.0.0**, recorded in [version metadata](release/version.json). No HCM version tag or GitHub Release has been published. Until release approval, obtain this private source with an authorized account and pin a reviewed full commit. Check [actual Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) for available downloads; no future asset link is presented as live.
+The current released version is **1.0.0**, published on 15 December 2026 at [tag v1.0.0](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0), commit 5356814b1aa1ca49894f2c1dfec0f4edbd914301. Repository access is required. Download the [framework ZIP](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/hcm-ai-agent-authoring-v1.0.0.zip), [SHA256SUMS](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/SHA256SUMS), [bundle manifest](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/BUNDLE_MANIFEST.json) and [preparation notes](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/RELEASE_NOTES.md). All four uploaded asset digests were verified. The approved assets retain their preparation-time status; the release page records subsequent owner authorization. Main may contain later documentation updates; the tag and release assets stay unchanged.
 
 The [release guide](docs/releases.md) covers the versioned framework ZIP, SHA256SUMS, bundle manifest, installation and rollback. These are prepared from exact validated files; Oracle packages and private customer data remain excluded. The framework is a complete project with executable controls, not an installable single-file skill. Case-specific aistudio instructions remain exportable through their existing approval gate.
 
@@ -140,7 +138,7 @@ These headings and concise sections apply the clarity principles in [OpenAI's pr
 
 Run the documented [offline checks](docs/getting-started.md#5-validate-in-separate-stages) with pinned test dependencies. Keep authoring evaluations separate from Oracle ATLAS workflow/application tests and record blocked or unrun checks honestly. Passing offline tests does not establish production certification or live Oracle permissions.
 
-The [Offline assurance workflow](.github/workflows/offline.yml) audits selected sources, prepares a fresh candidate and checks the full denominator with zero skips/errors on Windows/Python 3.12 and 3.14. It uses no Oracle credentials, Docker, employee data or model calls. Check the [actual Actions runs](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/workflows/offline.yml); a workflow definition alone is not a passing CI result. [Evidence and remaining acceptance](docs/validation-evidence.md) distinguish measured results from pending native tests. Until a release is approved, pin a reviewed full commit SHA; see [release discipline](docs/repository-governance.md#version-pinning-and-release-discipline).
+The [Offline assurance workflow](.github/workflows/offline.yml) audits selected sources, prepares a fresh candidate and checks the full denominator with zero skips/errors on Windows/Python 3.12 and 3.14. It uses no Oracle credentials, Docker, employee data or model calls. Check the [actual Actions runs](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/workflows/offline.yml); a workflow definition alone is not a passing CI result. [Evidence and remaining acceptance](docs/validation-evidence.md) distinguish measured results from pending native tests. For released installs pin v1.0.0; for later development source pin its reviewed full commit SHA; see [release discipline](docs/repository-governance.md#version-pinning-and-release-discipline).
 
 ## Repository guide and help
 
@@ -178,6 +176,6 @@ Use synthetic data in shared examples and issues. Never post employee records, c
 
 ## License and status
 
-Framework-owned material is released under [MIT](LICENSE); retained third-party notices apply to their respective material. This is an independent enterprise grade HCM AI Agent authoring framework, not an Oracle product or endorsement. Enterprise grade describes the engineering standard and controls; production deployment, security and compliance acceptance must be evidenced for the target installation. Repository visibility remains private and publication remains deferred.
+Framework-owned material is released under [MIT](LICENSE); retained third-party notices apply to their respective material. This is an independent enterprise grade HCM AI Agent authoring framework, not an Oracle product or endorsement. Enterprise grade describes the engineering standard and controls; production deployment, security and compliance acceptance must be evidenced for the target installation. Repository visibility remains private. Version 1.0.0 is released for authorized collaborators; public visibility and future releases require separate authorization.
 
 Full regression validation requires [pinned development dependencies](requirements-dev.txt) in a fresh virtual environment. These are test-only dependencies, installed separately; no dependency wheels or installed packages are included in the source release.

@@ -1,9 +1,12 @@
 {
-  "installationValidation": "pending",
-  "schemaVersion": "1.0",
-  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
-  "candidateValidation": "pending",
-  "provenanceReview": "pending",
+  "contentReview": "pending",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -42,9 +45,13 @@
       }
     }
   ],
-  "publicationApproval": "not_granted",
+  "schemaVersion": "1.0",
+  "license": "MIT",
+  "provenanceReview": "pending",
+  "installationValidation": "pending",
+  "candidateValidation": "pending",
   "status": "draft_not_for_publication",
-  "expectedOfflineTests": 576,
+  "copyright": "2026 HCM AI Agent authoring contributors",
   "imageAssets": [
     {
       "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
@@ -77,16 +84,9 @@
       }
     }
   ],
-  "contentReview": "pending",
-  "copyright": "2026 HCM AI Agent authoring contributors",
-  "literalDocuments": [
-    {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
-    }
-  ],
-  "license": "MIT",
+  "expectedOfflineTests": 576,
+  "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
+  "publicationApproval": "not_granted",
   "files": [
     {
       "source": ".gitattributes",
@@ -121,7 +121,7 @@
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "20682a528903ae11ae9a944aef6590234b677f8201721fe56e567ddfc8471ac0",
+      "sha256": "ff50079a83532a603134485585b47d3708eb982bfea4eda26b2e174e2127a1b1",
       "component": "entry"
     },
     {
@@ -145,13 +145,13 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "03f25c9ab9d8fd498d5a2d5a03e43185b71870891b8449b712d56cddf9cbc40a",
+      "sha256": "2bc13ba44335de48b7457d655d9a77f017eb25294d556f41b34ec97ab67130ed",
       "component": "entry"
     },
     {
       "source": "SECURITY.md",
       "target": "SECURITY.md",
-      "sha256": "759332d7f0becaaaed990a073e8834eaf8b66ebbb1cd7bf2ebcb1fb58dfc614f",
+      "sha256": "fc10d682b28182249ad22c6e19067c9044532e2f3f7fe1e64f8bd9d81a7a3825",
       "component": "entry"
     },
     {
@@ -391,7 +391,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "1b5cb62bc5b57df19604e4481451a48090c2bd9f45a955025a29de9fcb6bf30d",
+      "sha256": "8ad04205a043ad6ba1a4e9efcbe71bd134c67b23dc0a9a1f793d38fe32489012",
       "component": "docs"
     },
     {
@@ -1567,13 +1567,13 @@
     {
       "source": "docs/getting-started.md",
       "target": "docs/getting-started.md",
-      "sha256": "56514a0ad6725edcb50fa1457e5656c1bf23fa51253b76f7f2fa45bba15c89c8",
+      "sha256": "5559f0c97dd0a353350a18a3dc39d6323676d27a2fa32bb63d465d369e849464",
       "component": "docs"
     },
     {
       "source": "docs/repository-governance.md",
       "target": "docs/repository-governance.md",
-      "sha256": "ec6d4d3192b63104f244a087916955876be76153225d5e05cfd70e6846d54cb5",
+      "sha256": "8395e1310a66597a86e0e09f3d7e65cad744310d33a5372ce3de069844a913bb",
       "component": "docs"
     },
     {
@@ -1693,7 +1693,7 @@
     {
       "source": "docs/releases.md",
       "target": "docs/releases.md",
-      "sha256": "6e69e5ac4d05dd2ae5aea69138db6e7d42a7eff6aa8d13b6451cf16317535071",
+      "sha256": "3a049c3027bf03ba5d8348b74b5affc6eaa4976d000ba2679127eeab1b22aaa5",
       "component": "docs"
     },
     {
