@@ -8,6 +8,8 @@ For business clarification, rule confirmation and instruction drafting, start wi
 
 ## 2. Arrange separate sibling checkouts
 
+For an approved versioned ZIP, first [verify checksums and extract the complete framework](releases.md#verify-and-install). The archive supplies hcm-ai-agent-authoring/; obtain only the two external Oracle siblings separately. No ZIP is claimed downloadable before the named release and assets exist. Existing private installations must follow [upgrade and rollback](releases.md#upgrade-and-rollback), preserving their selected paths and evidence.
+
 From a new, administrator-chosen parent directory, obtain the authorized sources separately. The following are installation examples, not commands for modifying an existing reference checkout:
 
 ```text
@@ -32,7 +34,7 @@ Open hcm-ai-agent-authoring in Codex. This is the default clone-directory name. 
 | Item | Check |
 | --- | --- |
 | Code assistant | Codex/model access is authorized; the assistant can read this framework's AGENTS.md/SOUL.md and, for Studio work, locate the external aistudio skill. No global replacement CLI is required. |
-| Framework Python | Offline regressions were verified on 3.12.14 and 3.14.5 with requirements-dev.txt. Other targets require their own checks. |
+| Framework Python | Earlier source snapshots were verified locally on 3.12.14/3.14.5 and in hosted CI on 3.12.10/3.14.10 with requirements-dev.txt; see [exact evidence scope](compatibility.md). Other targets require their own checks. |
 | FSCR prerequisites | Consult the installed [FSCR README](https://github.com/oracle/Fusion-Setup-Configuration-Registry/blob/main/README.md), onboarding and OAuth workflow for Python, Fusion release/maintenance, environment setup and access for the selected operation. These are not blanket prerequisites for offline intake. |
 | Studio prerequisites | Consult the installed [Oracle package](https://github.com/oracle/fusion-ai-studio), its .agents/skills/aistudio/SKILL.md and operation references for Node/dependencies, authentication and supported workspace/CLI contracts. Do not guess commands or install dependencies inside the read-only checkout. |
 | Access and storage | Use authorized identities and operation-specific privileges; protect local workspaces/masters and keep credential stores in their native private storage outside repositories. |

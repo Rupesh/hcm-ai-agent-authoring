@@ -4,6 +4,7 @@ The root MIT license covers framework-owned material. It does not license or red
 
 | Reference/dependency | Relationship | Included here |
 | --- | --- | --- |
+| [Socratic Thinking v1.0.1](https://github.com/Rupesh/socratic-thinking/releases/tag/v1.0.1) | Distribution conventions reviewed; see [the comparison](docs/release-consistency.md) | No upstream source, skill, references, image or distribution assets copied |
 | FSCR | Optional customer-setup reference and authorized discovery integration; obtain separately from its owner | No package source, skills, binaries, credentials or exports |
 | [Oracle fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) | Separately installed aistudio skill and bundled CLI own technical build work | No upstream package, implementation, dependencies or credential store |
 | Oracle public documentation | Product reference; verify against installed release | Links only; no downloaded Oracle PDF or seeded workflow |

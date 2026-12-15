@@ -11,3 +11,5 @@ Maintainers run offline tests in a clean candidate tree and review assertion/evi
 Use a pull request with the problem, change, test evidence and limitations. Do not claim independent review, runtime success or production readiness without evidence. The release process must retain required third-party notices and review contribution provenance before inclusion.
 
 Install requirements-dev.txt into a fresh virtual environment before the full suite. Do not treat missing-dependency skips as a complete pass or use undeclared global/development installations to make a candidate green.
+
+For distribution changes, update the single release/version.json source and the appropriate Unreleased/planned changelog section. Follow [the release guide](docs/releases.md), preserve prior snapshots and test stale/interrupted bundle behavior. Never create a tag, claim support for an unpublished version or copy another product's release number merely to align repository conventions.

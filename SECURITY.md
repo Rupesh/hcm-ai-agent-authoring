@@ -2,6 +2,10 @@
 
 Never put credentials, employee records, customer connection settings or sensitive execution logs in a public issue or pull request. Share a minimal synthetic reproduction.
 
+## Version coverage
+
+There is no published HCM framework version or versioned support commitment yet. The proposed framework version is not a supported-release declaration. For the current private source, report the exact commit and minimal synthetic reproduction through the route below. A release-specific support policy and any security-maintenance commitment must be explicitly established; template version tables from another repository do not apply.
+
 ## Private collaborator reporting route
 
 While Rupesh/hcm-ai-agent-authoring remains private, **existing authorized collaborators** report sanitized findings through [repository Issues](https://github.com/Rupesh/hcm-ai-agent-authoring/issues). Issues and the New issue entry point were verified available on 15 December 2026. Use New issue, select Framework defect, start the title with [Security], and include the affected commit/version, impact and a minimal synthetic reproduction. Do not include actual credentials, employee/customer data, exploit payloads or sensitive logs. The maintainer handles triage through the same private issue; no response-time commitment is implied.

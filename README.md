@@ -10,9 +10,11 @@ The walkthrough shows a manager's upcoming-leave request through clarification, 
 
 ## Contents
 
-[Purpose](#purpose) · [Scope and outputs](#scope-and-outputs) · [Getting Started](#getting-started) · [Prerequisites](#prerequisites) · [Package locations](#package-locations) · [Configuration](#configuration) · [How to use](#how-to-use) · [Best practices](#best-practices) · [Testing](#testing-and-quality) · [Security](#security-and-contributing)
+[Versions and downloads](#versions-and-downloads) · [Purpose](#purpose) · [Scope and outputs](#scope-and-outputs) · [Getting Started](#getting-started) · [Prerequisites](#prerequisites) · [Package locations](#package-locations) · [Configuration](#configuration) · [How to use](#how-to-use) · [Best practices](#best-practices) · [Testing](#testing-and-quality) · [Security](#security-and-contributing)
 
 ## Purpose
+
+See [Versions and downloads](#versions-and-downloads) for the planned framework package and installation choices.
 
 This enterprise grade framework runs through one Codex conversation. Business users describe the outcome; the coordinator clarifies consequential choices, presents all business rules for confirmation, and obtains exact-version instruction approval. The separately installed aistudio skill owns technical discovery and detailed build planning. Artifact creation and connected operations require their own reviewed scope.
 
@@ -32,6 +34,12 @@ Business flow: request → optional FSCR setup checkpoint → clarification → 
 
 [Open the full-size diagram](docs/images/hcm-ai-agent-authoring-architecture-v1.png) · [Component and trust-boundary guide](docs/architecture-diagram.md). The image describes logical responsibilities, not a deployment certification or proof of native access. Oracle ATLAS remains primary, and optional FSCR checks stop at instruction completion.
 
+## Versions and downloads
+
+The next proposed version is **1.0.0**, recorded in [version metadata](release/version.json). No HCM version tag or GitHub Release has been published. Until release approval, obtain this private source with an authorized account and pin a reviewed full commit. Check [actual Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) for available downloads; no future asset link is presented as live.
+
+The [release guide](docs/releases.md) covers the versioned framework ZIP, SHA256SUMS, bundle manifest, installation and rollback. These are prepared from exact validated files; Oracle packages and private customer data remain excluded. The framework is a complete project with executable controls, not an installable single-file skill. Case-specific aistudio instructions remain exportable through their existing approval gate.
+
 ## External packages
 
 **FSCR means Fusion-Setup-Configuration-Registry**, the separately delivered [Oracle repository](https://github.com/oracle/Fusion-Setup-Configuration-Registry). It supplies customer-specific setup guidance and authorized setup checks during the optional intake checkpoint. The separately delivered [Oracle fusion-ai-studio package](https://github.com/oracle/fusion-ai-studio) supplies the aistudio skill and bundled CLI for authorized technical discovery, build planning, implementation and native testing after instruction completion.
@@ -45,7 +53,7 @@ See [Getting Started](#getting-started) for business-user conversation examples 
 | Mode | What is needed |
 | --- | --- |
 | Business intake and instruction review | A Codex session opened on this framework, an authorized model/account, and a business owner who can confirm HCM rules. FSCR use is optional. |
-| Offline regression checks | Python and an isolated virtual environment with [pinned test dependencies](requirements-dev.txt). Framework checks passed on Python 3.12.14 and 3.14.5; that does not certify external package compatibility. Docker and Fusion access are not needed. |
+| Offline regression checks | Python and an isolated virtual environment with [pinned test dependencies](requirements-dev.txt). Prior source snapshots passed on Python 3.12.14/3.14.5 locally and 3.12.10/3.14.10 in hosted CI; see [exact version/evidence scope](docs/compatibility.md). External package compatibility remains separate. Docker and Fusion access are not needed. |
 | Connected customer-setup checks | Separately installed FSCR, its supported Python/dependencies, authorized Fusion release/setup/access, completed package OAuth configuration and a user-selected scoped setup check. |
 | Studio discovery, builds and ATLAS | Separately installed fusion-ai-studio, runtimes supported by that installed package (including Node where its CLI requires it), a configured authorized Fusion environment, and stage-specific approval. |
 
@@ -136,6 +144,8 @@ The [Offline assurance workflow](.github/workflows/offline.yml) audits selected 
 
 ## Repository guide and help
 
+After successful exact-candidate validation, CI also prepares the local checksummed distribution and records its fingerprints. It creates no tag or release and uploads no release asset. [Bundle preparation](docs/releases.md#prepare-a-distribution-without-publishing) runs without Docker or GitHub Actions.
+
 | Area | Purpose |
 | --- | --- |
 | authoring/, router/, core/ | Guided stages, shared evidence/gates and supported local controls |
@@ -151,6 +161,7 @@ These references have different roles; they are not a list of required installat
 
 | Reference | Relevance to this framework | Adoption status and details |
 | --- | --- | --- |
+| [Socratic Thinking v1.0.1](https://github.com/Rupesh/socratic-thinking/releases/tag/v1.0.1) | Reference for versioned distributions, checksums, clear installation and release-specific evidence. | Release conventions reviewed and adapted through framework-owned tooling; no coaching skill, source or single-file framework distribution is installed. See [the comparison](docs/release-consistency.md). |
 | [Matt Pocock skills](https://github.com/mattpocock/skills) | Selected interviewing/documentation practices informed focused clarification, shared language and durable decisions. | Adapted practices, not unchanged skill invocation or a required upstream plugin. See [the adaptation record](references/authoring-practices.md) and retained [MIT notice](references/licenses/mattpocock-skills-MIT.txt). |
 | [Spec Kit](https://github.com/github/spec-kit) | An optional entry point brings specification drafts into the existing HCM authoring process. | A framework-owned intake extension is supplied; Specify CLI is obtained separately and registration is verified per installation. See [the integration](integrations/spec-kit/README.md). It does not replace this framework's approvals or aistudio handoff. |
 | [Harbor](https://github.com/harbor-framework/harbor) | Isolated authoring trials and trusted verification informed an optional evaluation proof of concept. | Current scope is local verifier smoke only; Harbor itself is not installed and isolated model/container/remote trials have not run. No Docker dependency is introduced. See [the proof-of-concept boundary](evals/harbor/README.md). |

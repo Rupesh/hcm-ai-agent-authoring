@@ -1,20 +1,9 @@
 {
-  "publicationApproval": "not_granted",
-  "expectedOfflineTests": 566,
-  "status": "draft_not_for_publication",
-  "provenanceReview": "pending",
-  "copyright": "2026 HCM AI Agent authoring contributors",
-  "contentReview": "pending",
   "installationValidation": "pending",
+  "schemaVersion": "1.0",
   "repository": "https://github.com/Rupesh/hcm-ai-agent-authoring",
-  "license": "MIT",
-  "literalDocuments": [
-    {
-      "target": "tests/fixtures/app-comparison/packets/author.md",
-      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
-      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
-    }
-  ],
+  "candidateValidation": "pending",
+  "provenanceReview": "pending",
   "scannerReviews": [
     {
       "target": "release/audit.py",
@@ -53,6 +42,9 @@
       }
     }
   ],
+  "publicationApproval": "not_granted",
+  "status": "draft_not_for_publication",
+  "expectedOfflineTests": 576,
   "imageAssets": [
     {
       "target": "docs/images/hcm-ai-agent-authoring-architecture-v1.png",
@@ -85,8 +77,16 @@
       }
     }
   ],
-  "candidateValidation": "pending",
-  "schemaVersion": "1.0",
+  "contentReview": "pending",
+  "copyright": "2026 HCM AI Agent authoring contributors",
+  "literalDocuments": [
+    {
+      "target": "tests/fixtures/app-comparison/packets/author.md",
+      "sha256": "053492c75fea2f975614a574c92816ef11aaad376950cd48f71c9912fc0ba4fb",
+      "reason": "Frozen synthetic author-packet input, not live public navigation; content-scanned and pinned in fixture provenance."
+    }
+  ],
+  "license": "MIT",
   "files": [
     {
       "source": ".gitattributes",
@@ -121,13 +121,13 @@
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "fe365ec593b52f8da78b62324982d6dc51fb764c759d0c4c08a1a84232b973bd",
+      "sha256": "20682a528903ae11ae9a944aef6590234b677f8201721fe56e567ddfc8471ac0",
       "component": "entry"
     },
     {
       "source": "CONTRIBUTING.md",
       "target": "CONTRIBUTING.md",
-      "sha256": "d35e2cca9df6d0569af81542440708229887222a0922588405b6102ca5bddd56",
+      "sha256": "40708cc1c5f16b14156eeb1fc02280e08c693723bc265b15ade3cea3cba3cfd5",
       "component": "entry"
     },
     {
@@ -145,13 +145,13 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "c3821b4aa44d0cc2fd6039ca53b316099ab39748f1c7ad9f4b656cedfd9ff30e",
+      "sha256": "03f25c9ab9d8fd498d5a2d5a03e43185b71870891b8449b712d56cddf9cbc40a",
       "component": "entry"
     },
     {
       "source": "SECURITY.md",
       "target": "SECURITY.md",
-      "sha256": "702541085213837b1e096090ef17638e6e8c650c2d7ccf5a088df664e87f8839",
+      "sha256": "759332d7f0becaaaed990a073e8834eaf8b66ebbb1cd7bf2ebcb1fb58dfc614f",
       "component": "entry"
     },
     {
@@ -169,7 +169,7 @@
     {
       "source": "THIRD_PARTY_NOTICES.md",
       "target": "THIRD_PARTY_NOTICES.md",
-      "sha256": "288b2780759bf474812b674b45f7745d0aff5c58e888ead020a9019650776a3d",
+      "sha256": "26779fda48abfd4059cbebae6fccb143055d8342e588e618dc5cf1e7f4505322",
       "component": "entry"
     },
     {
@@ -391,7 +391,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "ef85994ff3114204b77bac52906ed76508d7e40844ae520028bfdf8ce8948e6b",
+      "sha256": "1b5cb62bc5b57df19604e4481451a48090c2bd9f45a955025a29de9fcb6bf30d",
       "component": "docs"
     },
     {
@@ -1009,7 +1009,7 @@
     {
       "source": "references/source-versions.md",
       "target": "references/source-versions.md",
-      "sha256": "391f129bd0ef5f6c9f6e403c7f65a0145fd93385fc6b562e063a15a6426849df",
+      "sha256": "8df75912d73c3afb4b8cef865aa625870c818a4700c4d7f2cbb4e4fad379ab53",
       "component": "references"
     },
     {
@@ -1567,13 +1567,13 @@
     {
       "source": "docs/getting-started.md",
       "target": "docs/getting-started.md",
-      "sha256": "03efce14188996e581d5439878fc1e30f531b619348011668250777a67b31da3",
+      "sha256": "56514a0ad6725edcb50fa1457e5656c1bf23fa51253b76f7f2fa45bba15c89c8",
       "component": "docs"
     },
     {
       "source": "docs/repository-governance.md",
       "target": "docs/repository-governance.md",
-      "sha256": "23afeda556214e546c9bfe9b78d5c497afc1fa46377624d96ec5a2a711f410f6",
+      "sha256": "ec6d4d3192b63104f244a087916955876be76153225d5e05cfd70e6846d54cb5",
       "component": "docs"
     },
     {
@@ -1639,13 +1639,13 @@
     {
       "source": "release/ci.py",
       "target": "release/ci.py",
-      "sha256": "2262eb3c38d27fd66526f2d7842666d53c31a7671ff4dd21785ef58089d144da",
+      "sha256": "206e6fef74511c29534c5db5857620ca95e1133777d6c17a50edd34f93394a5b",
       "component": "release"
     },
     {
       "source": "tests/test_release_ci.py",
       "target": "tests/test_release_ci.py",
-      "sha256": "e2ef7950bfe3dd06c2644c76dc82b95815b17a07d7ae6038d42b4fab2d098fe6",
+      "sha256": "23909c929ccc8e6c211dbd45fa2b70580d3ea5734af787d7eb80c8f77269342d",
       "component": "tests"
     },
     {
@@ -1670,6 +1670,36 @@
       "source": "docs/compatibility.md",
       "target": "docs/compatibility.md",
       "sha256": "b1f9b9ca1b24a7b34138e8ad4ba1c48c9d503c7861a6a6425043845acdf6731c",
+      "component": "docs"
+    },
+    {
+      "source": "release/version.json",
+      "target": "release/version.json",
+      "sha256": "a3e16284da552778734aeddf56bb49285fdfb0ae5563dc6d0f53dcae9d5d7360",
+      "component": "release"
+    },
+    {
+      "source": "release/bundle.py",
+      "target": "release/bundle.py",
+      "sha256": "9a41c4ba6817c34f2cf06caa3b9866811528f3b2106bba66f359591ac59861c0",
+      "component": "release"
+    },
+    {
+      "source": "tests/test_release_bundle.py",
+      "target": "tests/test_release_bundle.py",
+      "sha256": "9281935d6ab9a4e85d7d8f7e7be7cc031e02ef7696e8fef90db11a66dc448770",
+      "component": "tests"
+    },
+    {
+      "source": "docs/releases.md",
+      "target": "docs/releases.md",
+      "sha256": "6e69e5ac4d05dd2ae5aea69138db6e7d42a7eff6aa8d13b6451cf16317535071",
+      "component": "docs"
+    },
+    {
+      "source": "docs/release-consistency.md",
+      "target": "docs/release-consistency.md",
+      "sha256": "d07f58b198a8bb7db33b4c678580fb27ba83879c21c8f86f87ea7538fbca193b",
       "component": "docs"
     }
   ]

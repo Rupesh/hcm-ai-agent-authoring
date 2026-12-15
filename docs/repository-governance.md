@@ -25,6 +25,8 @@ GitHub's [built-in private vulnerability reporting](https://docs.github.com/en/c
 
 ### Version pinning and release discipline
 
+The proposed first framework version is recorded in [release/version.json](../release/version.json). Use [the versioned distribution procedure](releases.md) to prepare the exact validated ZIP/checksums/manifest/notes without publishing. A planned version section in CHANGELOG is not a release record. On actual release, bind the tag to the reviewed commit, verify uploaded asset hashes and only then publish working download links; preserve a failed/uncertain upload outcome rather than repeating blindly.
+
 Until the owner approves a release, pin the full reviewed framework commit rather than main. Record it together with the tested files/control fingerprints, exact external package commits/releases, runtimes and native acceptance scope. The CHANGELOG's Unreleased section describes pending changes; it is not a release record. Commit count, stars and forks are not release-quality gates.
 
 For a future version, the maintainer reviews the exact source snapshot, provenance, private-data exclusions, actual CI results, target compatibility and security-reporting route. Obtain explicit publication/release authorization before creating a version tag or GitHub Release; identify pre-release status and attach only the tested source archive and sanitized evidence. Verify repository visibility and issue confidentiality before and after the operation. Never include local installation settings, real cases, Oracle package contents or old development Git history. This procedure is pending release work, not authorization to execute it now.

@@ -38,6 +38,17 @@ class ReleaseCITests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ci.run(ci.ROOT / 'release/forbidden-output', __file__)
 
+    def test_blocked_validation_never_prepares_a_distribution(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            (root / 'release').mkdir()
+            (root / 'release/community-files.json').write_text('{}')
+            with patch.object(ci, 'ROOT', root), patch.object(ci.audit, 'audit', return_value={'technicalReady': True}), \
+                    patch.object(ci.prepare, 'prepare'), patch.object(ci.validate, 'validate', return_value={'status': 'blocked'}), \
+                    patch.object(ci.distribution, 'bundle') as bundle:
+                self.assertEqual(ci.run(root / 'project/local-setup/community-release/test', __file__)['status'], 'blocked')
+                bundle.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

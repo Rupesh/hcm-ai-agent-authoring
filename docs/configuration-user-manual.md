@@ -82,6 +82,14 @@ Run standard-library tools under evals/portable/ for pinned datasets, saved-outp
 
 ## Candidate and installation validation
 
+### Versioned distributions and checksums
+
+Use release/version.json as the single planned MAJOR.MINOR.PATCH source. A version value alone is not a published tag or release. After exact-candidate validation succeeds, run release/bundle.py with --candidate, --validation and a fresh --output path, following [the release guide](releases.md#prepare-a-distribution-without-publishing). The result includes a versioned framework ZIP, SHA256SUMS, BUNDLE_MANIFEST.json and RELEASE_NOTES.md. It never copies the whole working directory or includes the raw validation report. The ZIP's selected source/preparation bytes, notices and image provenance stay intact.
+
+The bundler rejects stale source/control/candidate fingerprints, an incomplete test denominator, any failed/skipped/error runtime or malformed evidence. Evidence is declaration/integrity checked, not authenticated. It rechecks input files/report and ZIP entries, refuses existing output and retains BUNDLE_INCOMPLETE.json on interrupted preparation. Preserve failed evidence and use a new directory after diagnosis; do not clear a marker or repeat a publication operation to attach missing evidence. The same pipeline is called by source-only CI after validation; no tag, release, upload or native Oracle invocation occurs.
+
+Verify checksums before extraction, configure separate Oracle siblings and preserve private state when upgrading. See [installation/rollback](releases.md#verify-and-install). Only a separately authorized named-version release can turn locally prepared assets into downloadable GitHub assets; keep README, version metadata, dated changelog and actual release links aligned. Do not borrow the other repository's version number or supported-version claims.
+
 ### Offline CI and evidence
 
 The selected .github/workflows/offline.yml runs on pushes to main, pull requests and manual dispatch. It uses Windows-hosted runners with Python 3.12/3.14, a disposable virtual environment, pinned test dependencies, read-only contents permission and immutable official Action commits. Checkout does not persist Git credentials. No Oracle packages, customer settings, secrets, Docker or model calls are needed; never add them to this job. The runner installs test dependencies from its approved index, so this is not a network-isolated execution claim.

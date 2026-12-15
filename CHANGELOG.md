@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — enterprise grade HCM AI Agent authoring
+## Unreleased
+
+- Prepare a proposed 1.0.0 framework distribution with version metadata, a verified ZIP, SHA256SUMS, bundle manifest and generated notes. Source-only CI prepares these locally only after full validation; it does not publish.
+- Align distribution, installation/rollback and release-state documentation with the reviewed Socratic Thinking v1.0.1 conventions, while retaining HCM-specific architecture and security controls.
+
+## 1.0.0 — Planned, not released
+
+This section describes the proposed initial scope, not a historical release or support commitment. A real release date, tag, commit and verified asset links are recorded only after separate owner authorization.
 
 - Adopted owner-confirmed enterprise grade positioning in active documentation; retained historical evidence and compatibility identifiers. No production-ready or certification claim is introduced.
 - First hosted source-assurance run passed 566 tests on each Python 3.12/3.14 Windows job for commit 13e664d. Replaced deprecated Action runtimes with pinned official Node 24 versions for the next run.

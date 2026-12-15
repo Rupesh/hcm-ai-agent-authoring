@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from release import audit, prepare, validate
+from release import audit, bundle as distribution, prepare, validate
 
 
 def run(output, interpreter):
@@ -22,7 +22,10 @@ def run(output, interpreter):
         raise ValueError('Technical source audit blocked; inspect the private audit report')
     candidate = output / 'candidate'
     prepare.prepare(ROOT, manifest, candidate)
-    return validate.validate(candidate, [Path(interpreter).resolve(strict=True)], output / 'validation')
+    result = validate.validate(candidate, [Path(interpreter).resolve(strict=True)], output / 'validation')
+    if result['status'] == 'pass':
+        result['distribution'] = distribution.bundle(candidate, output / 'validation/validation.json', output / 'distribution')
+    return result
 
 
 def main():
