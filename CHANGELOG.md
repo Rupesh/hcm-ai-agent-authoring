@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Updated active README, security policy, issue-form warning, support and user manual for owner-enabled public visibility. Retired the private-collaborator Issues reporting route; private vulnerability reporting is currently disabled, with no-details contact-request fallback documented.
+- Recorded current public protection checks separately from historical private-plan restrictions. Preserved the v1.0.0 tag and original assets; no new release or native testing.
+
 - Simplified README navigation, terminology and setup examples; made authoring-preview status and missing distributable native ATLAS evidence explicit.
 - Linked 576-test CI results on the exact v1.0.0 commit; moved release audit metadata into the release guide.
 - Consolidated architecture in docs/architecture.md with a compatibility pointer; updated manual and links.
@@ -38,4 +41,4 @@ Published privately at [v1.0.0](https://github.com/Rupesh/hcm-ai-agent-authoring
 - Workflow/App rubrics, traceability, offline component/evaluation controls and managed builder failure/recovery boundaries.
 - External Oracle package integrations; aistudio technical discovery and Oracle ATLAS native testing remain separate.
 
-The owner-approved private v1.0.0 release is recorded above; public visibility remains deferred. The compatibility matrix records observations and limits, not certification. Clean-candidate installation/tests and maintainer release review remain required.
+The originally private v1.0.0 release is recorded above; the owner has subsequently made the repository public. The compatibility matrix records observations and limits, not certification. Clean-candidate installation/tests and maintainer release review remain required.

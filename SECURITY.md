@@ -1,19 +1,25 @@
 # Security reporting and deployment
 
-Never put credentials, employee records, customer connection settings or sensitive execution logs in a public issue or pull request. Share a minimal synthetic reproduction.
+The repository, Issues, pull requests and their attachments are **public**. Never post vulnerability details, exploit steps, credentials, employee records, customer configuration or sensitive execution logs there. Use synthetic data for ordinary non-security defects.
 
 ## Version coverage
 
-Version 1.0.0 is released in this private repository. The release does not establish a security-maintenance SLA or customer deployment approval. Report the affected version/commit and minimal synthetic reproduction through the route below. A release-specific support policy and any security-maintenance commitment must be explicitly established; template version tables from another repository do not apply.
+Version 1.0.0 is publicly accessible. The release does not establish a security-maintenance SLA or customer deployment approval. Identify the affected version/full commit when a confidential reporting route is established; no response-time or supported-version commitment is implied.
 
-## Private collaborator reporting route
+## Reporting a vulnerability
 
-While Rupesh/hcm-ai-agent-authoring remains private, **existing authorized collaborators** report sanitized findings through [repository Issues](https://github.com/Rupesh/hcm-ai-agent-authoring/issues). Issues and the New issue entry point were verified available on 15 December 2026. Use New issue, select Framework defect, start the title with [Security], and include the affected commit/version, impact and a minimal synthetic reproduction. Do not include actual credentials, employee/customer data, exploit payloads or sensitive logs. The maintainer handles triage through the same private issue; no response-time commitment is implied.
+**Current status, checked 15 December 2026:** GitHub's public API reports private vulnerability reporting as **disabled**. The former private-collaborator Issues route is retired: public Issues are not confidential. No security mailbox or alternative private channel is currently announced.
 
-These reports are visible to people who already have repository/issue access. They are not a confidential channel restricted only to a security team. No new collaborator or outsider access is granted by this route. If you cannot access this private repository, there is currently no announced external submission channel; do not send sensitive details through public issues or an assumed mailbox.
+Until a confidential route is enabled, you may open a public issue titled **Security contact request** containing only: "Please enable private vulnerability reporting or provide a confidential contact route." Do not include the affected component, impact, reproduction, payload, attachments or vulnerability details. This requests a route; it is not a vulnerability submission. Wait for a verified confidential channel before sharing the report.
 
-This is **not GitHub's built-in private vulnerability-reporting feature**, which GitHub documents for public repositories. No security mailbox or public-reporting feature is claimed enabled. Before changing visibility or publishing to a broader audience, the maintainer must establish and verify an appropriate external reporting route and review existing issue confidentiality. See [repository governance](docs/repository-governance.md).
+Once GitHub private vulnerability reporting is enabled and verified, use **Security → Advisories → Report a vulnerability** in [this repository's Advisories](https://github.com/Rupesh/hcm-ai-agent-authoring/security/advisories). Verify that GitHub presents a private report form rather than a public Issue form. Submit the affected version/commit, impact and minimal synthetic reproduction through that form; omit actual credentials, employee/customer data and private logs. If the button is absent or the route fails, use only the contact-request fallback above; do not move the report into a public Issue or PR.
 
-Protect installation files, case workspaces and the external designer authority. The offline gates validate declared evidence and integrity; they do not authenticate a human reviewer or prevent someone who controls all source/evidence files from forging declarations. Atomic registration detects observed changes and preserves complete manifests, but does not lock out arbitrary concurrent editors. Serialize case maintenance.
+## Maintainer enablement and verification
 
-Use the external packages' own authentication and authorized services. Keep package checkouts read-only and private credential stores outside source control. Scope declarations, role names and successful authentication do not prove record-level access. Review runtime authorization and data isolation in the actual customer environment before deployment.
+A repository administrator can enable private vulnerability reporting in **Settings → Security and quality → Advanced Security → Private vulnerability reporting → Enable**. Follow [GitHub's configuration guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) (accessed 15 December 2026). After enabling it, verify both the enabled setting and the Report a vulnerability entry point. Update this status and the user manual only after readback; do not submit a fake vulnerability just to test notifications.
+
+Review existing issue/PR bodies and attachments for earlier private submissions; public visibility must not be treated as consent to disclose them. A source scan does not prove that GitHub discussions, attachments or past private reports are safe. Incident response, credential rotation or removal of exposed material requires its appropriate owner and scope.
+
+## Deployment boundaries
+
+Protect installation files, customer workspaces and external designer authority. Offline gates validate declared evidence/integrity, not human identity or native record-level permissions. Keep Oracle checkouts read-only and private credential stores outside Git. Review runtime authorization, data isolation and operational controls in the actual customer environment. See [repository governance](docs/repository-governance.md).

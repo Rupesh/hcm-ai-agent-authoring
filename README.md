@@ -4,7 +4,7 @@
 
 Turn an HCM business request into reviewed requirements, a complete instruction for Oracle's aistudio skill, and traceable acceptance tests—in one Codex conversation.
 
-**Status: authoring preview, v1.0.0.** Enterprise-grade engineering is the design target; target-deployment and native runtime acceptance remain required. This repository is private.
+**Status: authoring preview, v1.0.0.** Enterprise-grade engineering is the design target; target-deployment and native runtime acceptance remain required. This repository is public.
 
 **Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Exact-release CI evidence](docs/validation-evidence.md) · [Installation guide](docs/getting-started.md).
 
@@ -54,7 +54,7 @@ Instruction approval, build approval and permission for employee-data access, se
 
 ## Versions and downloads
 
-The current released version is **1.0.0**. Download the [framework ZIP and checksums](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0) with authorized repository access. The [release guide](docs/releases.md) records the exact commit, asset fingerprints, installation and rollback. Main may contain later changes; pin a reviewed version.
+The current released version is **1.0.0**. Download the [framework ZIP and checksums](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0) from the public release page. The [release guide](docs/releases.md) records the exact commit, asset fingerprints, installation and rollback. Main may contain later changes; pin a reviewed version.
 
 The framework is a project with executable controls, rather than a single-file skill. Oracle packages and private customer workspaces are excluded.
 
@@ -148,10 +148,10 @@ These support authoring assurance; they do not replace native testing. Release-f
 
 ## Security and contributing
 
-Read [security reporting](SECURITY.md), [contributing](CONTRIBUTING.md) and [support](SUPPORT.md). Existing authorized collaborators can submit sanitized security findings through private repository Issues; no external intake route is supplied. Never post employee records, customer configuration or credentials.
+Read [security reporting](SECURITY.md), [contributing](CONTRIBUTING.md) and [support](SUPPORT.md). Issues and pull requests are public: use them only for non-sensitive framework bugs and questions. Do not disclose vulnerabilities there. GitHub private vulnerability reporting is currently disabled; follow SECURITY.md for the safe contact-request fallback and enablement procedure. Never post employee records, customer configuration or credentials.
 
-Branch/tag ruleset enforcement is blocked by the current private-account eligibility. Release immutability is enabled for future releases; existing v1.0.0 retention remains a maintainer policy. See [verified governance settings and limits](docs/repository-governance.md).
+The earlier private-account protection restriction is historical; current branch/tag enforcement has not been verified after the visibility change. Release immutability is enabled for future releases; existing v1.0.0 retention remains a maintainer policy. See [verified governance settings and limits](docs/repository-governance.md).
 
 ## License and status
 
-Framework-owned material uses [MIT](LICENSE); third-party notices remain applicable. This independent project is not an Oracle product or endorsement. Version 1.0.0 is privately released for authorized collaborators. Future releases, visibility changes and customer production approval require their own decisions.
+Framework-owned material uses [MIT](LICENSE); third-party notices remain applicable. This independent project is not an Oracle product or endorsement. Version 1.0.0 and its original assets are publicly accessible. Future releases, visibility changes and customer production approval require their own decisions.
