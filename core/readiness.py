@@ -436,6 +436,24 @@ def approval(workspace, row, versions, field, digest, snapshot=None):
         snapshot.read(path)
 
 
+def authoring_route(profile, features, builder):
+    """Release-independent guidance for the coordinator, never an execution grant."""
+    if builder != "aistudio" or not isinstance(features, list):
+        return None
+    if profile == "workflow" and "autonomous_outcomes" not in features:
+        path, roles = "workflow", ["standalone_workflow"]
+    elif profile == "agentic_application":
+        if "autonomous_outcomes" in features:
+            path, roles = "fusion_claw", ["app_settings_and_linkage", "capability_workflows"]
+        else:
+            path, roles = "agentic_application", ["app", "backing_workflows_if_required"]
+    else:
+        return None
+    return {"path": path, "default": "code_assistant_with_ai_studio_cli",
+            "artifactRoles": roles, "launcher": "integrations/aistudio/run.py",
+            "automaticBrowserFallback": False, "grantsExecutionPermission": False}
+
+
 def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
     workspace = Path(workspace).resolve()
     issues, obligations = [], []
@@ -445,6 +463,7 @@ def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
     app_result = {'outcome': 'not_assessed'}
     app_build_result = {'outcome': 'not_assessed'}
     normalized, profile_name, builder_route = None, None, None
+    route = None
     snapshot = Snapshot(workspace) if _snapshot is None else _snapshot
     try:
         normalized = PURPOSES.get(purpose)
@@ -461,6 +480,7 @@ def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
         if profile is None or manifest.get("builderRoute") not in profile["builderRoutes"]:
             raise ValueError("Unknown artifact profile or incompatible builder route")
         builder_route = manifest["builderRoute"]
+        route = authoring_route(profile_name, manifest.get("features", []), builder_route)
         if normalized == 'business_rules' and profile_name not in {'workflow', 'agentic_application'}:
             raise ValueError('Final business-rule checkpoint is not implemented for this future profile')
         try:
@@ -519,7 +539,7 @@ def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
             snapshot.assert_current()
             return {'purpose': normalized, 'ready': not issues,
                     'marker': 'BUSINESS_RULES_CONFIRMED' if not issues else 'BUSINESS_RULES_NEED_CONFIRMATION',
-                    'issues': issues, 'businessRuleConfirmation': business_rules_result,
+                    'issues': issues, 'businessRuleConfirmation': business_rules_result, 'authoringRoute': route,
                     'limit': 'Business confirmation only; no instruction approval or connected-operation authority.'}
         try:
             quality = instruction_contract(workspace, state, manifest, snapshot)
@@ -597,7 +617,7 @@ def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
         "BUSINESS_RULES_NEED_CONFIRMATION" if normalized == "business_rules" else
         "BUILD_NOT_READY" if normalized == "build" else
         "INSTRUCTION_AWAITING_APPROVAL" if {i["id"] for i in issues} == {"review"} else "INSTRUCTION_NEEDS_WORK")
-    return {"purpose": normalized, "ready": ready, "marker": marker, "issues": issues, "documents": directory,
+    return {"purpose": normalized, "ready": ready, "marker": marker, "issues": issues, "documents": directory, "authoringRoute": route,
             "businessRuleConfirmation": business_rules_result, "instructionQuality": quality, "workflowRubric":rubric_result, "buildObligations": obligations,
             "appRubric": app_result, "appBuildRubric": app_build_result,
             "artifactProfile": profile_name if isinstance(profile_name, str) else None, "builderRoute": builder_route if isinstance(builder_route, str) else None,

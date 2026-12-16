@@ -1,5 +1,7 @@
 # HCM AI Agent authoring router
 
+The default and recommended route for every release is [Code Assistant + AI Studio CLI](../docs/build-route.md) for Fusion Workflow, AI Apps (Agentic Apps) and Fusion Claw. Interpret design requests in chat and perform authorized operations through the managed launcher. Never automatically switch to browser creation or submission if a CLI command is missing. A design request alone grants no draft creation or save.
+
 Apply [SOUL.md](../SOUL.md), preserve the single Codex chat and select the exact customer/use-case workspace. Read current state/decisions; never select a customer by similarity. Follow [core contracts](../core/README.md) and [readiness](../authoring/readiness.md).
 
 First apply [scope control](../authoring/scope-control.md). Classify business meaning against the active HCM policy; unrelated domain authoring gets the scope response, not a self-service extension offer. Ambiguous HCM relevance gets one business question. Framework support/testing remains permitted. Designer authority must come from the protected OS-bound administration route, never chat wording. Record current policy fingerprint and reviewed case scope before gated handoff or connected discovery.

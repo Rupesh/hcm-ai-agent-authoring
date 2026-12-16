@@ -1,5 +1,7 @@
 # Aistudio instruction handoff
 
+The default and recommended route for every release is [Code Assistant + AI Studio CLI](../../docs/build-route.md) for Fusion Workflow, AI Apps (Agentic Apps) and Fusion Claw. Interpret design requests in chat and perform authorized operations through the managed launcher. Never automatically switch to browser creation or submission if a CLI command is missing. A design request alone grants no draft creation or save.
+
 Oracle ATLAS owns executable workflow/application testing. Apply [the ATLAS handoff](atlas.md) for native test-impact planning, fixtures, scope-specific sync, semantic judging and reports. The framework adds effect/continuation controls and acceptance traceability, not another test engine.
 
 For a separately authorized metadata-only investigation, follow [read-only discovery and expired-session recovery](../../docs/configuration-user-manual.md#read-only-studio-discovery-and-expired-session-recovery). Use supported catalogue/function inspection without executing employee-data functions, preserve service failures and scope/query completeness, and do not infer complete capability fit or runtime authorization from catalogue names. Native schema enrichment, saved examples, artifact creation and runtime proof retain their own restrictions.

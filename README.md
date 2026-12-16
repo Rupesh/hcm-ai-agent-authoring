@@ -44,6 +44,8 @@ See the [worked example](docs/five-minute-example.md) and [user manual](docs/con
 
 ## Scope and outputs
 
+[Code Assistant + AI Studio CLI](docs/build-route.md) is the default and recommended creation path for Fusion Workflow, AI Apps and Fusion Claw across all releases. The assistant handles planning and operates the bundled CLI from the private Studio workspace.
+
 Authoring paths cover HCM Workflows, Agentic Apps and the Fusion Claw outcome profile. Each use case produces versioned requirements, a self-contained aistudio instruction, mapped acceptance tests and an approval record. Native implementation support must be verified against the installed Oracle tooling.
 
 Business flow: request → optional FSCR setup checkpoint → clarification → final business-rule confirmation → instruction approval → aistudio discovery/build-plan review → authorized build and tests.

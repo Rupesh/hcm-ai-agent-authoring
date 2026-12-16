@@ -246,6 +246,28 @@ class BusinessRuleTests(unittest.TestCase):
                 app.claw()
             yield app.fixture
 
+    def test_managed_route_for_all_authoring_paths(self):
+        paths = ['workflow', 'agentic_application', 'fusion_claw']
+        for f, expected in zip(self.paths(), paths, strict=True):
+            result = gate.assess(f.root, 'instruction_review')
+            self.assertTrue(result['ready'], result['issues'])
+            route = result['authoringRoute']
+            self.assertEqual(route['path'], expected)
+            self.assertEqual(route['default'], 'code_assistant_with_ai_studio_cli')
+            self.assertFalse(route['automaticBrowserFallback'])
+            self.assertFalse(route['grantsExecutionPermission'])
+            self.assertEqual(route['launcher'], 'integrations/aistudio/run.py')
+        self.assertIn('capability_workflows', route['artifactRoles'])
+
+    def test_route_does_not_imply_approval_or_reassign_other_builders(self):
+        self.assertIsNone(gate.authoring_route('workflow', [], 'other'))
+        self.assertIsNone(gate.authoring_route('other', [], 'aistudio'))
+        self.f.manifest['review'] = {'status': 'pending'}
+        self.f.save()
+        result = gate.assess(self.root, 'instruction_handoff')
+        self.assertFalse(result['ready'])
+        self.assertFalse(result['authoringRoute']['grantsExecutionPermission'])
+
     def test_unresolved_business_criteria_stop_all_three_paths(self):
         for f in self.paths():
             with self.subTest(path=f.manifest['artifactProfile'], features=f.manifest['features']):

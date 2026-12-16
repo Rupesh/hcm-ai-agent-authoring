@@ -51,6 +51,8 @@ After INSTRUCTION_COMPLETE, aistudio owns workflow/application capability discov
 
 ## Build and evidence controls
 
+Default to [Code Assistant + AI Studio CLI](docs/build-route.md) for Fusion Workflow, AI Apps (Agentic Apps) and Fusion Claw across all releases. Interpret prompts and design in this chat. “AI Design” alone does not request the web UI. Use the managed bundled CLI for authorized operations. Never fall back automatically to browser authoring. Report unsupported steps. A proposal alone permits no draft creation or save.
+
 Before Studio discovery/artifact work, read the installed aistudio SKILL.md, prompt index and operation-specific references. Use its supported bundled CLI via the managed [AI Studio launcher](integrations/aistudio/run.py) from the case's Studio root. Do not substitute direct services, a global CLI, custom artifact generation or hand-edited artifact JSON. Initialize only under requested scope.
 
 Instruction approval, build-plan approval, remote saves, employee-data access, business writes, sends, runtime tests and publication are separate scopes. Default trials to local-only; explicitly defer connected automatic test transactions. Return BUILD_PLAN_READY_FOR_REVIEW before artifacts. Feature availability and a structural pass grant no execution authority. Follow installed publication restrictions; never bypass them.

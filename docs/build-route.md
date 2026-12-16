@@ -1,10 +1,31 @@
 # Code assistant and bundled CLI build route
 
-The intended route is business request, focused clarification supported by FSCR customer setup guidance, authorized Fusion configuration lookup/validation through FSCR, reviewed self-contained instruction, then aistudio technical discovery and detailed build-prompt preparation, build-prompt review, authorized artifact creation and tests. Findings feed back into clarification and the shared specification before review. The copyable prompt is the user-facing deliverable; the assistant operates the CLI.
+The intended route is business request, focused clarification supported by FSCR customer setup guidance, authorized Fusion configuration lookup/validation through FSCR, reviewed self-contained instruction, then aistudio technical discovery and detailed build-prompt preparation, build-prompt review, authorized artifact creation and tests. Findings feed back into clarification and the shared specification before review. The assistant operates the CLI and presents the design, verification results and open decisions in business language.
 
 The code assistant is the current Codex session. Prompt export is optional; the normal journey continues internally after the requested review/build confirmation without moving the user to another editor or terminal. Apply [the user experience contract](user-experience.md).
 
 Before INSTRUCTION_COMPLETE, offer [the optional configuration checkpoint](../authoring/fscr-configuration-checkpoint.md) and honor skip/guidance-only/scoped-check choices. For selected checks use [the FSCR context route](../integrations/fscr/context.md) for customer-specific configuration facts. FSCR establishes setup evidence; Studio discovery establishes actual build functions and artifact contracts. Neither substitutes for functional decisions or live access tests.
+
+## Default for every Fusion release
+
+**Code Assistant + AI Studio CLI** is the default and recommended route for creating, redesigning, inspecting, repairing and validating Fusion Workflows, AI Apps (Agentic Apps) and Fusion Claw. This is a standing project policy. [Oracle's 26D guidance](https://docs.oracle.com/en/cloud/saas/fusion-ai/26d/aiaas/overview-of-ai-studio-cli.html) explains the division of work. Later releases inherit this route without a version check. Verify supported commands, flags, schemas and capabilities against the installed package and target environment on each upgrade. Never assume future compatibility.
+
+| Requested outcome | Code assistant responsibility | Managed CLI responsibility |
+|---|---|---|
+| Fusion Workflow | Design the standalone flow, dependencies, terminal branches and tests | Inspect and maintain the local .wf file, wire nodes and validate |
+| AI App | Plan the experience, actions and stage contracts | Maintain the .app package and any required backing workflows, then validate their wiring |
+| Fusion Claw | Define goals, outcome boundaries, permissions and capability contracts | Maintain settings and linkage in .app and capability definitions in .wf using the installed Claw guidance |
+
+### How to handle a design request
+
+1. Interpret natural language, screenshots, requirements and prompts in the current chat. “AI Design”, “use this prompt” and “build a workflow” alone do not select a browser. The assistant produces the design and chooses the commands. No standalone prompt-submission command is required.
+2. Honor the authoring checkpoints and requested scope. For a design-only request, return the plan and evidence gaps without creating a draft, editing artifacts or submitting prompts to a service. Use only authorized read-only discovery. A user asking for a copyable prompt receives one.
+3. After the appropriate handoff, read the installed aistudio skill, prompt index and applicable workflow, app or Fusion Claw references. Run the bundled project CLI through the [managed launcher](../integrations/aistudio/run.py) from the selected private Studio root. Inspect existing local artifacts before making changes. Fetch server state only when requested. Known mechanical steps can use the same launcher directly.
+4. If an operation is unsupported or blocked, preserve the evidence, stop that operation and continue independent work. Report the missing capability. Never switch automatically to a browser, global CLI, direct service calls, manual artifact JSON edits or FSCR for technical discovery.
+5. Use a browser only for an explicit UI request or a necessary interactive step such as authentication. Resume the managed route afterwards. If opening a designer may create or save a draft, obtain that scope first. An explicit request for a native UI proposal does not authorize creating an artifact.
+6. After authorized local changes, validate and read back the result. Preserve separate approvals for live data, execution, writes, sends, remote save and publication. Neither a route recommendation nor a successful validation grants permission.
+
+Readiness and export results expose `authoringRoute` for supported cases. It describes the intended operator and artifact roles only. It does not execute tools, grant approval or change the approved instruction digest.
 
 ## Package and connection assumptions
 
