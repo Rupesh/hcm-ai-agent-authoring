@@ -37,7 +37,9 @@ Offer the [optional FSCR checkpoint](authoring/fscr-configuration-checkpoint.md)
 
 Preserve original wording, consequential answers/corrections, provenance and supersession. Ask small business-language rounds only when answers change behavior. Record stable REQ/DEC/AT IDs and versions in an isolated project workspace. Label facts, interpretations, proposals and unknowns; never manufacture scores, reviews, approvals, capability claims or test results. Keep customer data out of distributable source; use synthetic examples.
 
-At the end of requirements discussion, before final business-rule confirmation, always [offer the optional Spec Kit review](authoring/spec-kit-review.md) once per requirements version. Never invoke Spec Kit automatically.
+For new requirement discussions, silently check local registration once with the [managed provisioning procedure](integrations/spec-kit/README.md). This is an offline file check only. Do not delay intake on failure or run any Spec Kit command.
+
+Before final business-rule confirmation, always [offer the optional review](authoring/spec-kit-review.md) once per requirements version as **Spec-Driven Development (Spec Kit)**. Explain a concrete benefit for this case. Never invoke Spec Kit automatically. Only after current explicit consent, follow the local registration and review-start checks in that guide. Functional users never install or register tools.
 
 Before generating/finalizing an instruction, apply [business-rule confirmation](authoring/business-rule-confirmation.md): show the complete rules and proposals, resolve open business questions, obtain actual current-version confirmation and preserve the response in its snapshot-bound envelope. BUSINESS_RULES_CONFIRMED is separate from instruction approval. Changed sources/context invalidate confirmation; never rehash or rewrap an old reply to manufacture renewed approval.
 

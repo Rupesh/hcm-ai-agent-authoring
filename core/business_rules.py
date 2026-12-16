@@ -325,9 +325,24 @@ def assess(workspace, state, manifest, reader=None):
             'limit': 'Checks source/visible-review/response hashes and declared confirmation; not semantic completeness, authenticated identity or filesystem write prevention. Grants no instruction/build/operation approval.'}
 
 
+def reserve_review(workspace, version, texts, snapshot):
+    """Record one start per version without running a command or granting business authority."""
+    review = parse(texts['specKitReview'].encode('utf-8'))
+    key = sha(version.encode('utf-8'))
+    receipt = workspace / ('spec-kit-start-' + key + '.json')
+    snapshot.assert_current()
+    try:
+        with receipt.open('x', encoding='utf8') as out:
+            json.dump({'case': review['case'], 'requirementsVersion': version,
+                       'decisionDigest': sha(texts['specKitReview'].encode('utf-8'))}, out)
+    except FileExistsError as exc:
+        raise ValueError('Review already reserved for this version. Do not repeat it.') from exc
+    snapshot.assert_current()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation', choices=['prepare', 'check', 'review-choice'])
+    parser.add_argument('operation', choices=['prepare', 'check', 'review-choice', 'review-start'])
     parser.add_argument('--workspace', required=True, type=Path)
     parser.add_argument('--draft', type=Path)
     parser.add_argument('--record', default='business-rule-confirmation.json')
@@ -340,7 +355,7 @@ def main():
         state = parse(snapshot.read(workspace / 'state.json'))
         manifest_path = local(workspace, state['artifacts']['readiness'])
         manifest = parse(snapshot.read(manifest_path))
-        if args.operation == 'review-choice':
+        if args.operation in ('review-choice', 'review-start'):
             readiness.scope_module().check_case(workspace, manifest, snapshot)
             version = state['versions']['requirements']
             require(text(version) and version == manifest['versions']['requirements'], 'Set current requirements version')
@@ -350,7 +365,18 @@ def main():
             validate_spec_kit({'case': {k: state[k] for k in ('customerContext', 'useCase')},
                                'versions': {'requirements': version}}, texts, before_review=True)
             snapshot.assert_current()
-            print(json.dumps({'status': 'choice_recorded', 'invoked': False, 'grantsApproval': False}))
+            status = 'choice_recorded'
+            if args.operation == 'review-start':
+                # A fresh, explicit owner decision is required even after a successful health check.
+                import importlib.util
+                script = Path(__file__).resolve().parents[1] / 'integrations/spec-kit/bootstrap.py'
+                spec = importlib.util.spec_from_file_location('hcm_registration', script)
+                registration = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(registration)
+                require(registration.verify() == 'ready', 'Review unavailable. Offer standard authoring.')
+                reserve_review(workspace, version, texts, snapshot)
+                status = 'review_reserved'
+            print(json.dumps({'status': status, 'invoked': False, 'grantsApproval': False}))
             return 0
         if args.operation == 'prepare':
             readiness.scope_module().check_case(workspace, manifest, snapshot)

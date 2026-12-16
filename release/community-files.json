@@ -86,8 +86,32 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 582,
+  "expectedOfflineTests": 589,
   "files": [
+    {
+      "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
+      "target": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
+      "sha256": "5512257ff4589d657d8d594cbdd004f18143187a9f13d6453b6aa52f2a4b2fa1",
+      "component": "integrations"
+    },
+    {
+      "source": ".agents/skills/speckit-hcm-authoring-intake/agents/openai.yaml",
+      "target": ".agents/skills/speckit-hcm-authoring-intake/agents/openai.yaml",
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "component": "integrations"
+    },
+    {
+      "source": ".agents/skills/speckit-hcm-authoring-review/SKILL.md",
+      "target": ".agents/skills/speckit-hcm-authoring-review/SKILL.md",
+      "sha256": "8c7b8d83e372d42c0e273ea5a9c1ddb1a1e2106b977d668699aae374def5e7eb",
+      "component": "integrations"
+    },
+    {
+      "source": ".agents/skills/speckit-hcm-authoring-review/agents/openai.yaml",
+      "target": ".agents/skills/speckit-hcm-authoring-review/agents/openai.yaml",
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "component": "integrations"
+    },
     {
       "source": ".gitattributes",
       "target": ".gitattributes",
@@ -115,7 +139,7 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "b72ee4d02ec11e5b99a7a79d7bda2391a8eff35dc2d523ec5f8283cba9c1c4fd",
+      "sha256": "0c34b050b84cd24b86f50770e6e8319870e451632d57749b8e199eb74e1b02ca",
       "component": "entry"
     },
     {
@@ -145,7 +169,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "96bd61378e4ed0d5fc145aabf5cf495fd3c9ef1d4cce09838233c372f1bab158",
+      "sha256": "95314f3dbd7475fbf1e86c6c021e797cde19fca81ae4f156ef91ebdec9f3f532",
       "component": "entry"
     },
     {
@@ -169,7 +193,7 @@
     {
       "source": "THIRD_PARTY_NOTICES.md",
       "target": "THIRD_PARTY_NOTICES.md",
-      "sha256": "26779fda48abfd4059cbebae6fccb143055d8342e588e618dc5cf1e7f4505322",
+      "sha256": "2e9bda2099cf0665609b4eff5bbdd337b3c77bbda368f6345a3fcb1f76e09d62",
       "component": "entry"
     },
     {
@@ -211,7 +235,7 @@
     {
       "source": "authoring/guided-authoring.md",
       "target": "authoring/guided-authoring.md",
-      "sha256": "5855a592595ac88b1a63db53fef82b25a5d8605e68bccea80db4f587c4c62121",
+      "sha256": "d3c1d278b4daf184c283a93c2a1403ebfbcbfcffc1f31db79956ee03eb30baec",
       "component": "authoring"
     },
     {
@@ -241,7 +265,7 @@
     {
       "source": "authoring/spec-kit-review.md",
       "target": "authoring/spec-kit-review.md",
-      "sha256": "7ef364b7ec1b18e9a37c1ced2b0907de137d96d7b74b3f2138dcdda883dd6cad",
+      "sha256": "b0fb3594b676530aee1bdcfe6c502ea7ec32e6b8d1d630f68d994cfc9f3e8ff4",
       "component": "authoring"
     },
     {
@@ -319,7 +343,7 @@
     {
       "source": "core/business_rules.py",
       "target": "core/business_rules.py",
-      "sha256": "98cdcd8f3d5e7b6be7efb6e9bc16ee7d70d5057247c2fd950d417dd3c07113f5",
+      "sha256": "9afcf446ad83ec89ccb12ffcab7db588de9c568b7957f5d0ac5a4d54e6b0435a",
       "component": "core"
     },
     {
@@ -397,7 +421,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "dc78d22bb21c8c1488c7c02b21d109017bbd6da490474d9fe9eb1837c2c02b91",
+      "sha256": "c89a590384e4e8a16b79e3aafb98ddd203531672949860c65bd18499d7184251",
       "component": "docs"
     },
     {
@@ -577,7 +601,7 @@
     {
       "source": "evals/persona-and-scope-scenarios.md",
       "target": "evals/persona-and-scope-scenarios.md",
-      "sha256": "34e606896ee71b27402ba08d7f348cd16bb52d4bd4dbedf605e248293589c070",
+      "sha256": "871673837f9fabef171a9b23eb14f4f66f49e2763a4b3cbc10a444f2f645749b",
       "component": "evals"
     },
     {
@@ -793,7 +817,7 @@
     {
       "source": "integrations/README.md",
       "target": "integrations/README.md",
-      "sha256": "16e2d0ef2742d0cf2378c729431ebbf86f832ff24994385767aeb0e980b1c4af",
+      "sha256": "2573ad00f3a1d0de299fbbad0ee3007d6b39a57f2b049af05bfbb3e568cb003a",
       "component": "integrations"
     },
     {
@@ -895,25 +919,43 @@
     {
       "source": "integrations/spec-kit/README.md",
       "target": "integrations/spec-kit/README.md",
-      "sha256": "8656e8386601a0f37b4af9f597cfb27cb617262285fa361a06413a4f3696f16a",
+      "sha256": "d5676b510ec1b3995a0fcdff285e8c3ab78e282508d5f05ca877be3d3f7e4438",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/spec-kit/bootstrap.py",
+      "target": "integrations/spec-kit/bootstrap.py",
+      "sha256": "0dd54806bdba798c8418194b074d10fab6baeee472368cec44ad03112a6f8917",
       "component": "integrations"
     },
     {
       "source": "integrations/spec-kit/commands/intake.md",
       "target": "integrations/spec-kit/commands/intake.md",
-      "sha256": "d33d675ea86a253c97ef3111998f317d4224fb12cb07da312e2f85c68f56ef36",
+      "sha256": "c6ac2cb68434977abc9345c63f395246177431ba2f1aea8514d890b8d53d265b",
       "component": "integrations"
     },
     {
       "source": "integrations/spec-kit/commands/review.md",
       "target": "integrations/spec-kit/commands/review.md",
-      "sha256": "e144f616c593fb12beaba5f717ff5b6bb81eac743733a2991416160238edb23f",
+      "sha256": "a47c688ae7c32dfbb00034fe556d5279bd28a97177851fff1b00f746afe550cb",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/spec-kit/compatibility.json",
+      "target": "integrations/spec-kit/compatibility.json",
+      "sha256": "f135a5a0f50391686531a3aabc71650e7ea77e75438fa36819c30eaaf9bed890",
       "component": "integrations"
     },
     {
       "source": "integrations/spec-kit/extension.yml",
       "target": "integrations/spec-kit/extension.yml",
-      "sha256": "089def3c69a9b9893906af67d77d707a911abf04c307b75a83dfbf902e2c818d",
+      "sha256": "d498f66d359a9d85b968f79ba620ddeb3072a2b1f74a6108f1b6b9b068d57908",
+      "component": "integrations"
+    },
+    {
+      "source": "integrations/spec-kit/healthcheck.py",
+      "target": "integrations/spec-kit/healthcheck.py",
+      "sha256": "e2e9c1de4bdc2e4ff2aaa4485dd45f97308be8f38530580e2025cb84a62f2a2a",
       "component": "integrations"
     },
     {
@@ -1033,7 +1075,7 @@
     {
       "source": "release/audit.py",
       "target": "release/audit.py",
-      "sha256": "1eff4e0976a39e9ed1065fa7a685bfdc8fac50b264eaae61832c83c25b03011d",
+      "sha256": "83c38d918b9828a90d9d8e7cf4d8e54a727a46367683f5615de60328770ea20f",
       "component": "release"
     },
     {
@@ -1574,6 +1616,12 @@
       "source": "tests/test_spec_kit_review.py",
       "target": "tests/test_spec_kit_review.py",
       "sha256": "6018858759990447105d7eaaa34dabad5cde97fb28c742e2ca348379f68d1254",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_spec_kit_workspace.py",
+      "target": "tests/test_spec_kit_workspace.py",
+      "sha256": "4fbd79674e2351f94e64beea8ba262ec89e4ef780bc6a7f000ff07a7a9e13211",
       "component": "tests"
     },
     {

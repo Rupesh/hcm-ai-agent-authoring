@@ -9,7 +9,7 @@ The root MIT license covers framework-owned material. It does not license or red
 | [Oracle fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) | Separately installed aistudio skill and bundled CLI own technical build work | No upstream package, implementation, dependencies or credential store |
 | Oracle public documentation | Product reference; verify against installed release | Links only; no downloaded Oracle PDF or seeded workflow |
 | [Matt Pocock skills](https://github.com/mattpocock/skills) | Selected interviewing/documentation practices adapted in original project guidance | Retained [MIT notice](references/licenses/mattpocock-skills-MIT.txt) and [adaptation record](references/authoring-practices.md); no upstream plugin/runtime package |
-| Spec Kit / Specify CLI | Optional separately obtained command registration; see [the integration](integrations/spec-kit/README.md) | Framework-owned HCM extension only; no Specify CLI package or inherited registration evidence |
+| Spec Kit / Specify CLI | Bundled HCM prompt registrations and optional separately obtained CLI; see [the integration](integrations/spec-kit/README.md) | Framework-owned HCM extension only; no Specify CLI package or inherited registration evidence |
 | Harbor / Langfuse / other QA references | Optional development references, not runtime dependencies | No deployed service or vendored upstream package |
 
 Maintainers must complete the provenance/content review of the exact inventory before publication. Do not assume that a public link or an excluded dependency makes all local learning/reference material distributable.

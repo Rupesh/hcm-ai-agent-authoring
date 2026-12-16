@@ -2,7 +2,7 @@ schema_version: "1.0"
 extension:
   id: hcm-authoring
   name: HCM AI Agent authoring
-  version: "0.2.0"
+  version: "0.3.0"
   description: Start intake or review a selected draft on explicit request.
 requires:
   speckit_version: "==1.4.5"

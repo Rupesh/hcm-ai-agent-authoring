@@ -72,7 +72,7 @@ def relative(value):
     public_github = folded in {'.github/pull_request_template.md', '.github/issue_template/bug_report.yml',
                               'release/public/.github/pull_request_template.md', 'release/public/.github/issue_template/bug_report.yml',
                               '.github/workflows/offline.yml', 'release/public/.github/workflows/offline.yml'}
-    if any(not p or p.startswith('.') for p in value.split('/')) and not public_github and folded not in {
+    if value not in REGISTRATION_PATHS and any(not p or p.startswith('.') for p in value.split('/')) and not public_github and folded not in {
             '.gitignore', '.gitattributes', 'release/public/.gitignore', 'release/public/.gitattributes'}:
         raise ValueError('Hidden paths cannot enter the public inventory')
     return path
@@ -97,7 +97,7 @@ def allowed(value, source=False, reviewed_image=False):
     elif parts[0] == '.github' and value in {'.github/pull_request_template.md', '.github/issue_template/bug_report.yml',
                                           '.github/workflows/offline.yml'}:
         pass
-    elif parts[0] not in SAFE_ROOTS:
+    elif p.as_posix() not in REGISTRATION_PATHS and parts[0] not in SAFE_ROOTS:
         raise ValueError('Unreviewed source area')
     if logical.startswith(('docs/reviews/', 'docs/baselines/', 'docs/pilots/', 'evals/runs/')):
         raise ValueError('Internal history and evidence are excluded')
@@ -112,6 +112,12 @@ def allowed(value, source=False, reviewed_image=False):
                       'references/oracle-atlas-26d.md'} or value.startswith('references/licenses/')):
         raise ValueError('Raw/reference material is excluded; use a public authored replacement')
     return p
+
+
+# Only the two reviewed prompt registrations and their explicit-only policies.
+REGISTRATION_PATHS = frozenset(
+    f'.agents/skills/speckit-hcm-authoring-{name}/{leaf}'
+    for name in ('intake', 'review') for leaf in ('SKILL.md', 'agents/openai.yaml'))
 
 
 def contained_file(root, value):

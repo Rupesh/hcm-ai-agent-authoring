@@ -2,9 +2,23 @@
 
 Stage one packages an original, optional [Spec Kit extension](https://github.github.io/spec-kit/extensions/developing.html) for Codex. Use `$speckit-hcm-authoring-intake` to bring an explicitly selected requirement into the existing HCM router. A Spec Kit draft file is one supported source alongside ordinary requirement text and files. Spec Kit provides command packaging and registration. The HCM repo owns requirements, functional decisions, approvals and the AI Studio handoff.
 
-Stage 2 adds `$speckit-hcm-authoring-review` for an explicitly requested, advisory review after discussion. See [the offer and evidence process](../../authoring/spec-kit-review.md). Both commands are prompt-only. There are no hooks or automatic invocations. Refresh existing registrations to expose both commands.
+Stage 2 adds `$speckit-hcm-authoring-review` for an explicitly requested, advisory review after discussion. See [the offer and evidence process](../../authoring/spec-kit-review.md). Both commands are prompt-only. There are no hooks or automatic invocations. Existing standalone CLI projects can refresh both commands separately.
 
-## Windows setup and registration check
+## Stage 3 managed provisioning
+
+Open the trusted project root in Codex. Git and the offline package deliver two HCM prompt skills under `.agents/skills`, both with implicit invocation disabled. The same release carries the command sources, extension manifest and [compatibility pins](compatibility.json). The HCM extension is prompt-only. No Specify binary, network, package installation, login or global skill installation is required for these two commands. This does not install the full upstream development workflow. Use the existing framework Python runtime.
+
+At the first substantive requirement discussion in a workspace, silently run `python -B integrations/spec-kit/healthcheck.py` once. It checks only deployment files. Never run the CLI, load the review prompt into the conversation, or inspect cases during provisioning. For a missing registration in an authorized writable managed checkout run `python -B integrations/spec-kit/bootstrap.py --repair-missing` and recheck. This restores only missing pinned files. A read-only complete checkout needs no repair. A partial checkout without the helper, an incompatible release, concurrent installation, denied access or mismatched files must fall back to normal authoring. Explain the unavailable option briefly at the offer. Do not ask functional users to resolve it.
+
+### Operations and recovery
+
+The installer uses an exclusive directory lock and no-clobber hard links. A competing writer must recheck health after the first finishes. On failure the installer removes only its own unchanged new files. For a stale lock verify no process is active before administrator cleanup. Preserve conflicting files for investigation. Restore a trusted complete release or revert the checkout as a unit, then recheck. Do not mix registered commands across releases. Health verifies file integrity relative to a trusted checkout, not the identity of the checkout publisher.
+
+Use [the consent process](../../authoring/spec-kit-review.md) before every review. File availability cannot grant consent. A reservation prevents a second start for that case version, including after an interruption. Preserve the receipt and investigate incomplete runs instead of retrying silently. Ordinary decline and explanation require no review command.
+
+## Optional administrator compatibility test on Windows
+
+Only for administrators explicitly testing the upstream CLI, outside the functional workflow. Do not run this as a startup step. Use an isolated registration project. Do not expose the resulting general-purpose skills to functional users.
 
 Run from the HCM AI Agent authoring checkout with Python 3.11+ and the Codex CLI available. The commands use the pinned [Specify CLI 1.4.5](https://pypi.org/project/specify-cli/1.4.5/) in an isolated virtual environment. Package acquisition requires access to an approved package index or locally supplied wheels. Registration uses a disposable project under the ignored `tmp/` directory. Use a fresh directory name on subsequent runs.
 

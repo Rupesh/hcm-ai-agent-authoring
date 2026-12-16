@@ -4,9 +4,9 @@ This is the portable enterprise deployment and user guide. Consult the exact can
 
 ### Optional requirement review
 
-At the end of discussion the assistant offers a Spec Kit review and explains what it could catch in your case. Ask for an example, request the review, or continue without it. Declining carries no penalty. You choose which recommendations to apply. The assistant never invokes Spec Kit automatically. If it is unavailable, you can continue with the standard HCM review.
+At the end of discussion the assistant offers a Spec-Driven Development (Spec Kit) review and explains what it could catch in your case. Ask for an example, request the review, or continue without it. Declining carries no penalty. You choose which recommendations to apply. The assistant never invokes Spec Kit automatically. If it is unavailable, you can continue with the standard HCM review.
 
-Administrators can follow the [registration guide](../integrations/spec-kit/README.md). Coordinators use the [decision record](../authoring/spec-kit-review.md). No registration is required to decline.
+The two HCM commands arrive with the workspace. Functional users need no installation, registration or command entry. If the review is unavailable, the assistant offers to continue normally. Administrators handle [provisioning and recovery](../integrations/spec-kit/README.md). Coordinators keep the [decision record](../authoring/spec-kit-review.md).
 
 ### Switching projects in Codex
 

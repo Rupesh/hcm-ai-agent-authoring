@@ -42,7 +42,7 @@ Completion: consequential answers survive a new chat, including exact limits, ex
 
 ## 4. Synthesize and review
 
-After clarification and before confirming the final rules, apply the [Spec Kit offer and decision process](spec-kit-review.md). Never launch Spec Kit automatically.
+After clarification and before confirming the final rules, apply the [Spec-Driven Development (Spec Kit) offer and decision process](spec-kit-review.md). Never launch Spec Kit automatically.
 
 For future workflows, apply [efficient prompt guidance](prompt-efficiency.md) and [the review record](../templates/workflow-prompt-review.md). Resolve the closed business intent set, variants/compound meaning, required inputs, record scope and output/failure behavior during authoring. Delegate capability coverage, supported names and a justified node/call budget to aistudio. Review concise findings before finalizing the instruction, and map them to the existing seven checks; do not add a technical questionnaire or require implemented schemas to complete business intake.
 

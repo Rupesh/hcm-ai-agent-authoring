@@ -1,0 +1,9 @@
+{
+  "extension": "0.3.0",
+  "specify": "1.4.5",
+  "sha256": {
+    "commands/intake.md": "c6ac2cb68434977abc9345c63f395246177431ba2f1aea8514d890b8d53d265b",
+    "commands/review.md": "a47c688ae7c32dfbb00034fe556d5279bd28a97177851fff1b00f746afe550cb",
+    "extension.yml": "d498f66d359a9d85b968f79ba620ddeb3072a2b1f74a6108f1b6b9b068d57908"
+  }
+}
