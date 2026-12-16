@@ -116,6 +116,19 @@ class ManagedControlTests(unittest.TestCase):
     def test_atlas_connected_mode_does_not_grant_execution_permission(self):
         self.fixture.state["modes"]["artifacts"] = "connected_build_test"
         self.fixture.save()
+        self.assertFalse(self.check(["do-sync-app-tests"])["ok"])
+        gate = controls.load_module("readiness")
+        proof, _, _ = gate.prompt_assurance(self.case)
+        folder = self.case / "handoff"
+        (self.studio / "app.json").write_text('{"synthetic":true}')
+        (folder / "implementation-inputs.json").write_text('["studio/app.json"]')
+        (folder / "verified-design.md").write_text("Synthetic test only")
+        record = gate.implementation_check(self.case, proof, scaffold=True)
+        record.update(author="Fixture author", reviewer="Fixture reviewer", reviewDate="2026-12-17")
+        record["assessment"]["inputCoverage"] = "FULL_INPUT"
+        for row in record["assessment"]["checks"].values():
+            row.update(status="CLEAR", location="Fixture", basis="Synthetic evidence")
+        (folder / "implementation-review.json").write_text(json.dumps(record))
         result = self.check(["do-sync-app-tests"])
         self.assertTrue(result["ok"])
         self.assertFalse(result["grantsExecutionPermission"])
