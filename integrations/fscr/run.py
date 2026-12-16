@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def invoke(registry, script_name, arguments):
+    runpy.run_path(str(ROOT / "core" / "turn_guard.py"))["verify_entry"]()
     config = json.loads(Path(registry).read_text(encoding='utf-8-sig'))
     selected = config['packages']['fscr']
     if selected.get('readOnly') is not True:

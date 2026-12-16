@@ -156,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="Use -- followed by the supported AI Studio command")
     args = parser.parse_args(argv)
+    import runpy
+    runpy.run_path(str(FRAMEWORK_ROOT / "core" / "turn_guard.py"))["verify_entry"]()
     config = json.loads(args.registry.read_text(encoding="utf-8"))
     studio = config["packages"]["aistudio"]
     workspace = args.workspace or Path(studio["workspace"])

@@ -248,6 +248,16 @@ Inspect the [native journal](../integrations/native-outcomes.md) and [bounded in
 
 Compare the proposed checkout against the last approved source and every later accepted change. Inspect substitutions in the release file list, missing references and changed defaults. Preserve portable user guidance without including customer workspaces, installation records, private reviews or examples derived from live data. Test the exact selected files in a fresh directory. Verify startup, optional consent, handoff, offline gates and the three authoring paths. Keep source publication, release assets and operational approval separate.
 
+## Repository-native defaults
+
+Extract the named ZIP and start a new Codex conversation in the extracted `hcm-ai-agent-authoring` folder itself. The root AGENTS.md supplies the embedded SOUL.md and the turn-by-turn rules. No initialization prompt, hook, trust change, gateway, registration or shell command is required for these instructions. A chat opened in an unrelated parent directory may never load the child file. Starting in the package root avoids relying on parent setup. Old chats may still hold earlier guidance.
+
+On every turn classify the user's request in context before any reply, progress update or tool. Recheck authorization, purpose, stage and data scope for each operation. Follow the [mandatory procedures](../authoring/execution-contract.md) before substantive authoring. The assistant handles case state and internal checks. The host controls instruction discovery and execution. Written instructions cannot intercept all native messages or hosted searches.
+
+The package checks the pinned guide, startup instructions and mandatory procedures before FSCR script selection, AI Studio registry access, Spec Kit review reservation and export. These checks protect release integrity. They neither infer user intent from commands nor grant permission. Retain the ordinary confirmation and access checks. On an integrity failure stop the affected operation, verify a clean extraction against the published checksums and resume in a new session. Restore any private cases separately. Do not edit expected hashes to force a match. For rollback use the previous verified release in a separate directory.
+
+The following host integrations remain for compatibility with earlier deployments. They are optional and outside the standard ZIP experience. The standard acceptance run uses none of them.
+
 ## Enterprise deployment for per-message scope checks
 
 The ZIP alone provides written guidance. Automated interception requires administrator deployment. Keep project trust unchanged. Functional users open the provisioned HCM workspace normally. A personal installation without managed controls does not provide the same guarantees.

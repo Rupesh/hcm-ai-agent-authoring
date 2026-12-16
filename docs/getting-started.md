@@ -8,7 +8,9 @@ For business clarification, rule confirmation and instruction drafting, start wi
 
 ## 2. Arrange separate sibling checkouts
 
-Select v1.2.0 in [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases). Download hcm-ai-agent-authoring-v1.2.0.zip and SHA256SUMS, then [verify and extract](releases.md#verify-and-install) to a fresh directory. Obtain the two Oracle siblings separately. Follow [upgrade and rollback](releases.md#upgrade-and-rollback) for existing installations.
+For a first conversation, open the extracted project root directly. No parent setup or guardrail installation is needed. See [repository-native defaults](configuration-user-manual.md#repository-native-defaults).
+
+Select v1.3.0 in [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases). Download hcm-ai-agent-authoring-v1.3.0.zip and SHA256SUMS, then [verify and extract](releases.md#verify-and-install) to a fresh directory. Obtain the two Oracle siblings separately. Follow [upgrade and rollback](releases.md#upgrade-and-rollback) for existing installations.
 
 From a new, administrator-chosen parent directory, obtain the authorized sources separately. The following are installation examples, not commands for modifying an existing reference checkout:
 

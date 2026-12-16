@@ -1,8 +1,8 @@
 # Validation evidence and remaining acceptance
 
-## Version 1.2.0
+## Version 1.3.0
 
-Use the [release page](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) for the tagged commit, its offline CI results and asset checksums. The selected inventory expects 620 tests. Verify the named ZIP before extraction. Run the release checks on the extracted files in a fresh workspace. No Oracle credentials are needed for offline tests.
+Use the [release page](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) for the tagged commit, its offline CI results and asset checksums. The selected inventory expects 624 tests. Verify the named ZIP before extraction. Run the release checks on the extracted files in a fresh workspace. No Oracle credentials are needed for offline tests.
 
 ## Exact v1.0.0 evidence
 

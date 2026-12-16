@@ -794,6 +794,8 @@ def guide_digest(root):
 
 
 def export(workspace, output, *, package=False, workflow_name=None):
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parent / "turn_guard.py"))["verify_entry"]()
     workspace = Path(workspace).resolve()
     snapshot = Snapshot(workspace)
     result = assess(workspace, "instruction_handoff", _snapshot=snapshot)

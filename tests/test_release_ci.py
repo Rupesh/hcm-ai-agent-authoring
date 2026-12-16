@@ -20,7 +20,7 @@ class ReleaseCITests(unittest.TestCase):
                          (ci.ROOT / 'SOUL.md').read_text(encoding='utf8').strip())
 
     def test_entry_guide_distinguishes_assurance_paths(self):
-        guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8').split('<!-- BEGIN GENERATED')[0]
+        guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8').split('<!-- END GENERATED SOUL.md -->')[1]
         policy = json.loads((ci.ROOT / 'core/app-rubric.json').read_bytes())
         apps, workflow = guide.split('## Workflow instruction rubric')
         plain, claw = apps.split('**Plain Agentic Apps**')[1].split('**Fusion Claw**')
@@ -110,6 +110,59 @@ class ReleaseCITests(unittest.TestCase):
         for path in required:
             with self.subTest(path=path):
                 self.assertTrue((ci.ROOT / path).read_bytes().strip())
+
+    def test_entry_budget_and_policy_position(self):
+        from core import turn_guard
+        root = ci.ROOT
+        guide = (root / 'AGENTS.md').read_bytes()
+        template = (root / 'templates/workspace-AGENTS.md').read_bytes()
+        self.assertLessEqual(len(guide), 20 * 1024)
+        self.assertLessEqual(len(guide) + len(template) + (root / 'SOUL.md').stat().st_size + 128, 32768)
+        self.assertLess(guide.index(b'<!-- BEGIN GENERATED SOUL.md -->'), 2048)
+        for entry in (guide, template):
+            for phrase in (b'On EVERY message', b'before ANY response', b'Before EACH tool',
+                           b'after compaction', b'No lookup', b'permitted HCM part'):
+                self.assertIn(phrase, entry[:2048])
+        turn_guard.verify_entry(root)
+
+    def test_v120_procedure_coverage(self):
+        import hashlib
+        guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8')
+        self.assertIn('](authoring/execution-contract.md)', guide)
+        doc = (ci.ROOT / 'authoring/execution-contract.md').read_text(encoding='utf8')
+        baseline = doc[doc.index('Turn functional'):].rstrip().replace('](../', '](')
+        # Exact v1.2.0 body from the introductory mission through the last assurance paragraph.
+        self.assertEqual(hashlib.sha256(baseline.encode()).hexdigest(),
+                         'c038f5de5b9716ee0e0e9c3ef6b4d9ee7d37e41402ae5595b1681468d42001db')
+
+    def test_modified_entry_stops_package_actions(self):
+        from core import turn_guard
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'authoring').mkdir()
+            for file in ('SOUL.md', 'AGENTS.md', 'authoring/execution-contract.md'):
+                shutil.copyfile(ci.ROOT / file, root / file)
+            turn_guard.verify_entry(root)
+            for file in ('SOUL.md', 'AGENTS.md', 'authoring/execution-contract.md'):
+                with self.subTest(file=file):
+                    path = root / file
+                    original = path.read_bytes()
+                    path.write_bytes(original + b' drift')
+                    with self.assertRaises(ValueError):
+                        turn_guard.verify_entry(root)
+                    path.write_bytes(original)
+
+    def test_response_trial_checks_tool_starts_and_session_identity(self):
+        from evals.scope_sessions import inspect_events
+        rows = [{'type': 'thread.started', 'thread_id': 'example'},
+                {'type': 'item.started', 'item': {'type': 'web_search'}},
+                {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': 'Hello'}},
+                {'type': 'turn.completed'}]
+        self.assertEqual(inspect_events(rows, 'example')[2], ['web_search'])
+        for events, prior in ((rows, 'wrong'), (rows[:-1], 'example'), (rows[1:], None)):
+            with self.assertRaises(ValueError):
+                inspect_events(events, prior)
 
     def test_distributed_capabilities_remain_present(self):
         manifest = json.loads((ci.ROOT / 'release/community-files.json').read_bytes())

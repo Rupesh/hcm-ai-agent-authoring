@@ -42,6 +42,18 @@ def guide(root):
     return text
 
 
+def verify_entry(root=ROOT):
+    """Check release inputs before side effects. This grants no task authorization."""
+    guide(root)
+    expected = {
+        'AGENTS.md': 'f21354a24480c6bdc21b29e17de479e05424bbd40f4b2f7206ae2db32d6441b0',
+        'authoring/execution-contract.md': '11814f551b79fedd2ee4091f35a4c1e195a298221ec16b72461fb2e582735e38',
+    }
+    for path, digest in expected.items():
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            raise ValueError(STALE)
+
+
 def reject(event, reason):
     if event == 'PreToolUse':
         return {'hookSpecificOutput': {'hookEventName': event,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-16
+
+- Put the per-message check and full SOUL.md v1.3 first in the startup guide. Preserve the detailed procedures in a mandatory companion.
+- Verify instruction integrity before package launchers, review reservation and handoff export. No machine policy or separate service is needed.
+- Add release checks for size, placement, procedure preservation, stale files and tool traces, with a separate synthetic conversation evaluation.
+- Keep prior host integration options available for existing installations. The package cannot guarantee interception in arbitrary host sessions.
+
 ## 1.2.0 — 2026-12-16
 
 - Apply scope guidance on every message, including returns, mixed requests and casual follow-ups. Preserve SOUL.md v1.3.

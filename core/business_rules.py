@@ -349,6 +349,8 @@ def assess(workspace, state, manifest, reader=None):
 
 def reserve_review(workspace, version, texts, snapshot):
     """Record one start per version without running a command or granting business authority."""
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parent / "turn_guard.py"))["verify_entry"]()
     review = parse(texts['specKitReview'].encode('utf-8'))
     key = sha(version.encode('utf-8'))
     receipt = workspace / ('spec-kit-start-' + key + '.json')
