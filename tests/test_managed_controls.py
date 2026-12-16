@@ -128,6 +128,8 @@ class ManagedControlTests(unittest.TestCase):
         record["assessment"]["inputCoverage"] = "FULL_INPUT"
         for row in record["assessment"]["checks"].values():
             row.update(status="CLEAR", location="Fixture", basis="Synthetic evidence")
+        from test_business_rules import synthetic_execution
+        synthetic_execution(record["assessment"])
         (folder / "implementation-review.json").write_text(json.dumps(record))
         result = self.check(["do-sync-app-tests"])
         self.assertTrue(result["ok"])

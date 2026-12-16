@@ -841,11 +841,11 @@ def reviewer_module():
     return module
 
 
-def implementation_check(workspace, proof, *, scaffold=False, target=None):
+def implementation_check(workspace, proof, *, scaffold=False, target=None, runtime=False):
     workspace = Path(workspace).resolve()
     snapshot = Snapshot(workspace)
     result = reviewer_module().implementation(workspace, proof, snapshot.read, local_file,
-                                              scaffold=scaffold, target=target)
+                                              scaffold=scaffold, target=target, runtime=runtime)
     snapshot.assert_current()
     return result
 
@@ -921,7 +921,7 @@ def prompt_check(workspace, snapshot, *, template=False, confirmed=False, workfl
                 'Missing explicit behavior for ' + key)
     if workflow_name is not None:
         require(workflow_name in prompt, 'Include the workflow name in the reviewed prompt')
-    require(isinstance(review.get('assessment'), dict), 'Independent R01 through R20 review required')
+    require(isinstance(review.get('assessment'), dict), 'Independent R01 through R26 review required')
     findings = policy.enforce(review['assessment'], assessment, prompt)
     result = dict(policy=PROMPT_POLICY, reviewer=reviewer, dimensions=len(rows),
                   path=route['path'], assessment=findings,
@@ -1026,7 +1026,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["check", "export", "generate", "package", "route",
                                               "prompt-template", "prompt-review", "prompt-confirmed",
-                                              "implementation-template", "implementation-review", "prompt-correct"])
+                                              "implementation-template", "implementation-review",
+                                              "implementation-traces", "prompt-correct"])
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--purpose", choices=list(PURPOSES), default="instruction_handoff")
     parser.add_argument("--output", type=Path)
@@ -1057,7 +1058,8 @@ def main():
         if args.operation.startswith("implementation-"):
             proof, _, _ = prompt_assurance(args.workspace)
             print(json.dumps(implementation_check(args.workspace, proof,
-                  scaffold=args.operation == "implementation-template"), indent=2))
+                  scaffold=args.operation == "implementation-template",
+                  runtime=args.operation == "implementation-traces"), indent=2))
             return 0
         if args.operation.startswith("prompt-"):
             proof, _, _ = prompt_assurance(args.workspace, args.operation[7:])
