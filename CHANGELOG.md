@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-16
+
+- Present review, skip and explanation choices together. Asking for an explanation leaves Spec Kit consent pending.
+- Carry a supplied workflow name into the builder package and receipt without modifying the approved instruction. Older unnamed exports remain supported.
+
 ## 1.1.0 — 2026-12-16
 
 - Apply HCM scope before the first reply, synchronize project and workspace guides and detect stale guide content during handoff.

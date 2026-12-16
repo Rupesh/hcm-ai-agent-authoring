@@ -4,7 +4,7 @@
 
 Once clarification and any selected setup checks are complete, before presenting final business rules, check the case and requirements version. Always offer once, even if the extension is unavailable. Reuse the recorded choice on resume. Never launch Spec Kit automatically. Keep the mandatory HCM review and all approval, privacy and scope controls.
 
-Use the name **Spec-Driven Development (Spec Kit)** in the offer. Explain that the review compares what the user asked for with the written rules and examples before anything is built. Ask in the user's language. Give one concrete benefit using their actual scenario. For example:
+Use the name **Spec-Driven Development (Spec Kit)** in the offer. Explain that the review compares what the user asked for with the written rules and examples before anything is built. Ask in the user's language. Give one concrete benefit using their actual scenario. Always show all three choices below, including the option to explain the benefits. For example:
 
 > Would you like an optional **Spec-Driven Development (Spec Kit)** review before we finalize these requirements? For your leave workflow, it could check whether the rules cover leave already in progress and whether a secondary assignment could include the wrong person. You decide which suggestions to accept.
 >

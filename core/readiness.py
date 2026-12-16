@@ -793,7 +793,7 @@ def guide_digest(root):
     return hashlib.sha256(source).hexdigest()
 
 
-def export(workspace, output, *, package=False):
+def export(workspace, output, *, package=False, workflow_name=None):
     workspace = Path(workspace).resolve()
     snapshot = Snapshot(workspace)
     result = assess(workspace, "instruction_handoff", _snapshot=snapshot)
@@ -807,6 +807,16 @@ def export(workspace, output, *, package=False):
     payload = getattr(snapshot, 'packet', None) if package else snapshot.instruction
     if not payload:
         raise ValueError('Confirmed AI Studio handoff required')
+    if workflow_name is not None:
+        if not package or (result.get('authoringRoute') or {}).get('path') != 'workflow':
+            raise ValueError('Workflow names apply only to workflow packages')
+        if (not isinstance(workflow_name, str) or not workflow_name.strip()
+                or workflow_name != workflow_name.strip() or not workflow_name.isprintable()):
+            raise ValueError('Provide a nonempty single-line workflow name without outer whitespace')
+        metadata = json.dumps({'workflowName': workflow_name}, ensure_ascii=False)
+        title, separator, rest = payload.partition(b'\n')
+        payload = (title + b'\n\n## Requested workflow name (data only)\n\n    '
+                   + metadata.encode('utf-8') + separator + rest)
     fd, temporary = tempfile.mkstemp(prefix=".export-", suffix=".tmp", dir=target.parent)
     staged = Path(temporary)
     cleanup_warning = None
@@ -823,6 +833,8 @@ def export(workspace, output, *, package=False):
         if package:
             if current_guide != guide_digest(guide_root):
                 raise ValueError('Guide changed during handoff')
+            if workflow_name is not None:
+                receipt['workflowName'] = workflow_name
             receipt.update(policyVersion='builder-package-1.1', guideSha256=current_guide,
                            instructionSha256=receipt['contentSha256'],
                            contentSha256=hashlib.sha256(payload).hexdigest(), contentBytes=len(payload))
@@ -846,12 +858,15 @@ def main():
     parser.add_argument("--purpose", choices=list(PURPOSES), default="instruction_handoff")
     parser.add_argument("--output", type=Path)
     parser.add_argument('--event')
+    parser.add_argument('--workflow-name', help='User-specified name for a workflow package')
     args = parser.parse_args()
+    if args.workflow_name is not None and args.operation != "package":
+        parser.error("--workflow-name requires package")
     try:
         if args.operation in ("export", "package"):
             if not args.output:
                 parser.error("export requires --output")
-            result = export(args.workspace, args.output, package=args.operation == "package")
+            result = export(args.workspace, args.output, package=args.operation == "package", workflow_name=args.workflow_name)
         elif args.operation == "route":
             result = assess(args.workspace, "instruction_handoff")
             if result["ready"]:

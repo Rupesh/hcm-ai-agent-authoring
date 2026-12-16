@@ -38,7 +38,14 @@ class BusinessRuleTests(unittest.TestCase):
     def test_builder_packet_carries_constraints_without_rewriting_approval(self):
         output = self.root / 'handoff' / 'builder-v11.md'
         original = (self.root / 'instruction.md').read_bytes()
-        result = gate.export(self.root, output, package=True)
+        for invalid in ('', '  ', 'First\nSecond', ' trailing '):
+            with self.assertRaises(ValueError):
+                gate.export(self.root, output, package=True, workflow_name=invalid)
+        with self.assertRaises(ValueError):
+            gate.export(self.root, output, workflow_name='Team Leave')
+        result = gate.export(self.root, output, package=True, workflow_name='Team Leave')
+        self.assertEqual(result['receipt']['workflowName'], 'Team Leave')
+        self.assertIn(b'{"workflowName": "Team Leave"}', output.read_bytes())
         self.assertTrue(result['ready'], result['issues'])
         packet = output.read_bytes()
         self.assertIn(original, packet)

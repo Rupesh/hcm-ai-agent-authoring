@@ -139,13 +139,13 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "d8089e1dd7e4427db7e558bd44917f517a0ce1aac7cb93ad59bc354efadf5350",
+      "sha256": "68681facc63d302348d61a039065d173d6e3922e94a682d70a19a3c39529abcf",
       "component": "entry"
     },
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "5a01ca21516b8039a028573561845e8fd58e9f0829fa4f2699d6456caca6c369",
+      "sha256": "4813f351fae8bf03c24c0424054e7652853c59a88688e3e5a481397e633c590f",
       "component": "entry"
     },
     {
@@ -169,7 +169,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "bf15e7f880401f3026fade65275175591c9371153255d3aae2cec3c41183511f",
+      "sha256": "afe0c9623889ca06df402d66c8710191fc6988ef72257823cc8d0ed95309446c",
       "component": "entry"
     },
     {
@@ -271,7 +271,7 @@
     {
       "source": "authoring/spec-kit-review.md",
       "target": "authoring/spec-kit-review.md",
-      "sha256": "b0fb3594b676530aee1bdcfe6c502ea7ec32e6b8d1d630f68d994cfc9f3e8ff4",
+      "sha256": "1040f058ed35dca27839245375d50014059ee85c52febf6cbf303857448363f8",
       "component": "authoring"
     },
     {
@@ -385,7 +385,7 @@
     {
       "source": "core/readiness.py",
       "target": "core/readiness.py",
-      "sha256": "0208fe448e71fb4db0971794211a91fb85ebd90beb3eb89e7293421a5c2bedb7",
+      "sha256": "4dcc0aaeb7bc1864c87ba210631a2c0b5db7db0813ff04f4c8455c286b6e39d5",
       "component": "core"
     },
     {
@@ -427,7 +427,7 @@
     {
       "source": "docs/build-route.md",
       "target": "docs/build-route.md",
-      "sha256": "fd15dcfc1664478088b18aa39338a8b2a520a605b31408b6a4986e3ddf8cd6de",
+      "sha256": "f2b9ba857987ae129942655d8370e7a4474bb7717655d67d3f905421f6d44265",
       "component": "docs"
     },
     {
@@ -1519,7 +1519,7 @@
     {
       "source": "tests/test_business_rules.py",
       "target": "tests/test_business_rules.py",
-      "sha256": "09d1e7c6409fcdf9501242d9963f08805a9c4e97baa86e4cd94135e9de7fcadb",
+      "sha256": "c05c8a2b98e3336a9e25468a6da5832ef5cc8a5db98267e9e996aa7b188f7154",
       "component": "tests"
     },
     {
@@ -1639,7 +1639,7 @@
     {
       "source": "tests/test_spec_kit_workspace.py",
       "target": "tests/test_spec_kit_workspace.py",
-      "sha256": "4fbd79674e2351f94e64beea8ba262ec89e4ef780bc6a7f000ff07a7a9e13211",
+      "sha256": "d60202778a1cebe63e9ce55305f1a96fa075b97836194cd6a696f50a154e8b03",
       "component": "tests"
     },
     {
@@ -1663,7 +1663,7 @@
     {
       "source": "docs/getting-started.md",
       "target": "docs/getting-started.md",
-      "sha256": "5391af2dc6bc64c06749b447528c89fa0f0e530b5f251f58eabcf76099edf786",
+      "sha256": "d777ed969bbedf54802944e616013221f11975503a0fe0b6293c06c71514cb95",
       "component": "docs"
     },
     {
@@ -1771,7 +1771,7 @@
     {
       "source": "release/version.json",
       "target": "release/version.json",
-      "sha256": "b070c183528413044caad8256e45117466716b82a14c0b8fc672b29dcef62da0",
+      "sha256": "97605557d36587945ff98b9c3eba32c5729433cb9e688d367dac15112e790854",
       "component": "release"
     },
     {
@@ -1789,7 +1789,7 @@
     {
       "source": "docs/releases.md",
       "target": "docs/releases.md",
-      "sha256": "7a0f646f6f0ee1efc548c3c5cb598ba4f0b5cee82ff5085942783214218dff2b",
+      "sha256": "cae0a4399fbd6d9e35f8dd260a76d9b684fd3da5daf116aa9f42cd3081ff033b",
       "component": "docs"
     },
     {

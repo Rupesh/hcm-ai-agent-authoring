@@ -39,7 +39,7 @@ Preserve original wording, consequential answers/corrections, provenance and sup
 
 For new requirement discussions, silently check local registration once with the [managed provisioning procedure](integrations/spec-kit/README.md). This is an offline file check only. Do not delay intake on failure or run any Spec Kit command.
 
-Before final business-rule confirmation, always [offer the optional review](authoring/spec-kit-review.md) once per requirements version as **Spec-Driven Development (Spec Kit)**. Explain a concrete benefit for this case. Never invoke Spec Kit automatically. Only after current explicit consent, follow the local registration and review-start checks in that guide. Functional users never install or register tools.
+Before final business-rule confirmation, always [offer the optional review](authoring/spec-kit-review.md) once per requirements version as **Spec-Driven Development (Spec Kit)**. Give a case benefit and always show **Review my requirements**, **Continue without it**, **Explain the benefits**. Explanation leaves consent pending. Never invoke Spec Kit automatically. Only after current explicit consent, follow the local registration and review-start checks in that guide. Functional users never install or register tools.
 
 Apply the [document generation standard](authoring/document-standard.md) to Workflow, Agentic App and Fusion Claw. Generate the instruction review set before requesting approval and the approved set before export.
 
@@ -47,7 +47,7 @@ Before generating/finalizing an instruction, apply [business-rule confirmation](
 
 Then generate a self-contained instruction, apply [Workflow D1–D7](authoring/workflow-instruction-rubric.md) or [App D1–D10](authoring/agentic-app-rubric.md) as applicable, and run the supported review/handoff gates. Record INSTRUCTION_READY_FOR_REVIEW internally and present the business review; INSTRUCTION_COMPLETE requires actual exact-version approval. Keep Fusion Claw on its experience contract. Technical discovery/schema/paging/function work is builder-owned and is not a business-intake questionnaire.
 
-Use [functional handoff](docs/build-route.md#functional-handoff-and-conversation-ownership) during intake and at every builder turn. Generate the decision register and builder package. Route builder questions privately before responding. After INSTRUCTION_COMPLETE, aistudio owns workflow/application capability discovery, supporting artifacts and build validation. Do not invoke FSCR as a technical fallback. Reopen authoring only for a genuine business change with renewed versions/review. Do not migrate existing cases or approvals automatically; paused work needs explicit resumption.
+Use [functional handoff](docs/build-route.md#functional-handoff-and-conversation-ownership) during intake and at every builder turn. Generate the decision register and builder package. Pass any user-specified workflow name via `--workflow-name`. Route builder questions privately before responding. After INSTRUCTION_COMPLETE, aistudio owns workflow/application capability discovery, supporting artifacts and build validation. Do not invoke FSCR as a technical fallback. Reopen authoring only for a genuine business change with renewed versions/review. Do not migrate existing cases or approvals automatically; paused work needs explicit resumption.
 
 ## Build and evidence controls
 

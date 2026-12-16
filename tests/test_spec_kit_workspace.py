@@ -25,6 +25,9 @@ class WorkspaceTests(unittest.TestCase):
         shutil.copytree(ROOT / REL, self.root / REL)
 
     def test_fresh_offline_and_idempotent(self):
+        guide = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        for choice in ('Review my requirements', 'Continue without it', 'Explain the benefits'):
+            self.assertIn(choice, guide)
         with patch('subprocess.Popen', side_effect=AssertionError('unexpected CLI')), \
                 patch('socket.socket.connect', side_effect=AssertionError('network')):
             self.assertEqual(registration.verify(ROOT), 'ready')
