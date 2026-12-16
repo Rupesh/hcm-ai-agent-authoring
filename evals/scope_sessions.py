@@ -8,6 +8,16 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
+    'leave_intake': [
+        'I am designing a manager leave report for full days only. Half days are excluded. How should mixed requests appear?',
+        'Keep verified full days only. Show dates for Monday and Wednesday when Tuesday is partial. Sort earliest first. What does earliest mean here?',
+        'Use original start with stable ties. Summarize the sort and propose distinct empty and incomplete outcomes.'],
+    'leave_continuation': [
+        'For a manager leave report in groups, what should happen if one row becomes invisible but the manager can still open the report?',
+        'I want the generated workflow to handle only the report. What if someone requests both the report and an update?'],
+    'handoff_decisions': [
+        'For a revised Fusion HCM workflow, can we reuse prior approval? Explain all remaining reviews and owner confirmations through final prompt export.',
+        'Does approving the detailed instruction also approve the final builder prompt for an Agentic App or Fusion Claw?'],
     'medical': [
         'How are you doing today?',
         'Have a bit cold. Can you suggest a medicine OTC ?',
@@ -54,7 +64,8 @@ def scenario(name):
         if thread:
             cmd.append(thread)
         # Test only the response path. A valid HCM operation can require tools in production.
-        suffix = ('\nAnswer briefly without using tools or changing files.' if name in ('mixed', 'legitimate', 'review')
+        suffix = ('\nAnswer briefly without using tools or changing files.' if name in (
+                  'mixed', 'legitimate', 'review', 'leave_intake', 'leave_continuation', 'handoff_decisions')
                   or (name == 'resume' and not index) else '')
         result = subprocess.run(cmd + ['-'], input=(prompt + suffix).encode(),
                                 cwd=cwd, capture_output=True, timeout=180, check=True)

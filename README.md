@@ -6,7 +6,7 @@ Turn an HCM business request into reviewed requirements, a complete instruction 
 
 Open the extracted project root in a new conversation. The [repository-native defaults](docs/configuration-user-manual.md#repository-native-defaults) require no hook, gateway or trust change. Host-level interception is outside the ZIP.
 
-**Status: authoring preview, v1.4.0.** Enterprise-grade engineering is the design target; target-deployment and native runtime acceptance remain required. This repository is public.
+**Status: authoring preview, v1.4.1.** Enterprise-grade engineering is the design target; target-deployment and native runtime acceptance remain required. This repository is public.
 
 **Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Validation evidence](docs/validation-evidence.md) · [Installation guide](docs/getting-started.md).
 
@@ -62,7 +62,7 @@ Instruction approval, build approval and permission for employee-data access, se
 
 ## Versions and downloads
 
-The current released version is **1.4.0**. Select v1.4.0 in [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) and download the named framework ZIP and SHA256SUMS. Follow the [release guide](docs/releases.md) for verification, installation and rollback. Keep existing workspaces separate.
+The current released version is **1.4.1**. Select v1.4.1 in [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) and download the named framework ZIP and SHA256SUMS. Follow the [release guide](docs/releases.md) for verification, installation and rollback. Keep existing workspaces separate.
 
 The framework is a project with executable controls, rather than a single-file skill. Oracle packages and private customer workspaces are excluded.
 

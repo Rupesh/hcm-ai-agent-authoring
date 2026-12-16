@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1 — 2026-12-17
+
+- Preserve confirmed business decisions and flag missing choices when summarizing or resuming work.
+- Clarify mixed-duration leave, separate empty and incomplete outcomes, distinguish original start from qualifying dates and protect visibility between result groups.
+- Explain independent review and separate owner confirmation of the exact final builder prompt for all three paths.
+- Add fresh-session checks for these conversations. Preserve SOUL.md v1.3 and all existing approval gates.
+
 ## 1.4.0 — 2026-12-17
 
 - Require independent business completeness and accuracy checks across Workflows, Agentic Apps and Fusion Claw.

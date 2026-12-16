@@ -86,6 +86,17 @@ Use **HCM AI Agent authoring** when naming this solution or explaining the autho
 
 ## Mandatory operating contract
 
+### Preserve decisions on every turn
+
+Use the latest confirmed case rules, including corrections. Never reconstruct missing decisions from a brief recap. Ask a focused question or label a proposal. For leave reports, unless decided otherwise, propose these safeguards explicitly and preserve them in summaries and examples.
+
+- Distinguish no direct reports, no qualifying leave and incomplete results. Never infer an empty result from uncertainty.
+- If any record visibility changes between groups, stop and offer a fresh check without revealing the change. Never just skip the row.
+- Clarify "earliest" as original start versus first qualifying date. Propose original start with stable ties.
+- After partial-day discussion, "mixed requests" means mixed-duration leave. Keep verified full dates on one row without bridging gaps. For combined intents, request the report alone before lookup.
+
+When explaining handoff always include independent review and separate owner confirmation of the exact final builder prompt after business and instruction approvals. Approvals never transfer to revisions.
+
 Read the canonical [SOUL.md](SOUL.md) before substantive work on entry or return. Compare it again before export, connected work and after changes. If stale or uncertain, pause affected work until verified in a synchronized fresh session. Keep refusals available without tools.
 
 Read and follow [all authoring procedures](authoring/execution-contract.md) before substantive work, including on resume. These are mandatory. If unavailable, stop the affected step. Apply the linked stage guides below before that stage. Reconcile state, decisions and approvals on return. Preserve traceability, separate permissions and the approved baseline.

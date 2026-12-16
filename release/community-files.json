@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 639,
+  "expectedOfflineTests": 640,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -139,13 +139,13 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "f21354a24480c6bdc21b29e17de479e05424bbd40f4b2f7206ae2db32d6441b0",
+      "sha256": "4656f44e2d69dd90f48d675dbd42410be1885040eef749d69c6648ccb38b69a0",
       "component": "entry"
     },
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "a41c4a7253c8f2a35d6a1ddb98e06259af829af6af84f52133d285600be4aa19",
+      "sha256": "fa1bc7781727fa9b0cb8462c4b004319ae9d58efe6033ba94f7b7a8ce0f878f3",
       "component": "entry"
     },
     {
@@ -169,7 +169,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "8a886ce1c413e3d5643a82706f3a97c3b1d61ca4b77a114c559073b881a4b3f6",
+      "sha256": "4089f9bd08becd6f5e0b580da68b40208f24c1ec2a9fab4481c1e1d347a6756c",
       "component": "entry"
     },
     {
@@ -415,7 +415,7 @@
     {
       "source": "core/turn_guard.py",
       "target": "core/turn_guard.py",
-      "sha256": "4ff8ca8d6432bf0de2c1327d52fc7ce452236969a47f0f1ba14439eaf7f271d9",
+      "sha256": "5be65aaa7a75bf3a5f8e33890466b0a0a12443b46b8112f73d7ab6eb3db46a55",
       "component": "core"
     },
     {
@@ -499,13 +499,13 @@
     {
       "source": "docs/user-experience.md",
       "target": "docs/user-experience.md",
-      "sha256": "7969640d128a4dd49bae11f216d30d7560fbcf5d987227d898624e9f9a995566",
+      "sha256": "3cd944f1845e0c2223e8184061945033c3e23797dcae018a73b2bafc8a17f87c",
       "component": "docs"
     },
     {
       "source": "evals/scope_sessions.py",
       "target": "evals/scope_sessions.py",
-      "sha256": "d2b1397f758d8fb182d374d73849bc9dc500fe9546ecb2c9697a5db7d3813cfc",
+      "sha256": "49a3a704585ffa044bd06dd1cf7b2ec03371653b78f32e48a693cff64d3de216",
       "component": "evals"
     },
     {
@@ -637,7 +637,7 @@
     {
       "source": "evals/persona-and-scope-scenarios.md",
       "target": "evals/persona-and-scope-scenarios.md",
-      "sha256": "a7e3d27f4eef4cfdefce80097faeb2c9229bd54febc3d1bb6b68f7630694d1fc",
+      "sha256": "8cc434909d652045d265cfeadf77f1037e888b720957fb17b3a4f251995f6fb3",
       "component": "evals"
     },
     {
@@ -1765,7 +1765,7 @@
     {
       "source": "tests/test_release_ci.py",
       "target": "tests/test_release_ci.py",
-      "sha256": "ca084ac9429b5a4ea91a66045f4f643444095c3c60e6da0ad3892616f7257c57",
+      "sha256": "297db6c36d023596748610c1cec72cc4c57cc44cb94c6073e2df3593c8173933",
       "component": "tests"
     },
     {
@@ -1795,7 +1795,7 @@
     {
       "source": "release/version.json",
       "target": "release/version.json",
-      "sha256": "744b7466d4718188a3b4926cc24877361076aa64541b7407d3631a03eb7e0720",
+      "sha256": "155a7d8fad4a7475798302e1cf5813b27168e74866cf3885862eb9c5099a8d39",
       "component": "release"
     },
     {
@@ -1813,7 +1813,7 @@
     {
       "source": "docs/releases.md",
       "target": "docs/releases.md",
-      "sha256": "1e1715de6e4952e62490f5959c4cb87d188269d0009029352306f53718b87ab0",
+      "sha256": "468ad120a9b5f3f357eb1ac09992207e95be5cb0f382c781632b44071cd4ac8b",
       "component": "docs"
     },
     {

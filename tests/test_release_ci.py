@@ -153,6 +153,20 @@ class ReleaseCITests(unittest.TestCase):
                         turn_guard.verify_entry(root)
                     path.write_bytes(original)
 
+    def test_decision_guidance_and_rehearsals_ship_together(self):
+        from evals.scope_sessions import SCENARIOS
+        guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8')
+        contract = guide.split('<!-- END GENERATED SOUL.md -->', 1)[1]
+        for phrase in ('no direct reports, no qualifying leave and incomplete results',
+                       'any record visibility changes', 'original start versus first qualifying date',
+                       'mixed-duration leave', 'report alone before lookup',
+                       'separate owner confirmation of the exact final builder prompt'):
+            self.assertIn(phrase, contract)
+        review = (ci.ROOT / 'evals/persona-and-scope-scenarios.md').read_text(encoding='utf8')
+        for name in ('leave_intake', 'leave_continuation', 'handoff_decisions'):
+            self.assertIn(name, review)
+            self.assertGreaterEqual(len(SCENARIOS[name]), 2)
+
     def test_response_trial_checks_tool_starts_and_session_identity(self):
         from evals.scope_sessions import inspect_events
         rows = [{'type': 'thread.started', 'thread_id': 'example'},
