@@ -1,5 +1,9 @@
 # Validation evidence and remaining acceptance
 
+## Version 1.1.0
+
+Use the [release page](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) for the tagged commit, its offline CI results and asset checksums. The selected inventory expects 613 tests. Verify the named ZIP before extraction. Run the release checks on the extracted files in a fresh workspace. No Oracle credentials are needed for offline tests.
+
 ## Exact v1.0.0 evidence
 
 [Offline assurance run 49433460811](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49433460811) passed on commit [5356814b1aa1ca49894f2c1dfec0f4edbd914301](https://github.com/Rupesh/hcm-ai-agent-authoring/commit/5356814b1aa1ca49894f2c1dfec0f4edbd914301), the exact target of [v1.0.0](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0). It was triggered by the source push before the tag was created, not by a separate tag event. Both Windows jobs passed **576 tests, zero failures/errors/skips**, on Python **3.12.10** and **3.14.10**, and completed local distribution preparation. Observed 15 December 2026.

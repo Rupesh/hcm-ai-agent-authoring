@@ -8,7 +8,7 @@ For business clarification, rule confirmation and instruction drafting, start wi
 
 ## 2. Arrange separate sibling checkouts
 
-For an approved versioned ZIP, first [verify checksums and extract the complete framework](releases.md#verify-and-install). The archive supplies hcm-ai-agent-authoring/; obtain only the two external Oracle siblings separately. The [v1.0.0 ZIP](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/hcm-ai-agent-authoring-v1.0.0.zip) and its [checksums](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/SHA256SUMS) are publicly available. Existing private installations must follow [upgrade and rollback](releases.md#upgrade-and-rollback), preserving their selected paths and evidence.
+Select v1.1.0 in [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases). Download hcm-ai-agent-authoring-v1.1.0.zip and SHA256SUMS, then [verify and extract](releases.md#verify-and-install) to a fresh directory. Obtain the two Oracle siblings separately. Follow [upgrade and rollback](releases.md#upgrade-and-rollback) for existing installations.
 
 From a new, administrator-chosen parent directory, obtain the authorized sources separately. The following are installation examples, not commands for modifying an existing reference checkout:
 

@@ -1,16 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-12-16
 
-- Updated active README, security policy, issue-form warning, support and user manual for owner-enabled public visibility. Retired the private-collaborator Issues reporting route; private vulnerability reporting is currently disabled, with no-details contact-request fallback documented.
-- Recorded current public protection checks separately from historical private-plan restrictions. Preserved the v1.0.0 tag and original assets; no new release or native testing.
-
-- Simplified README navigation, terminology and setup examples; made authoring-preview status and missing distributable native ATLAS evidence explicit.
-- Linked 576-test CI results on the exact v1.0.0 commit; moved release audit metadata into the release guide.
-- Consolidated architecture in docs/architecture.md with a compatibility pointer; updated manual and links.
-- Verified Private visibility; enabled immutability for future releases. Existing v1.0.0 remains unchanged and not retroactively immutable; tag/branch protection remains blocked.
-
-- Main-branch release-state documentation now links the verified v1.0.0 downloads. No runtime behavior changed.
+- Apply HCM scope before the first reply, synchronize project and workspace guides and detect stale guide content during handoff.
+- Offer a contextual Spec-Driven Development (Spec Kit) review. The package supplies local intake and review skills. A review requires explicit consent for the current requirements.
+- Generate versioned business documents, record decisions and preserve approved instruction bytes in a separate builder handoff. Keep implementation questions with AI Studio.
+- Default to Code Assistant with the managed AI Studio CLI for Workflow, Agentic Apps and Fusion Claw. Keep the three assurance paths distinct and use Oracle examples as optional guidance.
+- Check release inventory, startup size, required references, rubric coverage and the inclusion of the synchronization helper. The offline suite now contains 613 tests.
+- Upgrade into a clean folder. Preserve prior cases and approvals. Review changed decisions before handoff. Builder package receipts use version 1.1 with a guide digest. No existing case or approval is migrated automatically.
 
 ## 1.0.0 — 2026-12-15
 

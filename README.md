@@ -4,9 +4,9 @@
 
 Turn an HCM business request into reviewed requirements, a complete instruction for Oracle's aistudio skill, and traceable acceptance tests—in one Codex conversation.
 
-**Status: authoring preview, v1.0.0.** Enterprise-grade engineering is the design target; target-deployment and native runtime acceptance remain required. This repository is public.
+**Status: authoring preview, v1.1.0.** Enterprise-grade engineering is the design target; target-deployment and native runtime acceptance remain required. This repository is public.
 
-**Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Exact-release CI evidence](docs/validation-evidence.md) · [Installation guide](docs/getting-started.md).
+**Start here:** [Five-minute business walkthrough](docs/five-minute-example.md) · [Validation evidence](docs/validation-evidence.md) · [Installation guide](docs/getting-started.md).
 
 **Terms:** **FSCR** = Fusion-Setup-Configuration-Registry, Oracle's setup guidance/checking package. **Agentic App** = an interactive application with views and actions backed by Studio workflows.
 **Fusion Claw** = the outcome-enabled application authoring profile, rather than a separate framework runtime.
@@ -60,7 +60,7 @@ Instruction approval, build approval and permission for employee-data access, se
 
 ## Versions and downloads
 
-The current released version is **1.0.0**. Download the [framework ZIP and checksums](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0) from the public release page. The [release guide](docs/releases.md) records the exact commit, asset fingerprints, installation and rollback. Main may contain later changes; pin a reviewed version.
+The current released version is **1.1.0**. Select v1.1.0 in [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases) and download the named framework ZIP and SHA256SUMS. Follow the [release guide](docs/releases.md) for verification, installation and rollback. Keep existing workspaces separate.
 
 The framework is a project with executable controls, rather than a single-file skill. Oracle packages and private customer workspaces are excluded.
 
@@ -123,7 +123,7 @@ Actual properties are ignored/excluded from distribution. Passwords, client secr
 
 ## Testing and quality
 
-**v1.0.0 exact-commit evidence:** [Offline assurance run](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49433460811) passed **576 tests on each Windows job**, Python 3.12.10 and 3.14.10, with zero failures, errors or skips. This push-triggered run tested the commit later tagged v1.0.0. [Evidence and limits](docs/validation-evidence.md) identify the exact commit and distinguish offline results from native acceptance.
+**Historical v1.0.0 evidence:** [Offline assurance run](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49433460811) passed **576 tests on each Windows job**, Python 3.12.10 and 3.14.10, with zero failures, errors or skips. This push-triggered run tested the commit later tagged v1.0.0. [Evidence and limits](docs/validation-evidence.md) identify the exact commit and distinguish offline results from native acceptance.
 
 The [CI workflow](.github/workflows/offline.yml) audits selected sources, prepares a fresh candidate, runs the full suite and prepares a checksummed local distribution. It uses no Oracle credentials, employee data, Docker or model calls and creates no release. [Run these checks locally](docs/getting-started.md#5-validate-in-separate-stages) without GitHub Actions.
 
@@ -160,4 +160,4 @@ The earlier private-account protection restriction is historical; current branch
 
 ## License and status
 
-Framework-owned material uses [MIT](LICENSE); third-party notices remain applicable. This independent project is not an Oracle product or endorsement. Version 1.0.0 and its original assets are publicly accessible. Future releases, visibility changes and customer production approval require their own decisions.
+Framework-owned material uses [MIT](LICENSE); third-party notices remain applicable. This independent project is not an Oracle product or endorsement. The original v1.0.0 assets remain available for rollback. Future releases, visibility changes and customer production approval require their own decisions.

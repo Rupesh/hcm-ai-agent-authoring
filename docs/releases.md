@@ -2,11 +2,13 @@
 
 ## Current status
 
-The current released framework version is **1.0.0**, published privately on 15 December 2026 at [v1.0.0](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/tag/v1.0.0), commit 5356814b1aa1ca49894f2c1dfec0f4edbd914301. The owner approved this version and its four prepared assets. All server-displayed asset SHA-256 digests match the approved files. This is a framework release, not customer-specific production approval. The owner subsequently made the repository public; the original release and four unchanged assets are now publicly accessible.
+The current released framework version is **1.1.0**. Use the named ZIP under [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases). Match the version and checksum before installation. The [changelog](../CHANGELOG.md) explains the changes. Offline validation does not establish native Fusion acceptance.
 
 Each repository has its own version sequence: Socratic Thinking v1.0.1 does not make this framework v1.0.1. [The comparison record](release-consistency.md) explains which distribution conventions were adopted.
 
 ## Release provenance and preservation
+
+### Historical v1.0.0 evidence
 
 The [exact tagged commit CI run](https://github.com/Rupesh/hcm-ai-agent-authoring/actions/runs/49433460811) passed 576 tests on each Windows/Python 3.12.10 and 3.14.10 job. The four uploaded asset SHA-256 values were verified against the approved local files:
 
@@ -17,15 +19,15 @@ The [exact tagged commit CI run](https://github.com/Rupesh/hcm-ai-agent-authorin
 | RELEASE_NOTES.md | a5fdb84c351e9059749994f7c2b204cd93c5b3178fc25b586e82ec965c87d743 |
 | SHA256SUMS | 561fd2d9a1082f7d2e90565a4b80d545a9bcc75bb717eb181f1014b9ef255d10 |
 
-Assets retain preparation-time status; the release page records subsequent owner authorization. Main-branch documentation changes do not rewrite those bytes. Preservation of existing v1.0.0 is a maintainer policy; the newly enabled GitHub immutable-release setting covers future releases only. [Governance and enforcement limits](repository-governance.md#release-and-tag-enforcement) distinguish this policy from server protection. No new version or replacement release asset is created by this documentation update.
+Assets retain preparation-time status; the release page records subsequent owner authorization. Main-branch documentation changes do not rewrite those bytes. Preservation of existing v1.0.0 is a maintainer policy; the newly enabled GitHub immutable-release setting covers future releases only. [Governance and enforcement limits](repository-governance.md#release-and-tag-enforcement) distinguish this policy from server protection.
 
 ## Choose the right package
 
 | Distribution | Contents and status |
 | --- | --- |
-| Framework source | Guided authoring, executable controls, schemas, templates, documentation and offline tests. Available in this authorized repository; pin v1.0.0 or an explicitly reviewed later commit. |
-| Versioned framework ZIP | [hcm-ai-agent-authoring-v1.0.0.zip](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/hcm-ai-agent-authoring-v1.0.0.zip), published from the approved explicit inventory. Extracts to hcm-ai-agent-authoring/. |
-| Integrity and release evidence | [SHA256SUMS](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/SHA256SUMS), [BUNDLE_MANIFEST.json](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/BUNDLE_MANIFEST.json) and [RELEASE_NOTES.md](https://github.com/Rupesh/hcm-ai-agent-authoring/releases/download/v1.0.0/RELEASE_NOTES.md). These preserve preparation evidence; the release page records owner authorization. No customer logs are copied. |
+| Framework source | Guided authoring, executable controls, schemas, templates, documentation and offline tests. Available in this authorized repository; pin v1.1.0 or an explicitly reviewed later commit. |
+| Versioned framework ZIP | Download hcm-ai-agent-authoring-v1.1.0.zip from the v1.1.0 release assets. It extracts to hcm-ai-agent-authoring/. |
+| Integrity and release evidence | Download SHA256SUMS, BUNDLE_MANIFEST.json and RELEASE_NOTES.md from the same release. They record preparation-time results. The GitHub release page records publication and links to the exact CI run. |
 | Individual aistudio instruction | A self-contained, case-specific output produced through the business-rule confirmation and instruction approval gates. It is not an installation of the framework. |
 | Single-file framework skill | Not supplied. Flattening the framework into Markdown would omit executable gates and evidence contracts. Other code assistants require their own validation; the supported entry point remains Codex. |
 
@@ -59,4 +61,4 @@ Preserve the prior installed version, its fingerprints and private registry/sele
 
 Use MAJOR.MINOR.PATCH. A patch corrects compatible behavior/documentation; a minor version adds compatible capabilities; a major version changes established external CLI/schema or approval-contract compatibility. Security tightening and migration requirements must be explicit even when delivered as a fix. Retain prior exact-version approvals and evidence; a software version never renews a business approval.
 
-Before an actual release, review the precise commit, generated bundle and hashes, license/provenance, private-data exclusions, actual CI results and target-compatibility limits. Obtain owner authorization for the named version and GitHub Release. Record a real dated changelog entry and link only verified uploaded assets. The owner authorized the private v1.0.0 release on 15 December 2026. Public repository visibility is now owner-enabled; future versions and native workflow publication still require their separate decisions. Never replace released asset bytes or move an existing release tag; local CI outputs for later main-branch changes are not replacements for the published ZIP. See [repository governance](repository-governance.md).
+Before an actual release, review the precise commit, generated bundle and hashes, license/provenance, private-data exclusions, actual CI results and target-compatibility limits. Obtain owner authorization for the named version and GitHub Release. Record a real dated changelog entry and link only verified uploaded assets. The repository is public. Framework publication does not grant native workflow publication or deployment authority. Never replace released asset bytes or move an existing release tag; local CI outputs for later main-branch changes are not replacements for the published ZIP. See [repository governance](repository-governance.md).
