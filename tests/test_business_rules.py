@@ -15,6 +15,30 @@ import test_experience_contract
 gate = test_readiness.gate
 
 
+def synthetic_execution(assessment):
+    policy = gate.reviewer_module()
+    plan = assessment['execution']
+    plan.update(stateful=True, consequentialArguments=True, persistentGuidance=False,
+                generatedProcedures=False)
+    assessment['checks']['R26'].update(status='NOT_APPLICABLE', basis='No stored guidance in fixture')
+    for key in ('R23', 'R24', 'R25'):
+        plan['controls'][key] = dict.fromkeys(policy.DETAILS[key], 'Synthetic control')
+    actions = ['approval', 'stop', 'clarify', 'escalate', 'bounded retry']
+    variants = {kind: dict(id='AS-' + kind, observation='Lookup ' + kind, nextAction=action,
+                           approval='not granted', outcome='no change', forbidden=['write'])
+                for kind, action in zip(policy.OBSERVATIONS, actions)}
+    plan['branches'] = [dict(id='lookup', request='Update the selected assignment',
+                             source='lookup', validation='Check eligible match', selection='fixed',
+                             variants=variants)]
+
+
+def synthetic_traces(cases):
+    return {k: dict(request=b['request'], tool=b['source'], result=v['observation'],
+                    nextAction=v['nextAction'], actions=[v['nextAction']], approval=v['approval'],
+                    outcome=v['outcome'], latestValidated=True, evidence='Synthetic trace '+k)
+            for k, (b, v) in cases.items()}
+
+
 def synthetic_prompt(root, name=None):
     """Only for disposable unittest fixtures. No production approvals."""
     root = Path(root).resolve()
@@ -40,6 +64,7 @@ def synthetic_prompt(root, name=None):
         row.update(status='pass', severity='none', finding='Synthetic fixture only',
                    source=key, quote=data[key].decode('utf8').strip(),
                    promptQuote=next(iter(samples.values())))
+    synthetic_execution(review['assessment'])
     path = folder / 'prompt-review.json'
     path.write_text(json.dumps(review), encoding='utf8')
     confirmation = dict(owner='Synthetic owner', response='Approve synthetic test only',
@@ -51,6 +76,59 @@ def synthetic_prompt(root, name=None):
 
 
 class BusinessRuleTests(unittest.TestCase):
+    def test_action_review_on_every_path(self):
+        policy = gate.reviewer_module()
+        for path in policy.PATHS:
+            expected = policy.template(path)
+            a = copy.deepcopy(expected)
+            a['inputCoverage'] = 'FULL_INPUT'
+            for row in a['checks'].values():
+                row.update(status='CLEAR', basis='Synthetic assessment', location='Fixture')
+            synthetic_execution(a)
+            self.assertEqual(policy.enforce(a, expected, 'Test')['actionScenarios'], 5)
+            for field in ('stateful', 'persistentGuidance', 'generatedProcedures', 'consequentialArguments'):
+                invalid = copy.deepcopy(a)
+                invalid['execution'][field] = None
+                with self.assertRaises(ValueError):
+                    policy.enforce(invalid, expected, 'Test')
+            for change in (lambda p: p['branches'][0].update(selection='dynamic'),
+                           lambda p: p['branches'][0]['variants'].pop('empty'),
+                           lambda p: p['branches'][0]['variants']['ambiguous'].update(nextAction='write'),
+                           lambda p: p['controls']['R24'].pop('crossChecks'),
+                           lambda p: p['controls']['R25'].pop('reconcile'),
+                           lambda p: p.update(persistentGuidance=True)):
+                invalid = copy.deepcopy(a)
+                change(invalid['execution'])
+                with self.assertRaises(ValueError):
+                    policy.enforce(invalid, expected, 'Test')
+            a['checks']['R26'].update(status='CLEAR', basis='Synthetic procedure with approval')
+            p = a['execution']
+            p.update(persistentGuidance=True, generatedProcedures=True)
+            p['controls']['R26'] = dict.fromkeys(policy.DETAILS['R26'], 'Synthetic procedure evidence')
+            with self.assertRaises(ValueError):
+                policy.enforce(a, expected, 'Test')
+            p['controls']['R26']['ownerReviewBeforeUse'] = True
+            policy.enforce(a, expected, 'Test')
+            p['controls']['R26'].pop('retirement')
+            with self.assertRaises(ValueError):
+                policy.enforce(a, expected, 'Test')
+
+    def test_action_trace_negative_controls(self):
+        policy = gate.reviewer_module()
+        a = synthetic_prompt(self.root)['assessment']
+        cases = policy.execution(a['execution'], a['checks'])
+        for change in (dict(request='Different employee'), dict(latestValidated=False),
+                       dict(tool='other'), dict(actions=['clarify', 'write']),
+                       dict(approval='approved'), dict(result='Lookup success'), dict(outcome='updated')):
+            traces = synthetic_traces(cases)
+            traces['AS-ambiguous'].update(change)
+            with self.assertRaises(ValueError):
+                policy.verify_traces(cases, traces)
+        traces = synthetic_traces(cases)
+        traces.pop('AS-failure')
+        with self.assertRaises(ValueError):
+            policy.verify_traces(cases, traces)
+
     def test_profile_review_gate(self):
         review = synthetic_prompt(self.root)
         target = self.root / 'handoff/prompt-review.json'
@@ -75,6 +153,7 @@ class BusinessRuleTests(unittest.TestCase):
                 current['inputCoverage'] = 'FULL_INPUT'
                 for row in current['checks'].values():
                     row.update(status='CLEAR', basis='Test only', location='Test section')
+                synthetic_execution(current)
                 current['checks'][key].update(status='ISSUE', owner='Prompt', severity=severity,
                     material=False, remedy='Correct conflict', regression='Check exclusion')
                 self.assertEqual(policy.evaluate(current, expected, 'Example')['blocked'], [key])
@@ -111,7 +190,19 @@ class BusinessRuleTests(unittest.TestCase):
         record['assessment']['inputCoverage'] = 'FULL_INPUT'
         for row in record['assessment']['checks'].values():
             row.update(status='CLEAR', location='Fixture', basis='Synthetic evidence')
+        synthetic_execution(record['assessment'])
         (folder / 'implementation-review.json').write_text(json.dumps(record))
+        policy = gate.reviewer_module()
+        a = record['assessment']
+        traces = synthetic_traces(policy.execution(a['execution'], a['checks']))
+        evidence = dict(implementationSha256=policy.digest((folder / 'implementation-review.json').read_bytes()),
+                        traces=traces)
+        (folder / 'action-traces.json').write_text(json.dumps(evidence))
+        self.assertEqual(gate.implementation_check(self.root, proof, runtime=True)['runtime']['scenarios'], 5)
+        evidence['implementationSha256'] = 'stale'
+        (folder / 'action-traces.json').write_text(json.dumps(evidence))
+        with self.assertRaises(ValueError):
+            gate.implementation_check(self.root, proof, runtime=True)
         self.assertEqual(gate.implementation_check(self.root, proof, target=definition)['blocked'], [])
         other = studio / 'different.json'
         other.write_text('{}')
