@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 — 2026-12-17
+
+- Require independent business completeness and accuracy checks across Workflows, Agentic Apps and Fusion Claw.
+- Check final builder prompts against approved rules, decisions and acceptance scenarios. Require confirmation of the exact reviewed prompt.
+- Add independent R01–R26 review before handoff and checks against declared implementation evidence. Apply R26 only when persistent guidance influences consequential actions.
+- Add action selection scenarios, prohibited-action checks, business argument validation, recovery controls and offline comparison of redacted execution traces.
+- Preserve SOUL.md v1.3 and optional Spec Kit consent. Keep older cases and their evidence intact. When resuming, complete missing evaluations and renew affected reviews and confirmations. Older review records cannot authorize changed inputs.
+- Offline review and synthetic tests cannot establish native permissions, deployment compatibility or live execution outcomes.
+
 ## 1.3.0 — 2026-12-16
 
 - Put the per-message check and full SOUL.md v1.3 first in the startup guide. Preserve the detailed procedures in a mandatory companion.

@@ -145,7 +145,7 @@
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "c944e7646ae307517049e00c90deb9a53202147a1ce82ec915c5e37c2674db65",
+      "sha256": "a41c4a7253c8f2a35d6a1ddb98e06259af829af6af84f52133d285600be4aa19",
       "component": "entry"
     },
     {
@@ -169,7 +169,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "22530792e1c4e60f9c44c17dd5345f313a6cc419e7b508d312ac15ab3a89f7b2",
+      "sha256": "8a886ce1c413e3d5643a82706f3a97c3b1d61ca4b77a114c559073b881a4b3f6",
       "component": "entry"
     },
     {
@@ -1795,7 +1795,7 @@
     {
       "source": "release/version.json",
       "target": "release/version.json",
-      "sha256": "c23df325e24b20b1eb56c8f4c787d9faf225bb40e7003f4f214fe59fff18669e",
+      "sha256": "744b7466d4718188a3b4926cc24877361076aa64541b7407d3631a03eb7e0720",
       "component": "release"
     },
     {
@@ -1813,7 +1813,7 @@
     {
       "source": "docs/releases.md",
       "target": "docs/releases.md",
-      "sha256": "b9da870142167ce3670083501a0103a89e374d4b0e46af11900707bb16be7e29",
+      "sha256": "1e1715de6e4952e62490f5959c4cb87d188269d0009029352306f53718b87ab0",
       "component": "docs"
     },
     {
