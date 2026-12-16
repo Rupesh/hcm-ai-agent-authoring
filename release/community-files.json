@@ -109,13 +109,13 @@
     {
       "source": ".gitignore",
       "target": ".gitignore",
-      "sha256": "9a3f3ef32c1e8d50d5724dbd12b0383e60d75d537f5929051e53cdc6cf2fdd06",
+      "sha256": "d84e0fe6f75b3634d39795f09a8d513f50f481e5a85e903c0bc3c0a10c1afafa",
       "component": "entry"
     },
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "73855c3849184265719075e2af665f1929f5968bb53fc8d9dd675b8ba594bda8",
+      "sha256": "0845fbb038e826e9cf8c3cf77e89d0e98cb4215370aada151b836245c24cebbf",
       "component": "entry"
     },
     {
@@ -391,7 +391,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "d724c615361fdb82ed527e59ca543b72c4d7da30f0b4c66f7379316ff7aa3bea",
+      "sha256": "5b84babf7e84b13ddb3082096ba1a0997f38f0123bd77b9a964b4bdb638e6451",
       "component": "docs"
     },
     {
@@ -571,7 +571,7 @@
     {
       "source": "evals/persona-and-scope-scenarios.md",
       "target": "evals/persona-and-scope-scenarios.md",
-      "sha256": "2b36c6f7e9b08a23a5ccd148ae600321d21aa0dd340779df82a82563781eb061",
+      "sha256": "1fbb010ba0735e8d44b29bc80b52fbf8c3570a740740f3fa405fc02bbace0092",
       "component": "evals"
     },
     {
@@ -1220,6 +1220,12 @@
       "source": "templates/workflow-spec-review.md",
       "target": "templates/workflow-spec-review.md",
       "sha256": "b8062f43fc2ec1cf1b2710a2696acff9463a1e73c029c1ba4482ff2bd9196e54",
+      "component": "templates"
+    },
+    {
+      "source": "templates/workspace-AGENTS.md",
+      "target": "templates/workspace-AGENTS.md",
+      "sha256": "cbb9bb2d5274f45c2b762aa30a0003c5f8560849b77aea85902cde4823a141d5",
       "component": "templates"
     },
     {

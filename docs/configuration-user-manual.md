@@ -10,6 +10,8 @@ is silent and requires no activation phrase or startup script.
 
 #### Optional shared workspace setup
 
+These optional setup steps require a Git clone. The offline package excludes the Windows synchronization script.
+
 To switch projects conversationally, open the parent folder that contains
 your project folders. To make HCM AI Agent authoring the default for new
 chats in that workspace, use a checkout named
@@ -22,7 +24,7 @@ before starting a fresh chat in the parent folder.
 #### Optional automatic synchronization on Windows
 
 Cloning the repository does not install a scheduled task. To run
-[sync-soul.ps1](../project/sync-soul.ps1) every minute while signed in,
+`project/sync-soul.ps1` every minute while signed in,
 run the following commands once in PowerShell from the root of a trusted
 checkout. The task uses the current user's limited privileges and resolves
 the script location from the checkout.
