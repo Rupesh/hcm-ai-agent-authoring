@@ -241,13 +241,24 @@ def instruction_contract(workspace, state, manifest, snapshot):
     experience = experience_contract(workspace, state, manifest, snapshot, subject_bytes, required)
     document_checks = {"status": "not_configured", "limit": "Legacy dossier has no extended document-format checks; no coverage is claimed."}
     if "documentChecks" in contract:
-        if manifest.get("artifactProfile") != "workflow" or contract["documentChecks"] != {"policyVersion": "workflow-document-checks-1.0"}:
+        checks_config = contract["documentChecks"]
+        if (manifest.get("artifactProfile") != "workflow" or not isinstance(checks_config, dict)
+                or checks_config.get("policyVersion") != "workflow-document-checks-1.0"
+                or set(checks_config) - {"policyVersion", "acceptanceIndex"}):
             raise ValueError("Unknown Workflow document-check contract")
         spec = importlib.util.spec_from_file_location('_hcm_workflow_documents', Path(__file__).with_name('workflow_documents.py'))
         documents = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(documents)
+        if "acceptanceIndex" in checks_config:
+            ref = checks_config["acceptanceIndex"]
+            if not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
+                raise ValueError("Invalid acceptance index reference")
+            data = snapshot.read(local_file(workspace, ref["path"]))
+            if hashlib.sha256(data).hexdigest() != ref["sha256"]:
+                raise ValueError("Stale acceptance index")
+            requirements = documents.indexed_requirements(requirements, data.decode("utf-8-sig"))
         document_checks = documents.assess(
-            subject_bytes[state["artifacts"]["requirements"]].decode("utf-8-sig"),
+            requirements,
             subject_bytes[state["artifacts"]["build-prompt"]].decode("utf-8-sig"),
             subject_bytes[state["artifacts"]["acceptance-tests"]].decode("utf-8-sig"), cases)
     assertion_checks = {"status": "not_configured", "limit": "No App assertion-format check declared; semantic mapping review still required."}
@@ -425,7 +436,7 @@ def approval(workspace, row, versions, field, digest, snapshot=None):
         snapshot.read(path)
 
 
-def assess(workspace, purpose="handoff", *, _snapshot=None):
+def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
     workspace = Path(workspace).resolve()
     issues, obligations = [], []
     business_rules_result = {"status": "not_assessed", "confirmed": False}
@@ -552,6 +563,27 @@ def assess(workspace, purpose="handoff", *, _snapshot=None):
                 issues.append({"id": "build_review", "reason": str(exc)})
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         issues.append({"id": "manifest", "reason": str(exc)})
+    directory = None
+    if not issues and normalized != 'business_rules' and (
+            _generate or business_rules_result.get('policyVersion') == checkpoint.STANDARD):
+        try:
+            if not business_rules_result.get('authoringPath'):
+                raise ValueError('Document standard requires a supported authoring path')
+            record = snapshot.object(local_file(workspace, manifest['businessRules']['path']))
+            docs = checkpoint.documents()
+            if _generate and normalized == 'build':
+                raise ValueError('Generate review or handoff documents only')
+            if _generate and record['policyVersion'] != checkpoint.STANDARD:
+                texts = {role: snapshot.text(local_file(workspace, row['path']))
+                         for role, row in record['sources'].items()}
+                checkpoint.business_documents(workspace, record, texts, snapshot.read, True)
+            directory = docs.instruction(workspace, state, manifest, record, snapshot.read,
+                                         create=_generate and normalized == 'instruction_review')
+            if normalized in ('instruction_handoff', 'build'):
+                directory = docs.instruction(workspace, state, manifest, record, snapshot.read,
+                                             'approved', create=_generate)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            issues.append({'id': 'document_standard', 'reason': str(exc)})
     if not issues:
         try:
             snapshot.assert_current()
@@ -565,7 +597,7 @@ def assess(workspace, purpose="handoff", *, _snapshot=None):
         "BUSINESS_RULES_NEED_CONFIRMATION" if normalized == "business_rules" else
         "BUILD_NOT_READY" if normalized == "build" else
         "INSTRUCTION_AWAITING_APPROVAL" if {i["id"] for i in issues} == {"review"} else "INSTRUCTION_NEEDS_WORK")
-    return {"purpose": normalized, "ready": ready, "marker": marker, "issues": issues,
+    return {"purpose": normalized, "ready": ready, "marker": marker, "issues": issues, "documents": directory,
             "businessRuleConfirmation": business_rules_result, "instructionQuality": quality, "workflowRubric":rubric_result, "buildObligations": obligations,
             "appRubric": app_result, "appBuildRubric": app_build_result,
             "artifactProfile": profile_name if isinstance(profile_name, str) else None, "builderRoute": builder_route if isinstance(builder_route, str) else None,
@@ -647,7 +679,7 @@ def export(workspace, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["check", "export"])
+    parser.add_argument("operation", choices=["check", "export", "generate"])
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--purpose", choices=list(PURPOSES), default="instruction_handoff")
     parser.add_argument("--output", type=Path)
@@ -658,7 +690,7 @@ def main():
                 parser.error("export requires --output")
             result = export(args.workspace, args.output)
         else:
-            result = assess(args.workspace, args.purpose)
+            result = assess(args.workspace, args.purpose, _generate=args.operation == "generate")
         print(json.dumps(result, indent=2))
         return 0 if result["ready"] else 2
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:

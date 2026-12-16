@@ -22,7 +22,7 @@
       "const": "1.0"
     },
     "policyVersion": {
-      "const": "business-rule-confirmation-1.1"
+      "enum": ["business-rule-confirmation-1.1", "business-rule-confirmation-1.2"]
     },
     "authoringPath": {
       "enum": [

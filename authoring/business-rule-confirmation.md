@@ -1,4 +1,6 @@
-# Final business-rule confirmation — policy 1.1
+# Final business-rule confirmation — policy 1.2
+
+Follow the [document generation standard](document-standard.md) for each review and handoff. Policy 1.1 approvals retain their original evidence.
 
 For Workflow, Agentic App and Fusion Claw, present one consolidated plain-language business review **after clarification and before generating or finalizing the instruction**. This is a mandatory checkpoint, distinct from exact-version instruction approval. Earlier answers, silence, rubric scores and a prior instruction approval do not substitute for it.
 

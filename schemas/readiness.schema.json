@@ -659,6 +659,15 @@
           "properties": {
             "policyVersion": {
               "const": "workflow-document-checks-1.0"
+            },
+            "acceptanceIndex": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {"type": "string", "minLength": 1},
+                "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+              }
             }
           }
         },

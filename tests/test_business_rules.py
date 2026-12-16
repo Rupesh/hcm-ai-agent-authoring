@@ -49,6 +49,50 @@ class BusinessRuleTests(unittest.TestCase):
         self.assertEqual(report['practices']['grilling']['status'], 'unverified')
         self.assertEqual(report['practices']['to-questionnaire']['status'], 'not_needed_at_checkpoint')
 
+    def test_standard_across_profiles(self):
+        for f in self.paths():
+            record = fixture.attach(f.root, f.manifest, standard=True)
+            f.save()
+            result = gate.assess(f.root, 'business_rules')
+            self.assertTrue(result['ready'], result['issues'])
+            folder = f.root / 'documents' / record['snapshotDigest'][:16] / 'business'
+            review = folder / 'business-rules.md'
+            self.assertEqual(review.read_bytes(), (f.root / 'business-rule-review.md').read_bytes())
+            self.assertIn('## Decision requested', review.read_text(encoding='utf8'))
+            review.write_text('Changed')
+            self.assertFalse(gate.assess(f.root, 'business_rules')['ready'])
+
+    def test_standard_detects_mapping_defects(self):
+        docs = fixture.rules.documents()
+        for raw in ('| REQ-001 | A |\n| REQ-001 | A |', '| REQ-1 | A |'):
+            with self.assertRaises(ValueError):
+                docs.requirement_ids(raw)
+        for raw in ('## AT-001 REQ-003', '## AT-001 REQ-001\n## AT-001 REQ-001',
+                    '## AT-001', '## AT-1 REQ-001', 'No tests'):
+            with self.assertRaises(ValueError):
+                docs.coverage(raw, {'REQ-001'})
+
+    def test_standard_handoff_cannot_bypass_review(self):
+        import rubric_stub as rubric
+        f = self.f
+        (f.root / 'tests.md').write_text('## AT-001 REQ-001\n\nSynthetic reviewed evidence')
+        f.refresh()
+        rubric.attach(f.root, f.manifest)
+        fixture.attach(f.root, f.manifest, standard=True)
+        f.manifest['review']['subjectDigest'] = gate.subject_digest(f.manifest)
+        f.save()
+        self.assertFalse(gate.assess(f.root, 'instruction_review')['ready'])
+        for stage in ('instruction_review', 'instruction_handoff'):
+            result = gate.assess(f.root, stage, _generate=True)
+            self.assertTrue(result['ready'], result['issues'])
+            self.assertTrue(gate.assess(f.root, stage)['ready'])
+        path = f.root / result['documents'] / 'index.md'
+        self.assertIn('AT-001', path.read_text(encoding='utf8'))
+        path.write_text('Changed')
+        self.assertFalse(gate.assess(f.root, 'handoff')['ready'])
+        self.assertFalse(gate.assess(f.root, 'handoff', _generate=True)['ready'])
+        self.assertEqual(path.read_text(), 'Changed')
+
     def test_three_paths(self):
         self.assertEqual(self.check()['marker'], 'BUSINESS_RULES_CONFIRMED')
         f = test_experience_contract.ExperienceTests()
@@ -125,8 +169,8 @@ class BusinessRuleTests(unittest.TestCase):
         draft = {'businessRulesVersion': '2', 'rules': self.record['rules'], 'openQuestions': [], 'delegatedRequirements': []}
         record, document = fixture.rules.prepare(self.root, self.f.state, self.f.manifest, draft)
         self.assertEqual(record['confirmation'], {'status': 'pending'})
-        self.assertIn('PROPOSAL', document)
-        self.assertIn('artifact creation', document)
+        self.assertIn('Proposal', document)
+        self.assertIn('separate decisions', document)
 
     def test_case_version_and_path_changes_block(self):
         self.f.state['useCase'] = 'other-case'

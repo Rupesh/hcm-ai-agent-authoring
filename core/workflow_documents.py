@@ -45,6 +45,27 @@ def table_rows(text, prefix):
     return rows
 
 
+def indexed_requirements(original, indexed):
+    """Allow only a final test column on a frozen two-column requirements table."""
+    base, extended = original.splitlines(), indexed.splitlines()
+    require(len(base) == len(extended), 'index line count changed')
+    header = '| ID | Rule |'
+    require(base.count(header) == 1, 'expected one two-column requirements table')
+    start = base.index(header)
+    require(base[start:start+2] == [header, '|---|---|'], 'invalid source header')
+    for i, (source, row) in enumerate(zip(base, extended)):
+        if i == start:
+            require(row == source + ' Acceptance tests |', 'index header changed')
+        elif i == start + 1:
+            require(row == source + '---|', 'index separator changed')
+        elif re.fullmatch(r'\| REQ-\d{3} \| [^|]+ \|', source):
+            require(row.startswith(source) and re.fullmatch(
+                rf' {TEST_ID}(?:, {TEST_ID})* \|', row[len(source):]), 'index rule or test list changed')
+        else:
+            require(row == source, 'index changed source text')
+    return indexed
+
+
 def assess(requirements, instruction, acceptance, cases):
     """Validate explicit mappings, control references and test-phase declarations."""
     reqs = table_rows(requirements, r'REQ-\d{3}')

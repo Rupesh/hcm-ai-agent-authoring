@@ -9,14 +9,17 @@ rules = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rules)
 
 
-def attach(workspace, manifest):
+def attach(workspace, manifest, standard=False):
     workspace = Path(workspace)
     state = json.loads((workspace / 'state.json').read_text(encoding='utf-8'))
     reqs = sorted(set(re.findall(r'^\|\s*(REQ-\d{3})\s*\|', (workspace / state['artifacts']['requirements']).read_text(encoding='utf-8'), re.M)))
     draft = {'businessRulesVersion': 'synthetic-1', 'openQuestions': [], 'delegatedRequirements': [],
              'rules': [{'id': 'BR-001', 'text': 'Synthetic rule covering fixture requirements; no real business approval.',
                         'requirementIds': reqs, 'origin': 'proposal', 'evidence': []}]}
-    record, document = rules.prepare(workspace, state, manifest, draft)
+    record, document = rules.prepare(workspace, state, manifest, draft, standard=standard)
+    if standard:
+        texts = {role: (workspace / row['path']).read_text(encoding='utf8') for role, row in record['sources'].items()}
+        rules.business_documents(workspace, record, texts, Path.read_bytes, True)
     (workspace / 'business-rule-review.md').write_bytes(document.encode('utf-8'))
     response = 'Synthetic owner confirms synthetic-1 including BR-001. Test fixture only.'
     record['confirmation'] = {'status': 'confirmed', 'reviewer': 'Synthetic business owner', 'reviewerRole': 'business_owner',

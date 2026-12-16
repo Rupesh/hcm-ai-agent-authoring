@@ -41,6 +41,8 @@ For new requirement discussions, silently check local registration once with the
 
 Before final business-rule confirmation, always [offer the optional review](authoring/spec-kit-review.md) once per requirements version as **Spec-Driven Development (Spec Kit)**. Explain a concrete benefit for this case. Never invoke Spec Kit automatically. Only after current explicit consent, follow the local registration and review-start checks in that guide. Functional users never install or register tools.
 
+Apply the [document generation standard](authoring/document-standard.md) to Workflow, Agentic App and Fusion Claw. Generate the instruction review set before requesting approval and the approved set before export.
+
 Before generating/finalizing an instruction, apply [business-rule confirmation](authoring/business-rule-confirmation.md): show the complete rules and proposals, resolve open business questions, obtain actual current-version confirmation and preserve the response in its snapshot-bound envelope. BUSINESS_RULES_CONFIRMED is separate from instruction approval. Changed sources/context invalidate confirmation; never rehash or rewrap an old reply to manufacture renewed approval.
 
 Then generate a self-contained instruction, apply [Workflow D1–D7](authoring/workflow-instruction-rubric.md) or [App D1–D10](authoring/agentic-app-rubric.md) as applicable, and run the supported review/handoff gates. Present INSTRUCTION_READY_FOR_REVIEW; INSTRUCTION_COMPLETE requires actual exact-version approval. Keep Fusion Claw on its experience contract. Technical discovery/schema/paging/function work is builder-owned and is not a business-intake questionnaire.

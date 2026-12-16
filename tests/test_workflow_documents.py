@@ -17,6 +17,14 @@ class WorkflowDocumentTests(unittest.TestCase):
     def check(self, req=REQ, instruction=INSTRUCTION, acceptance=ACCEPTANCE, cases=None):
         return documents.assess(req, instruction, acceptance, copy.deepcopy(CASES) if cases is None else cases)
 
+    def test_frozen_rules_with_separate_index(self):
+        source = '| ID | Rule |\n|---|---|\n| REQ-001 | Show results |'
+        index = '| ID | Rule | Acceptance tests |\n|---|---|---|\n| REQ-001 | Show results | AT-001 |'
+        self.check(documents.indexed_requirements(source, index))
+        for changed in (index.replace('Show', 'Hide'), index + '\nextra', index.replace('AT-001', 'AT-002')):
+            with self.assertRaises(ValueError):
+                self.check(documents.indexed_requirements(source, changed))
+
     def test_valid_explicit_mappings_and_controls(self):
         result = self.check()
         self.assertEqual(result['phaseCounts'], {'authoring': 0, 'builder': 0, 'runtime': 1})

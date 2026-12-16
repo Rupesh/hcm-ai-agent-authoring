@@ -9,6 +9,24 @@ from pathlib import Path, PureWindowsPath
 import re
 
 POLICY = 'business-rule-confirmation-1.1'
+STANDARD = 'business-rule-confirmation-1.2'
+
+
+def documents():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('_hcm_documents', Path(__file__).with_name('document_standard.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def business_documents(workspace, record, texts, read, create=False):
+    docs = documents()
+    sources = {'requirements': texts['requirements'], 'workflow-spec': texts['specification']}
+    return docs.sync(workspace, record, 'business', docs.packet(record, sources, 'business'), read, create)
+
+
+
 RESPONSE_POLICY = 'business-rule-response-1.0'
 REF = {'path', 'sha256'}
 BASE = {'schemaVersion', 'policyVersion', 'authoringPath', 'case', 'versions', 'sources',
@@ -74,6 +92,8 @@ def source_paths(state, manifest):
 
 def render(record):
     """Same human-visible rules/defaults are pinned, not a hidden parallel list."""
+    if record['policyVersion'] == STANDARD:
+        return documents().rules_page(record)
     v = record['versions']
     lines = ['# Final business rules - ' + v['businessRules'], '',
              'Path: ' + record['authoringPath'] + '. Requirements: ' + v['requirements'] +
@@ -157,7 +177,7 @@ def validate_spec_kit(record, texts, *, before_review=False):
 
 
 def payload(record, state, manifest, texts):
-    require(set(record) == BASE and record['schemaVersion'] == '1.0' and record['policyVersion'] == POLICY,
+    require(set(record) == BASE and record['schemaVersion'] == '1.0' and record['policyVersion'] in (POLICY, STANDARD),
             'Unknown business-rule confirmation contract')
     require(record['authoringPath'] == authoring_path(manifest), 'Business-rule path changed; review again')
     require(record['case'] == {k: state.get(k) for k in ('customerContext', 'useCase')} and
@@ -207,7 +227,7 @@ def payload(record, state, manifest, texts):
     require(isinstance(record['openQuestions'], list) and all(text(q) for q in record['openQuestions']), 'Invalid open business questions')
 
 
-def prepare(workspace, state, manifest, draft, review='business-rule-review.md', reader=None):
+def prepare(workspace, state, manifest, draft, review='business-rule-review.md', reader=None, *, standard=True):
     """Return a pending record and deterministic review; does not grant approval."""
     workspace = Path(workspace).resolve()
     require(authoring_path(manifest) is not None, 'Checkpoint currently covers Workflow, Agentic App and Fusion Claw only')
@@ -219,7 +239,7 @@ def prepare(workspace, state, manifest, draft, review='business-rule-review.md',
         data = read(local(workspace, path))
         sources[role] = {'path': path, 'sha256': sha(data)}
         texts[role] = data.decode('utf-8-sig')
-    record = {'schemaVersion': '1.0', 'policyVersion': POLICY, 'authoringPath': authoring_path(manifest),
+    record = {'schemaVersion': '1.0', 'policyVersion': STANDARD if standard else POLICY, 'authoringPath': authoring_path(manifest),
               'case': {k: state.get(k) for k in ('customerContext', 'useCase')},
               'versions': {**{k: state['versions'][k] for k in ('requirements', 'specification')}, 'businessRules': draft['businessRulesVersion']},
               'sources': sources, **{k: draft[k] for k in ('rules', 'delegatedRequirements', 'openQuestions')},
@@ -318,8 +338,10 @@ def assess(workspace, state, manifest, reader=None):
             require(isinstance(accepted, list) and len(accepted) == len(set(accepted)) and set(accepted) == proposals,
                     'Every displayed proposal needs explicit final acceptance')
             require(not record['openQuestions'], 'Resolve open business questions before confirmation')
+    if record['policyVersion'] == STANDARD:
+        business_documents(workspace, record, texts, read)
     ok = confirm['status'] == 'confirmed'
-    return {'policyVersion': POLICY, 'status': confirm['status'], 'confirmed': ok, 'authoringPath': record['authoringPath'],
+    return {'policyVersion': record['policyVersion'], 'status': confirm['status'], 'confirmed': ok, 'authoringPath': record['authoringPath'],
             'businessRulesVersion': record['versions']['businessRules'], 'snapshotDigest': record['snapshotDigest'],
             'rules': len(record['rules']), 'proposals': sum(r['origin'] == 'proposal' for r in record['rules']),
             'limit': 'Checks source/visible-review/response hashes and declared confirmation; not semantic completeness, authenticated identity or filesystem write prevention. Grants no instruction/build/operation approval.'}
@@ -417,7 +439,7 @@ def main():
         if args.operation == 'prepare':
             readiness.scope_module().check_case(workspace, manifest, snapshot)
             require(args.draft is not None, 'Supply the coordinator-authored business-rule draft')
-            record, review = prepare(workspace, state, manifest, parse(snapshot.read(local(workspace, str(args.draft)))), args.review, snapshot.read)
+            record, review = prepare(workspace, state, manifest, parse(snapshot.read(local(workspace, str(args.draft)))), args.review, snapshot.read, standard=True)
             target = local(workspace, args.record); review_path = local(workspace, args.review)
             require(target != review_path and target != manifest_path and review_path != manifest_path, 'Distinct output/manifest paths required')
             report = target.with_name(target.stem + '.practices.json')
@@ -426,6 +448,9 @@ def main():
             require(not target.exists() and not review_path.exists(), 'Preserve prior reviews; choose new record/review paths')
             decisions = snapshot.read(local(workspace, record['sources']['decisions']['path'])).decode('utf-8-sig')
             assessment = practice_assessment(record, decisions)
+            source_text = {role: snapshot.read(local(workspace, x['path'])).decode('utf-8-sig')
+                           for role, x in record['sources'].items()}
+            directory = business_documents(workspace, record, source_text, snapshot.read, True)
             with review_path.open('x', encoding='utf-8', newline='') as f: f.write(review)
             data = (json.dumps(record, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
             with target.open('xb') as f: f.write(data)
@@ -433,7 +458,7 @@ def main():
                 f.write(json.dumps(assessment, indent=2, ensure_ascii=False) + '\n')
             manifest['businessRules'] = {'path': args.record, 'sha256': sha(data)}
             atomic_register(snapshot, manifest_path, (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
-            print(json.dumps({'status': 'pending', 'review': args.review, 'record': args.record, 'practiceAssessment': report.name, 'grantsApproval': False}))
+            print(json.dumps({'status': 'pending', 'review': args.review, 'record': args.record, 'practiceAssessment': report.name, 'documents': directory, 'grantsApproval': False}))
         else:
             # Reuse the hardened snapshot/scope route for check-only operation.
             import readiness

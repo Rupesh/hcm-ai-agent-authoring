@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 590,
+  "expectedOfflineTests": 594,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -139,7 +139,7 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "0c34b050b84cd24b86f50770e6e8319870e451632d57749b8e199eb74e1b02ca",
+      "sha256": "6bec8e6e3dca71a46afcaec1d7a56abf383e5c29fdebb07ef1bf34c367373b02",
       "component": "entry"
     },
     {
@@ -217,7 +217,13 @@
     {
       "source": "authoring/business-rule-confirmation.md",
       "target": "authoring/business-rule-confirmation.md",
-      "sha256": "6c8fe7c38b7573f823068bc0868a7dc9e3b23e34156478e56a439879f14e4af7",
+      "sha256": "d212d3dd9f1e005c2a92912cf9f15409e2c1d36151c5f8536e4cbd9fb0c2e30b",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/document-standard.md",
+      "target": "authoring/document-standard.md",
+      "sha256": "b39fbe3816f2dc985f7795dd7d67ef00c06f9db9041bf62ce30474587c770876",
       "component": "authoring"
     },
     {
@@ -235,7 +241,7 @@
     {
       "source": "authoring/guided-authoring.md",
       "target": "authoring/guided-authoring.md",
-      "sha256": "d3c1d278b4daf184c283a93c2a1403ebfbcbfcffc1f31db79956ee03eb30baec",
+      "sha256": "b2b2e2f3cbb576798ab726bc857356b0d262f8485a680a7025dde0f2718d68dd",
       "component": "authoring"
     },
     {
@@ -343,7 +349,13 @@
     {
       "source": "core/business_rules.py",
       "target": "core/business_rules.py",
-      "sha256": "f35995809ed9a01befad0d24f5926bf45eebe8a1ad2c2410c6327551e8e1f766",
+      "sha256": "657f875fc078c8763adcfc03a429f248b7b111d4ecc5736f9517da4baee6735e",
+      "component": "core"
+    },
+    {
+      "source": "core/document_standard.py",
+      "target": "core/document_standard.py",
+      "sha256": "f0121e80b1b663e937480e07b6e2e80a07caf21e949d6767a496408fa2c2e44a",
       "component": "core"
     },
     {
@@ -373,7 +385,7 @@
     {
       "source": "core/readiness.py",
       "target": "core/readiness.py",
-      "sha256": "3ef183653b3d362bbf429070d20f8409c0bd48abc01dde6a543a0295f09cfc72",
+      "sha256": "43d7cc46ebf4dc31178e6874561050790ab0b1965e14032b96b334e516a8b1eb",
       "component": "core"
     },
     {
@@ -397,7 +409,7 @@
     {
       "source": "core/workflow_documents.py",
       "target": "core/workflow_documents.py",
-      "sha256": "e7bae854ab964d20b0153bd12c498f76964e854b06cb55c2aaf31cfcfe43a45c",
+      "sha256": "be33c9e1250254d762a773059e27811484b59cacd9f27605e26191eb25039e72",
       "component": "core"
     },
     {
@@ -1129,7 +1141,7 @@
     {
       "source": "schemas/business-rule-confirmation.schema.json",
       "target": "schemas/business-rule-confirmation.schema.json",
-      "sha256": "ec56b94ccf32421aa9965e4401c98a1e7d9b291a0b27d144157c087e1a24c8bf",
+      "sha256": "89652268b360aadd0a3fff23b7806fca11f026c97adb6d2d352b50e220300566",
       "component": "schemas"
     },
     {
@@ -1165,7 +1177,7 @@
     {
       "source": "schemas/readiness.schema.json",
       "target": "schemas/readiness.schema.json",
-      "sha256": "9ed3008e6fbf851d785c8891a8bb7219e16673f77d14219116df9b7638c3af76",
+      "sha256": "c950c3897ad41544cced017432fff80ba379c06d9e73e1cc40458fa418fbfded",
       "component": "schemas"
     },
     {
@@ -1297,7 +1309,7 @@
     {
       "source": "tests/business_rules_stub.py",
       "target": "tests/business_rules_stub.py",
-      "sha256": "cdde0b3e5ccdac864bf0198489e43f3b6db283233b709115978cf54fd08ace88",
+      "sha256": "820dc1051a501680de4a1c9bd39cfba979ad3c83adce57b3bfee4bfb5410f8e1",
       "component": "tests"
     },
     {
@@ -1501,7 +1513,7 @@
     {
       "source": "tests/test_business_rules.py",
       "target": "tests/test_business_rules.py",
-      "sha256": "2d5b8b74747e66de5c3487e384d53acb389a0529abbafebce47d35aa24b2bafa",
+      "sha256": "8cb6c8b9ddf26566c49dd9abf76d9c8fb24e04e7567f431b77a9b70db8cb4e36",
       "component": "tests"
     },
     {
@@ -1627,7 +1639,7 @@
     {
       "source": "tests/test_workflow_documents.py",
       "target": "tests/test_workflow_documents.py",
-      "sha256": "33a264bddaa1071179dcbc0720ea12547b556ca100f5a997bac9c1b1efe9e902",
+      "sha256": "4d99b1128ab1fde26569fed24f4cc4c71633b1759a3c5176238881758d5a67dc",
       "component": "tests"
     },
     {
