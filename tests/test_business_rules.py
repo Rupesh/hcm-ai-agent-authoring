@@ -30,6 +30,9 @@ def synthetic_prompt(root, name=None):
         payload += json.dumps({'workflowName': name}).encode()
     (folder / 'final-prompt.md').write_bytes(payload)
     review, _, _ = gate.prompt_assurance(root, 'template')
+    review['assessment']['inputCoverage'] = 'FULL_INPUT'
+    for row in review['assessment']['checks'].values():
+        row.update(status='CLEAR', location='Synthetic fixture', basis='Fixture behavior only')
     review.update(author='synthetic author', reviewer='fixture reviewer', reviewDate='2026-12-17',
                   coverage=samples)
     key = next(k for k, content in data.items() if k.endswith('.md') and content.strip())
@@ -48,6 +51,88 @@ def synthetic_prompt(root, name=None):
 
 
 class BusinessRuleTests(unittest.TestCase):
+    def test_profile_review_gate(self):
+        review = synthetic_prompt(self.root)
+        target = self.root / 'handoff/prompt-review.json'
+        for change in (lambda a: a.pop('assessment'),
+                       lambda a: a['assessment'].update(inputCoverage='PARTIAL_INPUT'),
+                       lambda a: a['assessment']['checks'].pop('R18'),
+                       lambda a: a['assessment']['policy'].update(path='fusion_claw'),
+                       lambda a: a['assessment']['checks']['R10'].update(status='NOT_APPLICABLE')):
+            changed = copy.deepcopy(review)
+            change(changed)
+            target.write_text(json.dumps(changed), encoding='utf8')
+            with self.assertRaises(ValueError):
+                gate.prompt_assurance(self.root, 'review')
+
+    def test_critical_and_mandatory_findings(self):
+        policy = gate.reviewer_module()
+        for path in policy.PATHS:
+            expected = policy.template(path)
+            for key, severity in [('R09', 'CRITICAL'), ('R16', 'LOW'), ('R17', 'MEDIUM'),
+                                  ('R18', 'HIGH'), ('R19', 'LOW'), ('R20', 'LOW')]:
+                current = copy.deepcopy(expected)
+                current['inputCoverage'] = 'FULL_INPUT'
+                for row in current['checks'].values():
+                    row.update(status='CLEAR', basis='Test only', location='Test section')
+                current['checks'][key].update(status='ISSUE', owner='Prompt', severity=severity,
+                    material=False, remedy='Correct conflict', regression='Check exclusion')
+                self.assertEqual(policy.evaluate(current, expected, 'Example')['blocked'], [key])
+
+    def test_deferred_capability_requires_stop(self):
+        policy = gate.reviewer_module()
+        record = synthetic_prompt(self.root)['assessment']
+        expected = policy.template('workflow')
+        row = record['checks']['R15']
+        row.update(status='NEEDS_CONTEXT', owner='Tool/API', regression='Verify coverage',
+                   remedy='Verify before use')
+        with self.assertRaises(ValueError):
+            policy.enforce(record, expected, row['remedy'])
+        row.update(stopRule='verify_before_use')
+        self.assertEqual(policy.enforce(record, expected, row['remedy'])['verifyBeforeUse'], ['R15'])
+        with self.assertRaises(ValueError):
+            policy.enforce(record, expected, 'Missing obligation')
+        record['policy'] = policy.template('workflow', 'implementation')['policy']
+        with self.assertRaises(ValueError):
+            policy.enforce(record, record, row['remedy'])
+
+    def test_implementation_review_stale_definition(self):
+        synthetic_prompt(self.root)
+        proof, _, _ = gate.prompt_assurance(self.root)
+        folder = self.root / 'handoff'
+        studio = self.root / 'studio'
+        studio.mkdir(exist_ok=True)
+        definition = studio / 'sample.json'
+        definition.write_text('{"test":true}')
+        (folder / 'implementation-inputs.json').write_text('["studio/sample.json"]')
+        (folder / 'verified-design.md').write_text('Synthetic design evidence')
+        record = gate.implementation_check(self.root, proof, scaffold=True)
+        record.update(author='Fixture author', reviewer='Fixture reviewer', reviewDate='2026-12-17')
+        record['assessment']['inputCoverage'] = 'FULL_INPUT'
+        for row in record['assessment']['checks'].values():
+            row.update(status='CLEAR', location='Fixture', basis='Synthetic evidence')
+        (folder / 'implementation-review.json').write_text(json.dumps(record))
+        self.assertEqual(gate.implementation_check(self.root, proof, target=definition)['blocked'], [])
+        other = studio / 'different.json'
+        other.write_text('{}')
+        with self.assertRaises(ValueError):
+            gate.implementation_check(self.root, proof, target=other)
+        definition.write_text('{"test":false}')
+        with self.assertRaises(ValueError):
+            gate.implementation_check(self.root, proof)
+
+    def test_transport_correction_invalidates_review(self):
+        policy = gate.reviewer_module()
+        raw = b'\xef\xbb\xbfKeep all decisions\r\n'
+        review = dict(promptSha256=policy.digest(raw), assessment=policy.template('workflow'))
+        review['assessment']['inputCoverage'] = 'FULL_INPUT'
+        row = review['assessment']['checks']['R02']
+        row.update(status='ISSUE', severity='LOW', owner='Prompt', repair='normalize_text_transport')
+        corrected = policy.correction(raw, review)
+        self.assertEqual(corrected, b'Keep all decisions\n')
+        with self.assertRaises(ValueError):
+            policy.correction(corrected, review)
+
     def setUp(self):
         self.f = test_readiness.ReadinessTests()
         self.f.setUp()

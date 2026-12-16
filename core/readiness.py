@@ -834,6 +834,22 @@ def prompt_inputs(workspace, snapshot):
     return data, required
 
 
+def reviewer_module():
+    spec = importlib.util.spec_from_file_location('_hcm_reviewer', Path(__file__).with_name('prompt_reviewer.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def implementation_check(workspace, proof, *, scaffold=False, target=None):
+    workspace = Path(workspace).resolve()
+    snapshot = Snapshot(workspace)
+    result = reviewer_module().implementation(workspace, proof, snapshot.read, local_file,
+                                              scaffold=scaffold, target=target)
+    snapshot.assert_current()
+    return result
+
+
 def prompt_check(workspace, snapshot, *, template=False, confirmed=False, workflow_name=None):
     """Review the exact outgoing bytes. Original instruction approval is a separate decision."""
     def require(ok, reason):
@@ -861,6 +877,12 @@ def prompt_check(workspace, snapshot, *, template=False, confirmed=False, workfl
             '', 'tbd', 'pending', 'unassessed', 'unknown', 'todo'}
 
     data, required = prompt_inputs(workspace, snapshot)
+    state = snapshot.object(workspace / 'state.json')
+    manifest = snapshot.object(local_file(workspace, state['artifacts']['readiness']))
+    route = authoring_route(manifest['artifactProfile'], manifest['features'], manifest['builderRoute'])
+    require(route, 'Unknown prompt review path')
+    policy = reviewer_module()
+    assessment = policy.template(route['path'])
     require((workspace / 'handoff/final-prompt.md').is_file(), 'Prepare the final prompt before review')
     raw = read('final-prompt.md')
     prompt = raw.decode('utf-8-sig')
@@ -868,7 +890,7 @@ def prompt_check(workspace, snapshot, *, template=False, confirmed=False, workfl
     context = dict(policy=PROMPT_POLICY, instructionDigest=snapshot.approved_digest,
                    sourceHashes={k: sha(v) for k, v in data.items()}, promptSha256=sha(raw))
     if template:
-        scaffold = dict(context, author='', reviewer='', reviewDate='',
+        scaffold = dict(context, author='', reviewer='', reviewDate='', assessment=assessment,
                         coverage={k: '' for k in sorted(required)}, dimensions={
                             'P'+str(i): dict(status='unassessed', severity='', finding='',
                                               source='', quote='', promptQuote='')
@@ -899,7 +921,10 @@ def prompt_check(workspace, snapshot, *, template=False, confirmed=False, workfl
                 'Missing explicit behavior for ' + key)
     if workflow_name is not None:
         require(workflow_name in prompt, 'Include the workflow name in the reviewed prompt')
+    require(isinstance(review.get('assessment'), dict), 'Independent R01 through R20 review required')
+    findings = policy.enforce(review['assessment'], assessment, prompt)
     result = dict(policy=PROMPT_POLICY, reviewer=reviewer, dimensions=len(rows),
+                  path=route['path'], assessment=findings,
                   coverage=len(required), promptSha256=sha(raw),
                   reviewSha256=sha(read('prompt-review.json')), confirmed=False)
     if confirmed:
@@ -1000,7 +1025,8 @@ def export(workspace, output, *, package=False, workflow_name=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["check", "export", "generate", "package", "route",
-                                              "prompt-template", "prompt-review", "prompt-confirmed"])
+                                              "prompt-template", "prompt-review", "prompt-confirmed",
+                                              "implementation-template", "implementation-review", "prompt-correct"])
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--purpose", choices=list(PURPOSES), default="instruction_handoff")
     parser.add_argument("--output", type=Path)
@@ -1010,6 +1036,29 @@ def main():
     if args.workflow_name is not None and args.operation != "package":
         parser.error("--workflow-name requires package")
     try:
+        if args.operation == "prompt-correct":
+            root = args.workspace.resolve(strict=True)
+            folder = root / "handoff"
+            if folder.resolve() != folder or (folder / "prompt-confirmation.json").exists():
+                raise ValueError("Preserve confirmed prompts and work in a new revision")
+            module = reviewer_module()
+            raw = local_file(root, "handoff/final-prompt.md").read_bytes()
+            evidence = local_file(root, "handoff/prompt-review.json").read_bytes()
+            review = json.loads(evidence, object_pairs_hook=module.unique)
+            candidate = module.correction(raw, review)
+            history = folder / ("revision-" + module.digest(evidence))
+            history.mkdir(exist_ok=False)
+            (history / "original.md").write_bytes(raw)
+            (history / "review.json").write_bytes(evidence)
+            (history / "candidate.md").write_bytes(candidate)
+            print(json.dumps(dict(ready=False, candidate=history.name + "/candidate.md",
+                                  nextStep="Repeat independent review on the corrected text")))
+            return 0
+        if args.operation.startswith("implementation-"):
+            proof, _, _ = prompt_assurance(args.workspace)
+            print(json.dumps(implementation_check(args.workspace, proof,
+                  scaffold=args.operation == "implementation-template"), indent=2))
+            return 0
         if args.operation.startswith("prompt-"):
             proof, _, _ = prompt_assurance(args.workspace, args.operation[7:])
             print(json.dumps(proof, indent=2))

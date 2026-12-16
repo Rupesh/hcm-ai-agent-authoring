@@ -115,7 +115,14 @@ def check(command, studio, *, journal_lock_held=False):
             if result["status"] not in {"observed_pass", "bounded_triage"}:
                 return {"ok": False, "errorCode": "BUILDER_INVESTIGATION_STOP", "assessment": result}
         try:
-            load_module('readiness').prompt_assurance(case)
+            gate = load_module('readiness')
+            proof, _, _ = gate.prompt_assurance(case)
+            if (command[0].startswith(('run-', 'record-', 'do-save-', 'publish-', 'deploy-'))
+                    or load_module('atlas_effects').runtime_required(command)):
+                filename = load_module('atlas_effects').option(command, '--file')
+                if command[0].startswith('do-save-') and not filename:
+                    raise ValueError('A single reviewed definition is required for save')
+                gate.implementation_check(case, proof, target=studio / filename if filename else None)
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             return {"ok": False, "errorCode": "FINAL_PROMPT_REQUIRED", "reason": str(exc)}
         return {"ok": True, "disposition": "managed_preflight_passed",
