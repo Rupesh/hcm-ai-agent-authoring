@@ -65,6 +65,8 @@ def source_paths(state, manifest):
     a = state['artifacts']
     result = {'request': a.get('request', 'request.md'), 'decisions': a.get('decisions', 'decisions.md'),
               'requirements': a['requirements'], 'specification': a['workflow-spec']}
+    if 'spec-kit-review' in a:
+        result['specKitReview'] = a['spec-kit-review']
     if manifest.get('artifactProfile') == 'agentic_application':
         result['experience'] = manifest['instructionContract']['experienceContract']['path']
     return result
@@ -101,6 +103,59 @@ def digest(record):
                           sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
 
 
+def validate_spec_kit(record, texts, *, before_review=False):
+    """Validate declared evidence only. This checkpoint never runs an extension."""
+    if 'specKitReview' not in texts:
+        require(not before_review, 'No Spec Kit decision record for this case')
+        return  # Legacy dossier without the Stage 2 artifact role.
+    review = parse(texts['specKitReview'].encode('utf-8'))
+    require(set(review) == {'schemaVersion', 'case', 'requirementsVersion', 'offer', 'choice',
+                            'response', 'outcome', 'reviewEvidence', 'continueResponse', 'findings'}
+            and review['schemaVersion'] == '1.0', 'Invalid Spec Kit review record')
+    require(text(record['versions']['requirements']) and review['case'] == record['case'] and
+            review['requirementsVersion'] == record['versions']['requirements'],
+            'Offer Spec Kit for the current case and requirements version')
+
+    def quote(value):
+        require(text(value) and value in texts['decisions'], 'Quote actual Spec Kit dialogue in decisions')
+
+    quote(review['offer'])
+    require(review['choice'] in ('declined', 'accepted'), 'Await explicit Spec Kit choice')
+    quote(review['response'])
+    require(review['response'] != review['offer'], 'Record a separate user response')
+    findings = review['findings']
+    require(isinstance(findings, list), 'Expected a list of review findings')
+    outcome = review['outcome']
+    if before_review:
+        require(review['choice'] == 'accepted' and outcome == 'pending' and not findings
+                and review['reviewEvidence'] is None and review['continueResponse'] is None,
+                'Only explicit consent for an outstanding review permits the manual step')
+        return
+    if review['choice'] == 'declined':
+        require(outcome == 'skipped' and not findings and review['reviewEvidence'] is None
+                and review['continueResponse'] is None, 'Declined Spec Kit must stay skipped')
+        return
+    require(outcome in ('unavailable', 'completed'), 'Resolve the requested review first')
+    quote(review['reviewEvidence'])
+    if outcome == 'unavailable':
+        require(not findings, 'Unavailable Spec Kit cannot have findings')
+        quote(review['continueResponse'])
+        require(review['continueResponse'] != review['response'], 'Record the fallback decision separately')
+        return
+    require(review['continueResponse'] is None, 'Unexpected fallback response')
+    for item in findings:
+        require(isinstance(item, dict) and set(item) == {'finding', 'decision', 'response', 'appliedText'}
+                and item['decision'] in ('accepted', 'rejected'), 'Resolve each finding with the owner')
+        quote(item['finding'])
+        quote(item['response'])
+        require(item['response'] != review['response'], 'Review consent cannot approve a finding')
+        if item['decision'] == 'accepted':
+            require(text(item['appliedText']) and item['appliedText'] in texts['requirements'],
+                    'Trace the accepted change to the current requirement')
+        else:
+            require(item['appliedText'] is None, 'Rejected finding cannot claim a change')
+
+
 def payload(record, state, manifest, texts):
     require(set(record) == BASE and record['schemaVersion'] == '1.0' and record['policyVersion'] == POLICY,
             'Unknown business-rule confirmation contract')
@@ -113,6 +168,7 @@ def payload(record, state, manifest, texts):
     require(all(versions[k] == state['versions'][k] == manifest['versions'][k] for k in ('requirements', 'specification')),
             'Business-rule source versions changed; review again')
     require(set(record['sources']) == set(source_paths(state, manifest)), 'Missing canonical business-rule sources')
+    validate_spec_kit(record, texts)
     ids = set(re.findall(r'^\|\s*(REQ-\d{3})\s*\|', texts['requirements'], re.M))
     require(ids, 'Business-rule review needs requirement IDs')
     require(isinstance(record['rules'], list) and record['rules'], 'Business-rule list is missing')
@@ -271,7 +327,7 @@ def assess(workspace, state, manifest, reader=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation', choices=['prepare', 'check'])
+    parser.add_argument('operation', choices=['prepare', 'check', 'review-choice'])
     parser.add_argument('--workspace', required=True, type=Path)
     parser.add_argument('--draft', type=Path)
     parser.add_argument('--record', default='business-rule-confirmation.json')
@@ -284,6 +340,18 @@ def main():
         state = parse(snapshot.read(workspace / 'state.json'))
         manifest_path = local(workspace, state['artifacts']['readiness'])
         manifest = parse(snapshot.read(manifest_path))
+        if args.operation == 'review-choice':
+            readiness.scope_module().check_case(workspace, manifest, snapshot)
+            version = state['versions']['requirements']
+            require(text(version) and version == manifest['versions']['requirements'], 'Set current requirements version')
+            paths = source_paths(state, manifest)
+            texts = {k: snapshot.read(local(workspace, v)).decode('utf-8-sig')
+                     for k, v in paths.items() if k in ('decisions', 'specKitReview')}
+            validate_spec_kit({'case': {k: state[k] for k in ('customerContext', 'useCase')},
+                               'versions': {'requirements': version}}, texts, before_review=True)
+            snapshot.assert_current()
+            print(json.dumps({'status': 'choice_recorded', 'invoked': False, 'grantsApproval': False}))
+            return 0
         if args.operation == 'prepare':
             readiness.scope_module().check_case(workspace, manifest, snapshot)
             require(args.draft is not None, 'Supply the coordinator-authored business-rule draft')

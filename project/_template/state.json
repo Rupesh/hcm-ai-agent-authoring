@@ -15,6 +15,7 @@
     "artifacts": "prompt_only"
   },
   "artifacts": {
+    "spec-kit-review": "spec-kit-review.json",
     "readiness": "readiness.json",
     "quality-review": "quality-review.json",
     "requirements": "requirements.md",

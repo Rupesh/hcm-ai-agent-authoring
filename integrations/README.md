@@ -15,7 +15,7 @@ For this installation, follow [local configuration and validation](configuration
 - [FSCR context](fscr/context.md) establishes customer configuration through its selected routed workflows.
 - [AI Studio handoff](aistudio/README.md) establishes artifact capabilities and performs approved builds through the bundled CLI.
 
-Optional development tooling includes the [Spec Kit extension](spec-kit/README.md), which can register an HCM intake command in a Spec Kit project using Codex. The HCM router and review records remain the authority for authoring.
+Optional development tooling includes the [Spec Kit extension](spec-kit/README.md), which can register separate HCM intake and explicitly requested review commands in a Spec Kit project using Codex. The HCM router and review records remain the authority for authoring.
 
 The managed Studio launcher now applies [builder controls](../core/builder_controls.py) for current instruction handoff and registered investigation stops before changes/runs. The solution-owned FSCR organization adapter rejects post-handoff discovery before transport. See [bounded investigation](builder-investigation.md) for index setup and limits; these managed checks do not intercept direct package calls.
 

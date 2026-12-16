@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 576,
+  "expectedOfflineTests": 582,
   "files": [
     {
       "source": ".gitattributes",
@@ -115,7 +115,7 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "0845fbb038e826e9cf8c3cf77e89d0e98cb4215370aada151b836245c24cebbf",
+      "sha256": "b72ee4d02ec11e5b99a7a79d7bda2391a8eff35dc2d523ec5f8283cba9c1c4fd",
       "component": "entry"
     },
     {
@@ -145,7 +145,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "c0f124931187f7baeb4d26e198561b834262c71d13b60aee849e6c7fe61a5126",
+      "sha256": "96bd61378e4ed0d5fc145aabf5cf495fd3c9ef1d4cce09838233c372f1bab158",
       "component": "entry"
     },
     {
@@ -211,7 +211,7 @@
     {
       "source": "authoring/guided-authoring.md",
       "target": "authoring/guided-authoring.md",
-      "sha256": "72771a440299403dcf889887c988f512efe4c72d2df405700d0ee994788835b3",
+      "sha256": "5855a592595ac88b1a63db53fef82b25a5d8605e68bccea80db4f587c4c62121",
       "component": "authoring"
     },
     {
@@ -236,6 +236,12 @@
       "source": "authoring/scope-control.md",
       "target": "authoring/scope-control.md",
       "sha256": "d4e61c059a5a44afe4b2287b5328aa444e1919aa3c37198a0aa7a897d1fb7b39",
+      "component": "authoring"
+    },
+    {
+      "source": "authoring/spec-kit-review.md",
+      "target": "authoring/spec-kit-review.md",
+      "sha256": "7ef364b7ec1b18e9a37c1ced2b0907de137d96d7b74b3f2138dcdda883dd6cad",
       "component": "authoring"
     },
     {
@@ -313,7 +319,7 @@
     {
       "source": "core/business_rules.py",
       "target": "core/business_rules.py",
-      "sha256": "586ce60ee0235c52f1c86ad61aa4fe093b9be59072a0928d8531f246ff9227a0",
+      "sha256": "98cdcd8f3d5e7b6be7efb6e9bc16ee7d70d5057247c2fd950d417dd3c07113f5",
       "component": "core"
     },
     {
@@ -391,7 +397,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "5b84babf7e84b13ddb3082096ba1a0997f38f0123bd77b9a964b4bdb638e6451",
+      "sha256": "dc78d22bb21c8c1488c7c02b21d109017bbd6da490474d9fe9eb1837c2c02b91",
       "component": "docs"
     },
     {
@@ -571,7 +577,7 @@
     {
       "source": "evals/persona-and-scope-scenarios.md",
       "target": "evals/persona-and-scope-scenarios.md",
-      "sha256": "1fbb010ba0735e8d44b29bc80b52fbf8c3570a740740f3fa405fc02bbace0092",
+      "sha256": "34e606896ee71b27402ba08d7f348cd16bb52d4bd4dbedf605e248293589c070",
       "component": "evals"
     },
     {
@@ -787,7 +793,7 @@
     {
       "source": "integrations/README.md",
       "target": "integrations/README.md",
-      "sha256": "7bf09414ea73b13783882f2bd614c387d1c964f6b9369c50e3062787e1d7aae2",
+      "sha256": "16e2d0ef2742d0cf2378c729431ebbf86f832ff24994385767aeb0e980b1c4af",
       "component": "integrations"
     },
     {
@@ -889,7 +895,7 @@
     {
       "source": "integrations/spec-kit/README.md",
       "target": "integrations/spec-kit/README.md",
-      "sha256": "4c116c54ce3d122a3d5049d3248bd67c2762f9f77226db0ae2a25efd651a8e6f",
+      "sha256": "8656e8386601a0f37b4af9f597cfb27cb617262285fa361a06413a4f3696f16a",
       "component": "integrations"
     },
     {
@@ -899,9 +905,15 @@
       "component": "integrations"
     },
     {
+      "source": "integrations/spec-kit/commands/review.md",
+      "target": "integrations/spec-kit/commands/review.md",
+      "sha256": "e144f616c593fb12beaba5f717ff5b6bb81eac743733a2991416160238edb23f",
+      "component": "integrations"
+    },
+    {
       "source": "integrations/spec-kit/extension.yml",
       "target": "integrations/spec-kit/extension.yml",
-      "sha256": "259080ff43db4db831a93345ec8ccd4a3b5942250686db084f61696f22881247",
+      "sha256": "089def3c69a9b9893906af67d77d707a911abf04c307b75a83dfbf902e2c818d",
       "component": "integrations"
     },
     {
@@ -931,7 +943,7 @@
     {
       "source": "project/_template/README.md",
       "target": "project/_template/README.md",
-      "sha256": "9544e5b2aa3a9b20ca7968ce26b0b96f874fd8c4bdb66d6ceff44dc4defcc4b3",
+      "sha256": "be14d6397887f4bdc2fd3bebcd946dfbce41f769228dfe126d5bd7158190dc93",
       "component": "project"
     },
     {
@@ -983,9 +995,15 @@
       "component": "project"
     },
     {
+      "source": "project/_template/spec-kit-review.json",
+      "target": "project/_template/spec-kit-review.json",
+      "sha256": "9a00505246deeff83ebffb21b64982a2f6f821938ff57663f03b45066fb287e3",
+      "component": "project"
+    },
+    {
       "source": "project/_template/state.json",
       "target": "project/_template/state.json",
-      "sha256": "57b571521720730caff3b418564665e4289fa155a3806ce7808667bb48b5a206",
+      "sha256": "35833a98fe7bf7fd3d919c820260dd482b88d0920ef551d8644836c4ec84cef6",
       "component": "project"
     },
     {
@@ -1069,7 +1087,7 @@
     {
       "source": "schemas/business-rule-confirmation.schema.json",
       "target": "schemas/business-rule-confirmation.schema.json",
-      "sha256": "f8813073409829c7f2c8aa6b67b50b6e970b379e29a75abc920d9546222373af",
+      "sha256": "ec56b94ccf32421aa9965e4401c98a1e7d9b291a0b27d144157c087e1a24c8bf",
       "component": "schemas"
     },
     {
@@ -1550,6 +1568,12 @@
       "source": "tests/test_semantic_packets.py",
       "target": "tests/test_semantic_packets.py",
       "sha256": "e728c3f5854a00aa2e3087eb68984f3ed48a7ac0dab5cb9a5671c3e51d0946d8",
+      "component": "tests"
+    },
+    {
+      "source": "tests/test_spec_kit_review.py",
+      "target": "tests/test_spec_kit_review.py",
+      "sha256": "6018858759990447105d7eaaa34dabad5cde97fb28c742e2ca348379f68d1254",
       "component": "tests"
     },
     {

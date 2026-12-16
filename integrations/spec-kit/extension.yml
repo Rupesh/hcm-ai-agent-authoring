@@ -2,8 +2,8 @@ schema_version: "1.0"
 extension:
   id: hcm-authoring
   name: HCM AI Agent authoring
-  version: "0.1.0"
-  description: Start HCM requirements intake from an explicitly selected source.
+  version: "0.2.0"
+  description: Start intake or review a selected draft on explicit request.
 requires:
   speckit_version: "==1.4.5"
 provides:
@@ -11,3 +11,6 @@ provides:
     - name: speckit.hcm-authoring.intake
       file: commands/intake.md
       description: Route a requirement source into HCM AI Agent authoring for draft intake.
+    - name: speckit.hcm-authoring.review
+      file: commands/review.md
+      description: Review one explicitly authorized HCM requirement draft and return advisory findings.

@@ -2,7 +2,7 @@
 
 Stage one packages an original, optional [Spec Kit extension](https://github.github.io/spec-kit/extensions/developing.html) for Codex. Use `$speckit-hcm-authoring-intake` to bring an explicitly selected requirement into the existing HCM router. A Spec Kit draft file is one supported source alongside ordinary requirement text and files. Spec Kit provides command packaging and registration. The HCM repo owns requirements, functional decisions, approvals and the AI Studio handoff.
 
-A namespaced extension adds this entry point alongside normal development commands. A preset would change existing Spec Kit commands or templates, and a workflow overlay would couple HCM review to the upstream implementation sequence. Revisit either if the intake integration proves a need for shared template selection or step automation. The extension exports one prompt command and has no scripts, hooks, package-folder references or copied upstream assets.
+Stage 2 adds `$speckit-hcm-authoring-review` for an explicitly requested, advisory review after discussion. See [the offer and evidence process](../../authoring/spec-kit-review.md). Both commands are prompt-only. There are no hooks or automatic invocations. Refresh existing registrations to expose both commands.
 
 ## Windows setup and registration check
 
@@ -10,8 +10,8 @@ Run from the HCM AI Agent authoring checkout with Python 3.11+ and the Codex CLI
 
 ```powershell
 $hcmRoot = (Get-Location).Path
-$stageRoot = Join-Path $hcmRoot 'tmp/speckit-stage1-check'
-if (Test-Path -LiteralPath $stageRoot) { throw 'Choose a fresh stage-one directory.' }
+$stageRoot = Join-Path $hcmRoot 'tmp/speckit-stage2-check'
+if (Test-Path -LiteralPath $stageRoot) { throw 'Choose a fresh stage-two directory.' }
 python -m venv (Join-Path $stageRoot 'venv')
 if ($LASTEXITCODE -ne 0) { throw 'Could not create the Spec Kit virtual environment.' }
 $stagePython = Join-Path $stageRoot 'venv/Scripts/python.exe'
@@ -25,6 +25,9 @@ Push-Location -LiteralPath $registration
 try {
     & $specify extension add --dev (Join-Path $hcmRoot 'integrations/spec-kit')
     if ($LASTEXITCODE -ne 0) { throw 'Spec Kit could not register the HCM extension.' }
+    if (!(Test-Path -LiteralPath '.agents/skills/speckit-hcm-authoring-review/SKILL.md' -PathType Leaf)) {
+        throw 'The Codex review skill is missing.'
+    }
     & $specify extension list
     if ($LASTEXITCODE -ne 0) { throw 'Spec Kit could not list registered extensions.' }
     if (!(Test-Path -LiteralPath '.agents/skills/speckit-hcm-authoring-intake/SKILL.md' -PathType Leaf)) {
@@ -39,7 +42,7 @@ Open that registration project in Codex for the optional invocation check. Invok
 
 For an existing Spec Kit project with the Codex integration active, an administrator can instead run `specify extension add --dev <absolute-path-to-hcm-authoring>/integrations/spec-kit` from that project. On command changes, review the source diff, remove the old registered copy and install the updated local copy. For rollback, run `specify extension remove hcm-authoring` in the same registration project and check that the generated skill is gone. HCM cases can continue through the regular Codex chat entry point. [Extension setup and removal](https://github.github.io/spec-kit/extensions/cli.html)
 
-For this optional integration, validate registration/removal/reinstall against the selected Specify and Python versions in a disposable project. Verify removal preserves unrelated skills and reinstall produces a single HCM command with the expected prompt body. Repeat after source/version changes. The framework offline suite does not establish real Specify registration or live Codex invocation.
+For this optional integration, validate registration/removal/reinstall against the selected Specify and Python versions in a disposable project. Verify removal preserves unrelated skills and reinstall produces one copy of each HCM command with the expected prompt body. Repeat after source/version changes. The framework offline suite does not establish real Specify registration or live Codex invocation.
 
 ## Stage boundary
 

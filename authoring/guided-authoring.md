@@ -42,6 +42,8 @@ Completion: consequential answers survive a new chat, including exact limits, ex
 
 ## 4. Synthesize and review
 
+After clarification and before confirming the final rules, apply the [Spec Kit offer and decision process](spec-kit-review.md). Never launch Spec Kit automatically.
+
 For future workflows, apply [efficient prompt guidance](prompt-efficiency.md) and [the review record](../templates/workflow-prompt-review.md). Resolve the closed business intent set, variants/compound meaning, required inputs, record scope and output/failure behavior during authoring. Delegate capability coverage, supported names and a justified node/call budget to aistudio. Review concise findings before finalizing the instruction, and map them to the existing seven checks; do not add a technical questionnaire or require implemented schemas to complete business intake.
 
 Before generating or finalizing the instruction, apply [the final business-rule confirmation checkpoint](business-rule-confirmation.md) for Workflow, Agentic App and Fusion Claw. Present the complete plain-language rules and proposals, resolve open choices and obtain explicit current-version confirmation. Then prepare the self-contained Studio instruction and run `core/readiness.py check --purpose instruction_review`. After it passes, present the business review and obtain exact-version instruction approval. Export with the instruction handoff gate. Aistudio then prepares the detailed technical build prompt for its own review before artifact creation. A new business conflict returns only that choice to clarification.

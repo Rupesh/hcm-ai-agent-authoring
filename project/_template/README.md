@@ -59,3 +59,5 @@ Copy fscr-intake.json with this starter. Its not_offered/pending values intentio
 ## Final business-rule checkpoint
 
 Apply [business-rule confirmation](../../authoring/business-rule-confirmation.md) across Workflow, Agentic App and Fusion Claw before instruction generation/finalization. Require BUSINESS_RULES_CONFIRMED separately from exact-version instruction approval. The supported readiness/export route rejects missing or stale confirmation. Preserve existing baselines; migrate a resumed case only through explicit review, never by copying prior approval.
+
+Use the [optional Spec Kit review checkpoint](../../authoring/spec-kit-review.md) before final confirmation. Keep the starter decision pending until the owner responds.

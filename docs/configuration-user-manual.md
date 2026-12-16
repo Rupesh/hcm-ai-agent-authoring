@@ -2,6 +2,12 @@
 
 This is the portable enterprise deployment and user guide. Consult the exact candidate validation receipt for tested source/runtime scope. Offline validation on a clean local tree does not establish another customer server or live Oracle access.
 
+### Optional requirement review
+
+At the end of discussion the assistant offers a Spec Kit review and explains what it could catch in your case. Ask for an example, request the review, or continue without it. Declining carries no penalty. You choose which recommendations to apply. The assistant never invokes Spec Kit automatically. If it is unavailable, you can continue with the standard HCM review.
+
+Administrators can follow the [registration guide](../integrations/spec-kit/README.md). Coordinators use the [decision record](../authoring/spec-kit-review.md). No registration is required to decline.
+
 ### Switching projects in Codex
 
 Open the cloned repository folder in Codex and start a fresh chat.

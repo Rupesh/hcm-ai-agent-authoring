@@ -143,7 +143,7 @@ ATLAS is the primary built-workflow/application backend. **No sanitized native A
 | Reference | Adoption status |
 | --- | --- |
 | [Matt Pocock skills](https://github.com/mattpocock/skills) | Selected interviewing/documentation practices adapted; no required plugin. [Adaptation and attribution](references/authoring-practices.md). |
-| [Spec Kit](https://github.com/github/spec-kit) | Optional framework-owned intake extension; separate CLI and per-installation registration. [Integration](integrations/spec-kit/README.md). |
+| [Spec Kit](https://github.com/github/spec-kit) | Optional intake and [requirements review](authoring/spec-kit-review.md). The assistant offers a review before confirmation and never invokes Spec Kit automatically. Separate registration is required. [Integration](integrations/spec-kit/README.md). |
 | [Harbor](https://github.com/harbor-framework/harbor) | Local verifier smoke only; Harbor and isolated model trials have not run. [Scope](evals/harbor/README.md). |
 | [Langfuse](https://github.com/langfuse/langfuse) | Not adopted/deployed; portable evaluation concepts only, no telemetry or data export. [Decision](docs/langfuse-enhancement-reference.md). |
 | Other QA practices | Selective requirement mapping, semantic defects and blind review in [framework-owned evaluations](evals/README.md). |
