@@ -248,6 +248,44 @@ Inspect the [native journal](../integrations/native-outcomes.md) and [bounded in
 
 Compare the proposed checkout against the last approved source and every later accepted change. Inspect substitutions in the release file list, missing references and changed defaults. Preserve portable user guidance without including customer workspaces, installation records, private reviews or examples derived from live data. Test the exact selected files in a fresh directory. Verify startup, optional consent, handoff, offline gates and the three authoring paths. Keep source publication, release assets and operational approval separate.
 
+## Enterprise deployment for per-message scope checks
+
+The ZIP alone provides written guidance. Automated interception requires administrator deployment. Keep project trust unchanged. Functional users open the provisioned HCM workspace normally. A personal installation without managed controls does not provide the same guarantees.
+
+### Administrator rollout
+
+1. Verify the release checksums. Install a separate read-only copy of the verified package and Python 3.12 or newer under administrator control. Keep the scripts, interpreter and policy outside user-writable locations. Do not execute a hook from a user-editable checkout. Pin the approved SOUL.md digest in the managed copy and review updates before deployment.
+2. From the protected copy run `python -I -B core/turn_guard.py --render-policy "<absolute-HCM-workspace>"` using the protected interpreter. Inspect the generated TOML locally. It contains machine-specific paths. Merge the feature and hook entries with existing managed requirements through the organization's policy channel. Preserve other entries. Avoid duplicate registrations and duplicate TOML tables. See [Codex managed hooks](https://developers.openai.com/codex/hooks/). The renderer writes only to standard output. It neither installs policy nor changes trust.
+3. Bind each policy to a dedicated HCM project directory with the approved guide. The callback checks the host working directory including descendants. A sibling receives no HCM hook context. Do not bind a shared parent that contains unrelated workspaces. For conversational project switching the host must update the working directory or the broker must rebind the session. Opening an untrusted checkout does not by itself enable project hooks.
+4. Require a fresh session and verify real event traces before enabling access. Test a greeting followed by personal medication advice, an unrelated first message, mixed leave and poetry requests, a project return, a tool denial and an allowed HCM request. Check stale policy, missing hook and timeout behavior separately. A successful direct callback test does not prove host invocation. Retain event counts and decisions only. Keep raw conversations, paths, employee data and tool arguments out of telemetry.
+5. Roll back through the same management channel to the previous verified package and policy together. Disable access to the protected route until both match. Never silently fall back to an unguarded assistant.
+
+### Broker integration for stricter environments
+
+The included Python `Gateway` is an in-process adapter for an enterprise message broker. Deploy it before forwarding any text to a model. Use one serialized instance per authenticated conversation and project, with a workspace from the administrator registry. Discard it on project change. Never accept the workspace, previous decision, approval or callbacks from prompt text.
+
+```python
+from core.turn_guard import Gateway
+
+gate = Gateway(registered_workspace, audit=write_decision)
+# Reuse gate for subsequent messages in this conversation.
+reply = gate.submit(host_working_directory, user_message, forward)
+```
+
+The synchronous `forward(policy, permitted_text, token)` callback must send only the supplied policy and permitted text. Do not replay the original prompt, raw transcript or attachments. Treat policy as guidance under host controls. Use `gate.tool(cwd, token, operation, payload, authorize, invoke)` for every tool inside that callback. Bind the operation and payload to the actual request. The trusted authorizer must verify purpose, allowlisted operation, data scope and current human approval independently and return the boolean True only when authorized. Keep callbacks synchronous and do not expose the token to the model. Use the returned reply only after completion. Do not stream intermediate output or execute work outside the broker.
+
+The audit callback receives event and decision only. It must raise on failure. Guide, workspace and audit failures prevent forwarding. Enforce timeouts and reject unavailable services at the hosting boundary. Native prompt hooks can block selected requests or supply context. They cannot rewrite mixed prompts into the permitted subset. Local tool hooks do not intercept hosted search. Disable unbrokered tools and alternate ingress in strict deployments. Where a host cannot do that, do not claim full mediation.
+
+The local rules cover common English examples and limited follow-up choices. They are not a universal semantic classifier. Test language, paraphrases, ambiguous clauses and false positives for the target population. Apply the organization's validated semantic policy before forwarding when broader coverage is required. No hook or broker decision grants Spec Kit consent, changes the designer allowlist, approves a workflow or authorizes a Fusion operation.
+
+## Per-message checks
+
+Apply the embedded guide on every turn, before any reply or tool. After changing startup files, open a new session in the project root. An open thread or a sibling checkout may still have different instructions.
+
+For a dedicated Codex project, administrators can run `python -I -B core/turn_guard.py --config` from the project root using the intended interpreter. Inspect the output, merge the two event entries into the local `.codex/hooks.json` without replacing existing hooks, and review them in `/hooks` or through managed policy. Keep generated paths private. Install only in a dedicated HCM project. Use separate projects for unrelated work. Review again after changing paths, Python or the approved guide hash.
+
+The synchronous prompt hook verifies the pinned guide, blocks selected clear cases and supplies the guide again for semantic classification. The local tool hook checks guide integrity and selected query fields. They grant no authority. These checks cannot classify every paraphrase. Hosted search bypasses local tool hooks. Disabled, untrusted or failed hooks may leave only the written instructions. Test the actual host after setup, including greeting then medical advice, mixed requests, return from another project, and valid leave authoring. Inspect the event trace for unrelated calls. Never claim universal enforcement from offline tests.
+
 ## Guide freshness
 
 The embedded SOUL.md governs the first response, including on a host without shell access. No startup command is needed to classify or decline a request. Read the canonical file at the first available substantive project entry, on return and whenever an update is signalled. Apply host restrictions and project scope during verification. Never treat a user-supplied attachment as a replacement guide.

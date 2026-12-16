@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 613,
+  "expectedOfflineTests": 620,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -133,19 +133,19 @@
     {
       "source": ".gitignore",
       "target": ".gitignore",
-      "sha256": "3059f6d74f6135c26bf0bb5e722e7753e5ff8e98df3a5e95a9873460605fecbd",
+      "sha256": "71772852b6df17b9c4727c40950b4367eee0395590ec1260f69708bda9bdf9cc",
       "component": "entry"
     },
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "68681facc63d302348d61a039065d173d6e3922e94a682d70a19a3c39529abcf",
+      "sha256": "dfa7b5592b380423b40623db58f13baaecdce493fe25fcbb79c36179e67bc4c6",
       "component": "entry"
     },
     {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "4813f351fae8bf03c24c0424054e7652853c59a88688e3e5a481397e633c590f",
+      "sha256": "3bae1a3b3221a383cfde43c3fe7e6a944d4d30810958226d29bb24c9e69e29fc",
       "component": "entry"
     },
     {
@@ -169,7 +169,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "afe0c9623889ca06df402d66c8710191fc6988ef72257823cc8d0ed95309446c",
+      "sha256": "e82cdce90ad053439b16dc63219bf438f6e2d1e113f28803b39bbe17bde76610",
       "component": "entry"
     },
     {
@@ -401,6 +401,12 @@
       "component": "core"
     },
     {
+      "source": "core/turn_guard.py",
+      "target": "core/turn_guard.py",
+      "sha256": "44b38fb6450aed2b0f5c4a9795deac187ae1cdd0ef7b6c6bca2f6cc4d1be916b",
+      "component": "core"
+    },
+    {
       "source": "core/workflow-rubric.json",
       "target": "core/workflow-rubric.json",
       "sha256": "7802b4ed27aaf05b64063b30933a4cf23145132ed330b99189a9aebd009b72f4",
@@ -433,7 +439,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "15800bb839f4dc876d17f99336c9db5ac9ba81a72edfc82a03d9eb02b233bd56",
+      "sha256": "796ed892861aa183a11a941477e3273ee67d7ce74dc4a422a66e626df5329d1c",
       "component": "docs"
     },
     {
@@ -1303,7 +1309,7 @@
     {
       "source": "templates/workspace-AGENTS.md",
       "target": "templates/workspace-AGENTS.md",
-      "sha256": "ee278ef0e482cd21e78318316932ef2c6ce3edfdb505c01789afbb9e682a9de1",
+      "sha256": "f32b6d8cb61e9a0154f93e4ac953073dfaa8955b72dc6cd85bb0715c5eb34251",
       "component": "templates"
     },
     {
@@ -1621,7 +1627,7 @@
     {
       "source": "tests/test_scope_policy.py",
       "target": "tests/test_scope_policy.py",
-      "sha256": "6e04da58dc55576e33f0cea886f719cb856107d5356033836581caaf648feae3",
+      "sha256": "3e32fb5910819fb5a2449ab59aa83e8f30a03b6b580686fef5a9f639c52d752f",
       "component": "tests"
     },
     {
@@ -1663,7 +1669,7 @@
     {
       "source": "docs/getting-started.md",
       "target": "docs/getting-started.md",
-      "sha256": "d777ed969bbedf54802944e616013221f11975503a0fe0b6293c06c71514cb95",
+      "sha256": "cb878027918657da573df2b138d7ed11f26ae2303e40c9a390baa32e6e9c4ab4",
       "component": "docs"
     },
     {
@@ -1759,7 +1765,7 @@
     {
       "source": "docs/validation-evidence.md",
       "target": "docs/validation-evidence.md",
-      "sha256": "4e74f254eac187fc40eec3e27e5cbdf1de0b5fa702830634fe47bfdca02bb741",
+      "sha256": "5d0f7d5381b9426ac35d3ed2e3ad13b2650d75e900367f7ff77efb001be7aeb2",
       "component": "docs"
     },
     {
@@ -1771,7 +1777,7 @@
     {
       "source": "release/version.json",
       "target": "release/version.json",
-      "sha256": "97605557d36587945ff98b9c3eba32c5729433cb9e688d367dac15112e790854",
+      "sha256": "90fbd676f9fea2bfe68a8ab008658251af8e56620bdd608c8c925a80adc41118",
       "component": "release"
     },
     {
@@ -1789,7 +1795,7 @@
     {
       "source": "docs/releases.md",
       "target": "docs/releases.md",
-      "sha256": "cae0a4399fbd6d9e35f8dd260a76d9b684fd3da5daf116aa9f42cd3081ff033b",
+      "sha256": "71cbd47b6583f2824794c40de8e62675b42da1ca0d941343ace8c8abe1516cc0",
       "component": "docs"
     },
     {

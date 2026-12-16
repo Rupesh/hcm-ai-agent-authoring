@@ -2,7 +2,7 @@
 
 ## Current status
 
-The current released framework version is **1.1.1**. Use the named ZIP under [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases). Match the version and checksum before installation. The [changelog](../CHANGELOG.md) explains the changes. Offline validation does not establish native Fusion acceptance.
+The current released framework version is **1.2.0**. Use the named ZIP under [GitHub Releases](https://github.com/Rupesh/hcm-ai-agent-authoring/releases). Match the version and checksum before installation. The [changelog](../CHANGELOG.md) explains the changes. Offline validation does not establish native Fusion acceptance.
 
 Each repository has its own version sequence: Socratic Thinking v1.0.1 does not make this framework v1.0.1. [The comparison record](release-consistency.md) explains which distribution conventions were adopted.
 
@@ -25,8 +25,8 @@ Assets retain preparation-time status; the release page records subsequent owner
 
 | Distribution | Contents and status |
 | --- | --- |
-| Framework source | Guided authoring, executable controls, schemas, templates, documentation and offline tests. Available in this authorized repository; pin v1.1.1 or an explicitly reviewed later commit. |
-| Versioned framework ZIP | Download hcm-ai-agent-authoring-v1.1.1.zip from the v1.1.1 release assets. It extracts to hcm-ai-agent-authoring/. |
+| Framework source | Guided authoring, executable controls, schemas, templates, documentation and offline tests. Available in this authorized repository; pin v1.2.0 or an explicitly reviewed later commit. |
+| Versioned framework ZIP | Download hcm-ai-agent-authoring-v1.2.0.zip from the v1.2.0 release assets. It extracts to hcm-ai-agent-authoring/. |
 | Integrity and release evidence | Download SHA256SUMS, BUNDLE_MANIFEST.json and RELEASE_NOTES.md from the same release. They record preparation-time results. The GitHub release page records publication and links to the exact CI run. |
 | Individual aistudio instruction | A self-contained, case-specific output produced through the business-rule confirmation and instruction approval gates. It is not an installation of the framework. |
 | Single-file framework skill | Not supplied. Flattening the framework into Markdown would omit executable gates and evidence contracts. Other code assistants require their own validation; the supported entry point remains Codex. |

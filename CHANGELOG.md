@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-16
+
+- Apply scope guidance on every message, including returns, mixed requests and casual follow-ups. Preserve SOUL.md v1.3.
+- Add a workspace-scoped managed hook renderer and a synchronous broker adapter with bounded follow-up context, tool authorization checks and decision-only audit events.
+- Provide administrator rollout, rollback and verification instructions. Installation alone does not enable managed enforcement. No project trust changes are required.
+
 ## 1.1.1 — 2026-12-16
 
 - Present review, skip and explanation choices together. Asking for an explanation leaves Spec Kit consent pending.

@@ -34,3 +34,6 @@ node_modules/
 *.p12
 *.key
 *.pem
+
+# Machine-local Codex hook paths
+/.codex/hooks.json
