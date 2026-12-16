@@ -114,6 +114,10 @@ def check(command, studio, *, journal_lock_held=False):
                     local_file(case, ref)
             if result["status"] not in {"observed_pass", "bounded_triage"}:
                 return {"ok": False, "errorCode": "BUILDER_INVESTIGATION_STOP", "assessment": result}
+        try:
+            load_module('readiness').prompt_assurance(case)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            return {"ok": False, "errorCode": "FINAL_PROMPT_REQUIRED", "reason": str(exc)}
         return {"ok": True, "disposition": "managed_preflight_passed",
                 "grantsExecutionPermission": False}
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:

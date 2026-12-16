@@ -1,4 +1,5 @@
 """Final business review is separate from instruction approval and implementation."""
+from pathlib import Path
 import copy
 import json
 import unittest
@@ -12,6 +13,38 @@ import business_rules_stub as fixture
 import test_readiness
 import test_experience_contract
 gate = test_readiness.gate
+
+
+def synthetic_prompt(root, name=None):
+    """Only for disposable unittest fixtures. No production approvals."""
+    root = Path(root).resolve()
+    snapshot = gate.Snapshot(root)
+    base = gate.assess(root, 'instruction_handoff', _snapshot=snapshot)
+    assert base['ready'], base['issues']
+    data, keys = gate.prompt_inputs(root, gate.Snapshot(root))
+    folder = root / 'handoff'
+    folder.mkdir(exist_ok=True)
+    samples = {k: k + ' synthetic condition and expected outcome' for k in keys}
+    payload = snapshot.packet + b'\n' + '\n'.join(samples.values()).encode()
+    if name:
+        payload += json.dumps({'workflowName': name}).encode()
+    (folder / 'final-prompt.md').write_bytes(payload)
+    review, _, _ = gate.prompt_assurance(root, 'template')
+    review.update(author='synthetic author', reviewer='fixture reviewer', reviewDate='2026-12-17',
+                  coverage=samples)
+    key = next(k for k, content in data.items() if k.endswith('.md') and content.strip())
+    for row in review['dimensions'].values():
+        row.update(status='pass', severity='none', finding='Synthetic fixture only',
+                   source=key, quote=data[key].decode('utf8').strip(),
+                   promptQuote=next(iter(samples.values())))
+    path = folder / 'prompt-review.json'
+    path.write_text(json.dumps(review), encoding='utf8')
+    confirmation = dict(owner='Synthetic owner', response='Approve synthetic test only',
+                        role='business_owner', decision='confirmed', date='2026-12-17',
+                        promptSha256=review['promptSha256'],
+                        reviewSha256=gate.hashlib.sha256(path.read_bytes()).hexdigest())
+    (folder / 'prompt-confirmation.json').write_text(json.dumps(confirmation), encoding='utf8')
+    return review
 
 
 class BusinessRuleTests(unittest.TestCase):
@@ -80,7 +113,75 @@ class BusinessRuleTests(unittest.TestCase):
                 self.assertFalse(gate.export(root, target, package=True)['ready'])
                 self.assertFalse(target.exists())
 
+    def test_prompt_requires_separate_review_and_current_owner_response(self):
+        folder = self.root / 'handoff'
+        target = folder / 'package.md'
+        with self.assertRaises(ValueError):
+            gate.export(self.root, target, package=True)
+        review = synthetic_prompt(self.root)
+        confirmation = folder / 'prompt-confirmation.json'
+        confirmation.unlink()
+        proof, _, _ = gate.prompt_assurance(self.root, 'review')
+        self.assertFalse(proof['confirmed'])
+        with self.assertRaises((ValueError, OSError)):
+            gate.export(self.root, target, package=True)
+        for edit in (lambda x: x.update(reviewer=x['author']),
+                     lambda x: x['dimensions'].pop('P4'),
+                     lambda x: x['dimensions']['P9'].update(status='fail', severity='critical'),
+                     lambda x: x['dimensions']['P6'].update(quote='Invented phrase'),
+                     lambda x: x['dimensions']['P3'].update(promptQuote='Missing prompt phrase'),
+                     lambda x: x['coverage'].pop('REQ-001'),
+                     lambda x: x['coverage'].update({'REQ-001': 'REQ-001'})):
+            bad = copy.deepcopy(review)
+            edit(bad)
+            (folder / 'prompt-review.json').write_text(json.dumps(bad), encoding='utf8')
+            with self.assertRaises(ValueError):
+                gate.prompt_assurance(self.root, 'review')
+        self.assertFalse(target.exists())
+
+    def test_prompt_all_routes_exact_bytes_and_stale_decision(self):
+        for route in ('workflow', 'agentic_application', 'fusion_claw'):
+            with self.subTest(route=route):
+                if route == 'workflow':
+                    root = self.root
+                else:
+                    app = test_experience_contract.ExperienceTests()
+                    app.setUp()
+                    self.addCleanup(app.doCleanups)
+                    if route == 'fusion_claw':
+                        app.claw()
+                    app.approve()
+                    root = app.root
+                folder = root / 'handoff'
+                folder.mkdir(exist_ok=True)
+                decision = folder / 'DEC-009.md'
+                decision.write_text('DEC-009 exclude comments at source')
+                review = synthetic_prompt(root)
+                self.assertIn('DEC-009', review['coverage'])
+                target = folder / 'reviewed.md'
+                result = gate.export(root, target, package=True)
+                self.assertEqual(result['authoringRoute']['path'], route)
+                self.assertEqual(target.read_bytes(), (folder / 'final-prompt.md').read_bytes())
+                self.assertTrue(result['receipt']['finalPromptAssurance']['confirmed'])
+                decision.write_text('DEC-009 changed after review')
+                with self.assertRaisesRegex(ValueError, 'changed'):
+                    gate.export(root, folder / 'stale.md', package=True)
+                self.assertFalse((folder / 'stale.md').exists())
+
+    def test_revised_review_or_prompt_cannot_inherit_confirmation(self):
+        folder = self.root / 'handoff'
+        review = synthetic_prompt(self.root)
+        review['dimensions']['P10']['finding'] = 'Revised independent finding'
+        (folder / 'prompt-review.json').write_text(json.dumps(review), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'Owner confirmation'):
+            gate.prompt_assurance(self.root)
+        path = folder / 'final-prompt.md'
+        path.write_bytes(path.read_bytes() + b'\nDifferent instructions')
+        with self.assertRaisesRegex(ValueError, 'changed'):
+            gate.prompt_assurance(self.root, 'review')
+
     def test_functional_handoff_package(self):
+        synthetic_prompt(self.root)
         target = self.root / 'handoff' / 'builder.md'
         result = gate.export(self.root, target, package=True)
         self.assertTrue(result['ready'], result['issues'])
@@ -94,6 +195,7 @@ class BusinessRuleTests(unittest.TestCase):
             gate.export(self.root, target, package=True)
 
     def test_builder_packet_carries_constraints_without_rewriting_approval(self):
+        synthetic_prompt(self.root, 'Team Leave')
         output = self.root / 'handoff' / 'builder-v11.md'
         original = (self.root / 'instruction.md').read_bytes()
         for invalid in ('', '  ', 'First\nSecond', ' trailing '):
@@ -129,6 +231,7 @@ class BusinessRuleTests(unittest.TestCase):
             gate.guide_digest(self.root)
 
     def test_package_stops_on_concurrent_guide_change(self):
+        synthetic_prompt(self.root)
         target = self.root / 'handoff' / 'unstable.md'
         with patch.object(gate, 'guide_digest', side_effect=['a' * 64, 'b' * 64]):
             with self.assertRaisesRegex(ValueError, 'changed during handoff'):

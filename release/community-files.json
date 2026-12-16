@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 628,
+  "expectedOfflineTests": 632,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -343,7 +343,7 @@
     {
       "source": "core/builder_controls.py",
       "target": "core/builder_controls.py",
-      "sha256": "793e2a37a7e2e895ad60a81172c5b0c35e8086f7c7e733e0dc949aaa6aba6798",
+      "sha256": "0e3361df244df0775b5b10d99b596e7bf87ac033f79924af161f32705a4cfc08",
       "component": "core"
     },
     {
@@ -391,7 +391,7 @@
     {
       "source": "core/readiness.py",
       "target": "core/readiness.py",
-      "sha256": "424c6501d3e3c21f038b4491b35aa3dcfbf2aeb6e2b72350b57df8082bffb54d",
+      "sha256": "ef683d1b8616f3af42bdd7bfadb7afa7890a51e7fd1464950278dcacddaacab4",
       "component": "core"
     },
     {
@@ -439,7 +439,7 @@
     {
       "source": "docs/build-route.md",
       "target": "docs/build-route.md",
-      "sha256": "f2b9ba857987ae129942655d8370e7a4474bb7717655d67d3f905421f6d44265",
+      "sha256": "a5d9f7b5bb8dcdd0b33da1e8208fd5abaa2bc36d94910aa905a0df85e405a326",
       "component": "docs"
     },
     {
@@ -1537,7 +1537,7 @@
     {
       "source": "tests/test_business_rules.py",
       "target": "tests/test_business_rules.py",
-      "sha256": "fe2df7a1bb5ad6bcd1ed6b8502cd05c68aba890d6a0b5919f06b02c6399c1844",
+      "sha256": "7ae3f8a9b7e67d49d2898cad5cb4103d85fba0fba9ebdcb2f2efe6140dbf5aaf",
       "component": "tests"
     },
     {
@@ -1567,7 +1567,7 @@
     {
       "source": "tests/test_managed_controls.py",
       "target": "tests/test_managed_controls.py",
-      "sha256": "fef75d93e03b85bac62601ad01a3cc00aaebf9f8e4527a49d60fec620e75246a",
+      "sha256": "dc4fc7ad8dea70ef5533be542b3ad0e07a6f4d9a85369fc1674b259bb4fdb3f0",
       "component": "tests"
     },
     {

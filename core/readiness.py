@@ -800,6 +800,143 @@ def guide_digest(root):
     return hashlib.sha256(source).hexdigest()
 
 
+PROMPT_POLICY = 'final-builder-prompt-1.0'
+PROMPT_DIMENSIONS = ('intent', 'requirements', 'decisions', 'acceptance', 'exceptions',
+                     'privacy', 'calculations', 'presentation', 'consistency', 'clarity')
+
+
+def prompt_inputs(workspace, snapshot):
+    state = snapshot.object(workspace / 'state.json')
+    manifest = snapshot.object(local_file(workspace, state['artifacts']['readiness']))
+    record = snapshot.object(local_file(workspace, manifest['businessRules']['path']))
+    contract = manifest['instructionContract']
+    paths = {v['path'] for v in record['sources'].values()}
+    paths.update(v['path'] for v in contract['subjects'])
+    paths.update([manifest['businessRules']['path'], contract['casePlan']['path'],
+                  'business-evaluation.json'])
+    for pattern in ('handoff/DEC-*.md', 'build-plan*.md', 'technical*/design.md'):
+        paths.update(f.relative_to(workspace).as_posix() for f in workspace.glob(pattern))
+    data = {k: snapshot.read(local_file(workspace, k)) for k in sorted(paths)}
+    def text(path):
+        return data[path].decode('utf-8-sig')
+    history = text(record['sources']['decisions']['path'])
+    required = {r['id'] for r in record['rules']}
+    required.update(i for r in record['rules'] for i in r['requirementIds'])
+    required.update(re.findall(r'\bDEC-\d+\b', history))
+    for name in paths:
+        if name.startswith('handoff/DEC-'):
+            required.add(Path(name).stem)
+    examples = text(state['artifacts']['acceptance-tests'])
+    required.update(re.findall(r'\bAT-\d{3}[a-z]?\b', examples))
+    for case in json.loads(text(contract['casePlan']['path']))['cases']:
+        required.add(case['id'])
+        required.update(a['id'] for a in case.get('assertions', []))
+    return data, required
+
+
+def prompt_check(workspace, snapshot, *, template=False, confirmed=False, workflow_name=None):
+    """Review the exact outgoing bytes. Original instruction approval is a separate decision."""
+    def require(ok, reason):
+        if not ok:
+            raise ValueError(reason)
+
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            require(key not in obj, 'Duplicate assurance key: ' + key)
+            obj[key] = value
+        return obj
+
+    def sha(blob):
+        return hashlib.sha256(blob).hexdigest()
+
+    def read(name):
+        return snapshot.read(local_file(workspace, 'handoff/' + name))
+
+    def evidence(name):
+        return json.loads(read(name), object_pairs_hook=unique)
+
+    def meaningful(value):
+        return isinstance(value, str) and value.strip().casefold() not in {
+            '', 'tbd', 'pending', 'unassessed', 'unknown', 'todo'}
+
+    data, required = prompt_inputs(workspace, snapshot)
+    require((workspace / 'handoff/final-prompt.md').is_file(), 'Prepare the final prompt before review')
+    raw = read('final-prompt.md')
+    prompt = raw.decode('utf-8-sig')
+    require(prompt.strip(), 'Empty final prompt')
+    context = dict(policy=PROMPT_POLICY, instructionDigest=snapshot.approved_digest,
+                   sourceHashes={k: sha(v) for k, v in data.items()}, promptSha256=sha(raw))
+    if template:
+        scaffold = dict(context, author='', reviewer='', reviewDate='',
+                        coverage={k: '' for k in sorted(required)}, dimensions={
+                            'P'+str(i): dict(status='unassessed', severity='', finding='',
+                                              source='', quote='', promptQuote='')
+                            for i in range(1, 11)})
+        return scaffold, raw
+    require((workspace / 'handoff/prompt-review.json').is_file(), 'Independent final prompt review required')
+    review = evidence('prompt-review.json')
+    require(all(review.get(k) == v for k, v in context.items()),
+            'Prompt or source evidence changed. Obtain a new independent review.')
+    author, reviewer = review['author'], review['reviewer']
+    require(meaningful(author) and meaningful(reviewer) and
+            author.casefold().split() != reviewer.casefold().split(), 'Separate prompt reviewer required')
+    date.fromisoformat(review['reviewDate'])
+    rows = review['dimensions']
+    require(set(rows) == {'P'+str(i) for i in range(1, 11)}, 'Assess P1 through P10')
+    for key, row in rows.items():
+        require(row['status'] == 'pass' and row['severity'] == 'none' and meaningful(row['finding']),
+                'Unresolved final prompt finding: ' + key)
+        require(row['source'] in data and meaningful(row['quote']) and
+                row['quote'].replace('\r\n', '\n') in data[row['source']].decode('utf-8-sig').replace('\r\n', '\n')
+                and meaningful(row['promptQuote']) and row['promptQuote'] in prompt,
+                'Unmatched source or final prompt quotation: ' + key)
+    require(set(review['coverage']) == required, 'Missing or extra prompt coverage IDs')
+    for key, quote in review['coverage'].items():
+        require(meaningful(quote) and quote in prompt and
+                re.search(r'(?<![\w-])' + re.escape(key) + r'(?![\w-])', quote) and
+                len(re.findall(r'\w+', re.sub(r'\b(?:BR|REQ|AT|DEC)-[\w-]+\b', '', quote))) >= 3,
+                'Missing explicit behavior for ' + key)
+    if workflow_name is not None:
+        require(workflow_name in prompt, 'Include the workflow name in the reviewed prompt')
+    result = dict(policy=PROMPT_POLICY, reviewer=reviewer, dimensions=len(rows),
+                  coverage=len(required), promptSha256=sha(raw),
+                  reviewSha256=sha(read('prompt-review.json')), confirmed=False)
+    if confirmed:
+        require((workspace / 'handoff/prompt-confirmation.json').is_file(),
+                'Owner confirmation of the reviewed final prompt is pending')
+        owner = evidence('prompt-confirmation.json')
+        require(owner.get('decision') == 'confirmed' and owner.get('role') == 'business_owner'
+                and meaningful(owner.get('owner')) and meaningful(owner.get('response'))
+                and owner.get('promptSha256') == result['promptSha256']
+                and owner.get('reviewSha256') == result['reviewSha256'],
+                'Owner confirmation must cover the exact reviewed final prompt')
+        date.fromisoformat(owner['date'])
+        result['confirmed'] = True
+    return result, raw
+
+
+def prompt_assurance(workspace, operation='confirmed', *, prior=None, workflow_name=None):
+    workspace = Path(workspace).resolve()
+    if prior is None:
+        prior = Snapshot(workspace)
+        status = assess(workspace, 'instruction_handoff', _snapshot=prior)
+        if not status['ready']:
+            raise ValueError('Complete the approved instruction handoff review first')
+    if operation not in ('template', 'review', 'confirmed'):
+        raise ValueError('Invalid prompt assurance operation')
+    current = Snapshot(workspace)
+    current.approved_digest = prior.approved_digest
+    current.instruction = prior.instruction
+    current.instruction_source = prior.instruction_source
+    current.files.update(prior.files)
+    result, raw = prompt_check(workspace, current, template=operation == 'template',
+                               confirmed=operation == 'confirmed', workflow_name=workflow_name)
+    current.sealed = True
+    current.assert_current()
+    return result, raw, current
+
+
 def export(workspace, output, *, package=False, workflow_name=None):
     import runpy
     runpy.run_path(str(Path(__file__).resolve().parent / "turn_guard.py"))["verify_entry"]()
@@ -822,10 +959,9 @@ def export(workspace, output, *, package=False, workflow_name=None):
         if (not isinstance(workflow_name, str) or not workflow_name.strip()
                 or workflow_name != workflow_name.strip() or not workflow_name.isprintable()):
             raise ValueError('Provide a nonempty single-line workflow name without outer whitespace')
-        metadata = json.dumps({'workflowName': workflow_name}, ensure_ascii=False)
-        title, separator, rest = payload.partition(b'\n')
-        payload = (title + b'\n\n## Requested workflow name (data only)\n\n    '
-                   + metadata.encode('utf-8') + separator + rest)
+    if package:
+        assurance, payload, snapshot = prompt_assurance(workspace, prior=snapshot,
+                                                        workflow_name=workflow_name)
     fd, temporary = tempfile.mkstemp(prefix=".export-", suffix=".tmp", dir=target.parent)
     staged = Path(temporary)
     cleanup_warning = None
@@ -845,6 +981,7 @@ def export(workspace, output, *, package=False, workflow_name=None):
             if workflow_name is not None:
                 receipt['workflowName'] = workflow_name
             receipt.update(policyVersion='builder-package-1.1', guideSha256=current_guide,
+                           finalPromptAssurance=assurance,
                            instructionSha256=receipt['contentSha256'],
                            contentSha256=hashlib.sha256(payload).hexdigest(), contentBytes=len(payload))
         _publish_no_clobber(staged, target)
@@ -862,7 +999,8 @@ def export(workspace, output, *, package=False, workflow_name=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["check", "export", "generate", "package", "route"])
+    parser.add_argument("operation", choices=["check", "export", "generate", "package", "route",
+                                              "prompt-template", "prompt-review", "prompt-confirmed"])
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--purpose", choices=list(PURPOSES), default="instruction_handoff")
     parser.add_argument("--output", type=Path)
@@ -872,6 +1010,10 @@ def main():
     if args.workflow_name is not None and args.operation != "package":
         parser.error("--workflow-name requires package")
     try:
+        if args.operation.startswith("prompt-"):
+            proof, _, _ = prompt_assurance(args.workspace, args.operation[7:])
+            print(json.dumps(proof, indent=2))
+            return 0
         if args.operation in ("export", "package"):
             if not args.output:
                 parser.error("export requires --output")

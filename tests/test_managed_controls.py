@@ -41,6 +41,13 @@ class ManagedControlTests(unittest.TestCase):
         self.fixture.save()
         self.control = {"policyVersion": "builder-controls-1.0", "investigations": []}
         self.save_control()
+        from test_business_rules import synthetic_prompt
+        synthetic_prompt(self.case)
+
+    def test_unconfirmed_or_altered_prompt_blocks_changes(self):
+        path = self.case / 'handoff/final-prompt.md'
+        path.write_bytes(path.read_bytes() + b'Changed after confirmation')
+        self.assertEqual(self.check()['errorCode'], 'FINAL_PROMPT_REQUIRED')
 
     def save_control(self):
         (self.case / "builder-control.json").write_text(json.dumps(self.control), encoding="utf-8")
