@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 602,
+  "expectedOfflineTests": 607,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -133,13 +133,13 @@
     {
       "source": ".gitignore",
       "target": ".gitignore",
-      "sha256": "d84e0fe6f75b3634d39795f09a8d513f50f481e5a85e903c0bc3c0a10c1afafa",
+      "sha256": "3059f6d74f6135c26bf0bb5e722e7753e5ff8e98df3a5e95a9873460605fecbd",
       "component": "entry"
     },
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "444fa735794933c8e9ec4c81e5b7de2edc314c37fc35fe3c433a4ff05477b6c1",
+      "sha256": "ff5f4008fc156a725067ab54e00db1d36aea8283a1447bf56415ec816ed66a07",
       "component": "entry"
     },
     {
@@ -433,7 +433,7 @@
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "c89a590384e4e8a16b79e3aafb98ddd203531672949860c65bd18499d7184251",
+      "sha256": "81076971864e13fce1b1174c452a57fd5736e1a158f441b5741baf7ab1b30d74",
       "component": "docs"
     },
     {
@@ -1061,6 +1061,12 @@
       "component": "project"
     },
     {
+      "source": "project/sync-soul.ps1",
+      "target": "project/sync-soul.ps1",
+      "sha256": "38b3c854d760319272e3b3cd816b533bb0ef83796250c5008e3a4971e1761a59",
+      "component": "project"
+    },
+    {
       "source": "references/authoring-practices.md",
       "target": "references/authoring-practices.md",
       "sha256": "77d37a5fdd9d45a3dff078a15c21fdae4d67e78a38dca82f1b895fa263fdb569",
@@ -1087,7 +1093,7 @@
     {
       "source": "release/audit.py",
       "target": "release/audit.py",
-      "sha256": "83c38d918b9828a90d9d8e7cf4d8e54a727a46367683f5615de60328770ea20f",
+      "sha256": "0662ab4ea4ac0f7840e7d41071fd0de58f322b92f70ba250c1300bbf1be530a3",
       "component": "release"
     },
     {
@@ -1729,13 +1735,13 @@
     {
       "source": "release/ci.py",
       "target": "release/ci.py",
-      "sha256": "206e6fef74511c29534c5db5857620ca95e1133777d6c17a50edd34f93394a5b",
+      "sha256": "6d67792d2a6223de65223c84858291d292333bbafcc531c57c3a03b97736a9ec",
       "component": "release"
     },
     {
       "source": "tests/test_release_ci.py",
       "target": "tests/test_release_ci.py",
-      "sha256": "23909c929ccc8e6c211dbd45fa2b70580d3ea5734af787d7eb80c8f77269342d",
+      "sha256": "ad679e68bbe6877896ad0dbf9abded579639ffc13c414c22af7d98f11d495460",
       "component": "tests"
     },
     {

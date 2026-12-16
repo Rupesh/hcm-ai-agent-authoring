@@ -208,3 +208,42 @@ Use public Issues for non-sensitive framework defects only. The former private-c
 To establish confidential intake, a repository administrator opens Settings → Security and quality → Advanced Security, enables Private vulnerability reporting, reads back the enabled setting, and verifies Security → Advisories → Report a vulnerability. Update the policy/manual after verification; do not submit a fake report or expose a real finding to test the route. Review existing formerly-private issue/PR content and attachments separately; no such privacy clearance is claimed here.
 
 Reassess branch/tag protection now that the repository is public. An empty public rulesets list was observed, while classic protection could not be read without authentication; do not claim enforcement. Verify future-release immutability after the visibility change. The prior setting does not retroactively protect v1.0.0. See [governance](repository-governance.md) and [preserved release fingerprints](releases.md#release-provenance-and-preservation). No Fusion calls, native runs, emails or paused-case resumption are part of these documentation steps.
+
+## Operating checks and recovery
+
+Use this section when preparing a new installation, moving an existing one or resuming interrupted work. Keep the operating record outside distributable source. The coordinator handles these checks for functional users. Follow the [integration configuration guide](../integrations/configuration.md) for current settings.
+
+### Migration and rollback
+
+1. Record the current framework revision, package revisions, selected runtimes, non-secret settings locations and approved operating mode. Confirm tenant and identity separately. Keep a protected rollback copy of the prior non-secret registry. Do not copy token caches or change another deployment's connection.
+2. Validate the new locations, supported versions and local help in a disposable workspace. For an existing workspace compare its managed settings receipt with the selected master. Stop if local settings diverge. Preserve the user's edits and reconcile them before preparing a replacement. Never reset an enrollment because a path changed.
+3. Check the configured identity only within authorized scope. Keep registration, authentication, permission and data access as separate findings. Use [organization discovery](../integrations/fscr/organization-discovery.md) only for applicable setup questions before handoff. For a new environment or changed trust, require the corresponding authorization.
+4. If a migration fails, stop connected operations. Restore the previous non-secret configuration in its original scope, rerun offline checks and verify the selected environment before resuming. A settings rollback cannot reverse a remote effect. Inspect the service outcome independently before authorizing another attempt.
+
+### Authoring, calibration and review
+
+Use [guided authoring](../authoring/guided-authoring.md) and the [lifecycle](../authoring/lifecycle.md) to resume at the last verified decision. Preserve separate business, instruction, build and execution scopes. Record applicable reviewer separation and approval evidence. Check [Spec Kit availability](../integrations/spec-kit/README.md) offline. A missing optional review must not prevent ordinary intake. Never invoke a review without consent.
+
+Generate the review and approved documents according to the [document standard](../authoring/document-standard.md). Use the [functional handoff](build-route.md#functional-handoff-and-conversation-ownership) to export the confirmed version. A failed or interrupted export requires inspection of the destination and receipt before recovery. Never replace an approved file in place. Preserve the old version on a material change. Keep pending decisions and technical investigation distinct.
+
+Use the [evaluation scenarios](../evals/README.md) with synthetic inputs. For a blinded assessment separate the answer key from reviewers, preserve independent ratings and resolve disagreements before promoting a fixture. Record skipped cases and exclusions. Use the [measurement review](../templates/measurement-review.md) for comparable evidence. A local smoke test cannot establish real user access.
+
+### Local design through connected acceptance
+
+| Stage | Evidence and stop condition |
+| --- | --- |
+| Local design | Check target versions and use [builder assurance](../authoring/build-plan-assurance.md). Verify filters, field selection, page limits, duplicate node names, readable outputs and failure routes. In local-only mode defer saves, recordings, live calls and sends. |
+| Synthetic tests | Keep approved examples labelled and separate from observations. Confirm expected errors and missing data. Check the native test plan and preserve custom cases. Do not inject examples or record real responses without authority. |
+| Draft save | Confirm target, identifier, scope and current version. Inspect existing state before saving. Preserve the returned identity, version and canonical result. Stop on conflict, ambiguity or missing confirmation. Never force an overwrite to recover a failed lookup. |
+| Replay and live checks | Use [ATLAS](../integrations/aistudio/atlas.md). Separate recorded replay from a live read. For a scoped test verify the caller's permissions, effective assignments, selection and exclusions. Start with the smallest authorized case. Ensure the intended draft or enabled version is actually under test. |
+| Grouped results | Check unique attribution, effective date, units, overlap, duplicates and missing pages. Use [grouped calculation examples](../evals/grouped-calculation-scenarios.md). Report incomplete results accurately and withhold unverified totals and outbound effects. |
+| Writes and communications | Verify each approved effect and recipient separately. Keep previews and evidence free of unnecessary personal information. A validation flag or successful replay never authorizes activation, publication or sending. |
+| After testing | Preserve test definitions, run status, judge results and unresolved coverage against the exact version. Compare models or costs only when requested, using [model review](../templates/model-optimization-review.md) and comparable cases. Do not change the deployed model automatically. |
+
+### Interrupted operations
+
+Inspect the [native journal](../integrations/native-outcomes.md) and [bounded investigation procedure](../integrations/builder-investigation.md). Verify lock ownership and process state before any recovery. Leave an active or uncertain lock intact. Preserve the original attempt, classify possible effects, obtain independent evidence and use only supported reconciliation. A successful local process exit is insufficient if the native response is incomplete. Never clear a journal, repeat a side effect or use a different launcher to avoid a stop.
+
+### Distribution review
+
+Compare the proposed checkout against the last approved source and every later accepted change. Inspect substitutions in the release file list, missing references and changed defaults. Preserve portable user guidance without including customer workspaces, installation records, private reviews or examples derived from live data. Test the exact selected files in a fresh directory. Verify startup, optional consent, handoff, offline gates and the three authoring paths. Keep source publication, release assets and operational approval separate.

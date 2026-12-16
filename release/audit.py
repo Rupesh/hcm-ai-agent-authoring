@@ -89,7 +89,7 @@ def allowed(value, source=False, reviewed_image=False):
     if any(x.lower() in {'fusion-ai-studio', 'fusion-setup-configuration-registry', 'repo'} for x in parts):
         raise ValueError('External Oracle packages must not enter the inventory')
     if logical.startswith('project/'):
-        if logical != 'project/readme.md' and not logical.startswith('project/_template/'):
+        if p.as_posix() != 'project/sync-soul.ps1' and logical != 'project/readme.md' and not logical.startswith('project/_template/'):
             raise ValueError('Customer workspaces are excluded')
     elif len(parts) == 1:
         if value not in {s.casefold() for s in SAFE_FILES}:
@@ -105,7 +105,7 @@ def allowed(value, source=False, reviewed_image=False):
         raise ValueError('Actual connection files are excluded')
     image = (reviewed_image and logical.startswith('docs/images/') and len(PurePosixPath(logical).parts) == 3
              and re.fullmatch(r'[a-z0-9][a-z0-9-]*\.png', p.name) is not None)
-    if p.name.casefold() not in {s.casefold() for s in SAFE_FILES} and p.suffix.casefold() not in TEXT_SUFFIXES and not image:
+    if p.name.casefold() not in {s.casefold() for s in SAFE_FILES} and p.suffix.casefold() not in TEXT_SUFFIXES and not image and p.as_posix() != 'project/sync-soul.ps1':
         raise ValueError('Binary/archive/unapproved file type')
     if source and value.startswith('references/') and not (
             value in {'references/authoring-practices.md', 'references/source-versions.md',

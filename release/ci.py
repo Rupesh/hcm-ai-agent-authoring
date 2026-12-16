@@ -16,6 +16,9 @@ def run(output, interpreter):
         raise ValueError('Use a fresh private community-release run directory')
     output.mkdir(parents=True, exist_ok=False)
     manifest = audit.load((ROOT / 'release/community-files.json').read_bytes())
+    # A checkout must test what it ships. Keep preparation overlays out of CI.
+    if any(row['source'] != row['target'] for row in manifest.get('files', [])):
+        raise ValueError('Distribution source differs from its checkout path')
     result = audit.audit(ROOT, manifest)
     (output / 'audit.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     if not result['technicalReady']:

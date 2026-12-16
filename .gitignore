@@ -21,3 +21,16 @@ node_modules/
 /evals/.local/
 /evals/harbor/.local/
 !/project/sync-soul.ps1
+
+# Local settings, backup copies and evaluation output
+**/env.properties.*
+**/fusionEnv.properties
+**/fusionEnv.properties.*
+!**/env.properties.example
+!**/fusionEnv.properties.example
+/evals/runs
+/examples/internal/
+*.pfx
+*.p12
+*.key
+*.pem
