@@ -19,6 +19,25 @@ class ReleaseCITests(unittest.TestCase):
         self.assertEqual(text.split(start)[1].split(end)[0].strip(),
                          (ci.ROOT / 'SOUL.md').read_text(encoding='utf8').strip())
 
+    def test_entry_guide_distinguishes_assurance_paths(self):
+        guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8').split('<!-- BEGIN GENERATED')[0]
+        policy = json.loads((ci.ROOT / 'core/app-rubric.json').read_bytes())
+        apps, workflow = guide.split('## Workflow instruction rubric')
+        plain, claw = apps.split('**Plain Agentic Apps**')[1].split('**Fusion Claw**')
+        maximum = policy['weightedMaximum']
+        percent = policy['ratingBands']['passPercent']
+        self.assertEqual((percent, maximum), (90, 50))
+        self.assertIn(f'{percent}% ({percent * maximum // 100}/{maximum})', plain)
+        for term in ('D1–D10', 'hard gate', 'Critical', 'Major', 'instruction and build',
+                     'zero dimension', 'mandatory criterion', 'required bindings',
+                     'scoring anchors', 'closure ledger', 'numeric budgets'):
+            self.assertIn(term, plain)
+        for term in ('agentic_application', 'autonomous_outcomes', 'Research', 'Full Auto'):
+            self.assertIn(term, claw)
+        for term in ('D1–D7', 'fingerprinted', 'criterion judgments', 'INSTRUCTION_COMPLETE',
+                     'ATLAS', 'semantic correctness', 'paused, approved or draft'):
+            self.assertIn(term, workflow)
+
     def test_user_reviews_and_internal_state_are_distinct(self):
         guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8')
         self.assertIn('Record INSTRUCTION_READY_FOR_REVIEW internally', guide)

@@ -123,11 +123,17 @@ Reproduce one uncertainty at a time using the smallest permitted probe. Record t
 
 ## Application and Fusion Claw authoring extension
 
-For interactive applications capture roles, views, data visibility, actions, navigation, degraded states and backing workflows using the [application guide](templates/agentic-app-build-prompt.md). Keep application assurance separate from workflow scoring. For an autonomous outcome use the [Fusion Claw guide](templates/fusion-claw-build-prompt.md). Confirm Research or Full Auto, capability limits, evidence, escalation, termination and per-action approvals. Research excludes business writes and sends. Full Auto never grants blanket permission. Neither path inherits a standalone workflow prompt format.
+For creation, refinement and review, recommend the path from business intent. Apply experience authoring, the matching business-contract companion and semantic evaluation scenarios. Expanded application approvals require renewed exact-version review.
+
+**Plain Agentic Apps** use `agentic_application`. Follow the [application guide](templates/agentic-app-build-prompt.md) for roles, views, data visibility, actions, navigation, degraded states and backing workflows. Apply D1–D10 to separate instruction and build records. Each must score at least 90% (45/50), pass every hard gate and have no unresolved Critical or Major findings. A zero dimension or unmet applicable mandatory criterion blocks a pass. Missing or unverified required bindings block build approval. Use scoring anchors, verified source and subject evidence and a versioned severity and closure ledger. Native view/action bindings and numeric budgets belong to the builder, never business intake.
+
+**Fusion Claw** uses `agentic_application` with `autonomous_outcomes`. Apply its own experience contract, not plain App scoring. Use the [Fusion Claw guide](templates/fusion-claw-build-prompt.md). Confirm Research or Full Auto, capability limits, evidence, escalation, termination and per-action approvals. Research excludes business writes and sends. Full Auto never grants blanket permission. Neither path inherits a standalone workflow prompt format.
 
 ## Workflow instruction rubric
 
-Apply the workflow rubric to new and revised instructions before review and export. Check the required evidence for each dimension, resolve blocking findings and preserve the exact assessed version. A high score cannot waive a hard stop. Reassess affected material when scope changes. Keep technical proof and live acceptance separate from instruction quality.
+Apply D1–D7 to every new or revised workflow instruction, including backing workflows, before review and handoff. Preserve all criterion judgments and actual evidence in a fingerprinted case record. Resolve hard stops regardless of score. Reassess affected material on change through explicit review. Keep App and outcome contracts separate.
+
+Across all three paths, preserve existing baselines. Never automatically rescore or migrate paused, approved or draft cases. Never copy approvals or invent reviewer judgments. Offline checks validate declarations, quotations and hashes. They cannot prove semantic correctness or native enforcement. After INSTRUCTION_COMPLETE, AI Studio owns technical discovery, native contracts, budgets and authorized execution through Oracle ATLAS as the primary test backend.
 
 <!-- BEGIN GENERATED SOUL.md -->
 # SOUL.md — Fusion HCM AI Agent authoring assistant

@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 612,
+  "expectedOfflineTests": 613,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -139,7 +139,7 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "d945c146192d1f06fc225c0c08320b06cdabb6399204f5469aeb4e6f873f741c",
+      "sha256": "d8089e1dd7e4427db7e558bd44917f517a0ce1aac7cb93ad59bc354efadf5350",
       "component": "entry"
     },
     {
@@ -1741,7 +1741,7 @@
     {
       "source": "tests/test_release_ci.py",
       "target": "tests/test_release_ci.py",
-      "sha256": "3828782df52b6ce4688da10448194192a5f9f9a2b8c9e3745a5ca67652017233",
+      "sha256": "b0068907b8c2c4410e18deacbf0da501f6a830fedd4b9a7368ce3c0b16da79a2",
       "component": "tests"
     },
     {
