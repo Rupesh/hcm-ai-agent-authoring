@@ -14,6 +14,16 @@ CASES = [{'id': 'AT-001', 'phase': 'runtime', 'backend': 'oracle-atlas', 'eviden
 
 
 class WorkflowDocumentTests(unittest.TestCase):
+    def test_area_is_frozen_when_indexing(self):
+        source = '| ID | Area | Rule |\n|---|---|---|\n| REQ-001 | Dates | Show results |'
+        indexed = '| ID | Area | Rule | Acceptance tests |\n|---|---|---|---|\n| REQ-001 | Dates | Show results | AT-001 |'
+        self.check(req=documents.indexed_requirements(source, indexed))
+        for old, new in [('Dates', 'Other'), ('Show', 'Hide'), ('AT-001', 'unknown')]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                documents.indexed_requirements(source, indexed.replace(old, new))
+        with self.assertRaises(ValueError):
+            documents.indexed_requirements(source + '\n| ID | Rule |', indexed + '\n| ID | Rule |')
+
     def check(self, req=REQ, instruction=INSTRUCTION, acceptance=ACCEPTANCE, cases=None):
         return documents.assess(req, instruction, acceptance, copy.deepcopy(CASES) if cases is None else cases)
 

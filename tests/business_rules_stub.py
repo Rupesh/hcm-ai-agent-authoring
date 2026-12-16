@@ -31,4 +31,14 @@ def attach(workspace, manifest, standard=False):
     data = (json.dumps(record, indent=2) + '\n').encode()
     (workspace / 'business-rule-confirmation.json').write_bytes(data)
     manifest['businessRules'] = {'path': 'business-rule-confirmation.json', 'sha256': rules.sha(data)}
+    # Synthetic evidence only for the isolated test workspace.
+    context = rules.evaluation_context(record, workspace.resolve(), state, Path.read_bytes)
+    evaluation = rules.evaluation_template(context, 'fixture author')
+    evaluation.update(reviewer={'id': 'fixture reviewer', 'kind': 'human'}, reviewDate='2026-12-15')
+    for key, row in evaluation['dimensions'].items():
+        row.update(status='pass', severity='none', finding=key + ' synthetic result',
+                   nextAction='Fixture only', requirementIds=reqs,
+                   evidence=[dict(role=k, quote=(workspace / record['sources'][k]['path']).read_text(
+                       encoding='utf-8-sig').strip()) for k in ['request', 'requirements']])
+    (workspace / 'business-evaluation.json').write_text(json.dumps(evaluation), encoding='utf8')
     return record

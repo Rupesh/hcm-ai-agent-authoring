@@ -63,9 +63,8 @@ class AppAssertionsTests(unittest.TestCase):
         (fixture.root/'tests.md').write_text(original+'\n'+'\n'.join(sections),encoding='utf-8')
         (fixture.root/'cases.json').write_text(json.dumps({'cases':cases}),encoding='utf-8')
         fixture.fixture.manifest['instructionContract']['casePlan']={'path':'cases.json','sha256':hashlib.sha256((fixture.root/'cases.json').read_bytes()).hexdigest()}
-        fixture.fixture.refresh()
-        app_rubric_stub.attach(fixture.root,fixture.fixture.manifest,fixture.value)
-        fixture.fixture.save()
+        # Recreate synthetic reviews after changing the acceptance examples.
+        fixture.sync(anchors=False)
         return fixture,cases
 
     def test_readiness_extension_rejects_missing_assertion_rationale(self):

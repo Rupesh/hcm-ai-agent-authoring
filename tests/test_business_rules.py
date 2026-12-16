@@ -22,6 +22,64 @@ class BusinessRuleTests(unittest.TestCase):
         self.root = self.f.root
         self.record = json.loads((self.root / 'business-rule-confirmation.json').read_text())
 
+    def test_evaluation_template_and_example_drift(self):
+        command = [sys.executable, '-B', str(fixture.rules.__file__)]
+        args = ['--workspace', str(self.root)]
+        raw = subprocess.check_output(command + ['evaluation-template', '--author', 'test writer'] + args)
+        template = json.loads(raw)
+        self.assertEqual(len(template['dimensions']), 10)
+        self.assertTrue(all(row['status'] == 'unassessed' for row in template['dimensions'].values()))
+        self.assertEqual(json.loads(subprocess.check_output(command + ['evaluate'] + args))['status'], 'pass')
+        with (self.root / 'tests.md').open('a') as out:
+            out.write('Changed example')
+        self.assertIn('business_evaluation', [issue['id'] for issue in
+                      gate.assess(self.root, 'business_rules')['issues']])
+
+    def test_independent_evaluation_blocks_invalid_reviews(self):
+        path = self.root / 'business-evaluation.json'
+        original = json.loads(path.read_bytes())
+        for key, edit in [
+                ('self', lambda x: x['reviewer'].update(id=x['author'].upper())),
+                ('missing dimension', lambda x: x['dimensions'].pop('B10')),
+                ('failed', lambda x: x['dimensions']['B2'].update(status='fail', severity='major')),
+                ('severity', lambda x: x['dimensions']['B1'].update(severity='critical')),
+                ('unassessed', lambda x: x['dimensions']['B5'].update(status='unassessed')),
+                ('stale', lambda x: x['context'].update(snapshotDigest='0' * 64)),
+                ('wrong path', lambda x: x['context'].update(authoringPath='fusion_claw')),
+                ('false quote', lambda x: x['dimensions']['B7']['evidence'][0].update(quote='invented')),
+                ('unknown ID', lambda x: x['dimensions']['B8'].update(requirementIds=['REQ-999'])),
+                ('one sided', lambda x: x['dimensions']['B9']['evidence'].pop())]:
+            with self.subTest(key=key):
+                changed = copy.deepcopy(original)
+                edit(changed)
+                path.write_text(json.dumps(changed))
+                result = gate.assess(self.root, 'business_rules')
+                self.assertFalse(result['ready'])
+                self.assertIn('business_evaluation', [i['id'] for i in result['issues']])
+
+    def test_missing_review_blocks_all_three_paths(self):
+        for route in ('workflow', 'agentic_application', 'fusion_claw'):
+            with self.subTest(route=route):
+                if route == 'workflow':
+                    root = self.root
+                else:
+                    app = test_experience_contract.ExperienceTests()
+                    app.setUp()
+                    self.addCleanup(app.doCleanups)
+                    if route == 'fusion_claw':
+                        app.claw()
+                    app.approve()
+                    root = app.root
+                self.assertTrue(gate.assess(root)['ready'])
+                (root / 'business-evaluation.json').unlink()
+                for purpose in ('business_rules', 'instruction_review', 'instruction_handoff', 'build'):
+                    result = gate.assess(root, purpose)
+                    self.assertFalse(result['ready'])
+                    self.assertIn('business_evaluation', [i['id'] for i in result['issues']])
+                target = root / 'handoff' / 'blocked.md'
+                self.assertFalse(gate.export(root, target, package=True)['ready'])
+                self.assertFalse(target.exists())
+
     def test_functional_handoff_package(self):
         target = self.root / 'handoff' / 'builder.md'
         result = gate.export(self.root, target, package=True)

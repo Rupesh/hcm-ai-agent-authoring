@@ -587,6 +587,13 @@ def assess(workspace, purpose="handoff", *, _snapshot=None, _generate=False):
             checkpoint = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(checkpoint)
             business_rules_result = checkpoint.assess(workspace, state, manifest, snapshot.read)
+            if business_rules_result.get('authoringPath'):
+                try:
+                    record = snapshot.object(local_file(workspace, manifest['businessRules']['path']))
+                    business_rules_result['independentEvaluation'] = checkpoint.business_evaluation(
+                        workspace, record, state, snapshot.read)
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                    issues.append({'id': 'business_evaluation', 'reason': str(exc)})
             if not business_rules_result['confirmed']:
                 issues.append({'id': 'business_rules', 'reason': 'Present final business rules and obtain explicit current-version confirmation before instruction generation.'})
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:

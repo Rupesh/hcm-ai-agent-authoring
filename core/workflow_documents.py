@@ -46,19 +46,21 @@ def table_rows(text, prefix):
 
 
 def indexed_requirements(original, indexed):
-    """Allow only a final test column on a frozen two-column requirements table."""
+    """Append only test references, preserving every approved cell including Area."""
     base, extended = original.splitlines(), indexed.splitlines()
     require(len(base) == len(extended), 'index line count changed')
-    header = '| ID | Rule |'
-    require(base.count(header) == 1, 'expected one two-column requirements table')
+    headers = [line for line in base if line in ('| ID | Rule |', '| ID | Area | Rule |')]
+    require(len(headers) == 1, 'expected one requirements table with optional Area')
+    header = headers[0]
+    columns = header.count('|') - 1
     start = base.index(header)
-    require(base[start:start+2] == [header, '|---|---|'], 'invalid source header')
+    require(base[start:start+2] == [header, '|' + '---|' * columns], 'invalid source header')
     for i, (source, row) in enumerate(zip(base, extended)):
         if i == start:
             require(row == source + ' Acceptance tests |', 'index header changed')
         elif i == start + 1:
             require(row == source + '---|', 'index separator changed')
-        elif re.fullmatch(r'\| REQ-\d{3} \| [^|]+ \|', source):
+        elif re.fullmatch(r'\| REQ-\d{3} \|' + r' [^|]+ \|' * (columns - 1), source):
             require(row.startswith(source) and re.fullmatch(
                 rf' {TEST_ID}(?:, {TEST_ID})* \|', row[len(source):]), 'index rule or test list changed')
         else:

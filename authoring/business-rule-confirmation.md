@@ -1,5 +1,32 @@
 # Final business-rule confirmation — policy 1.2
 
+## Independent business evaluation before owner review
+
+For every Workflow, Agentic App and Fusion Claw, the coordinator automatically arranges an independent human or AI review after clarification and draft preparation, before presenting the rules for approval. Follow host authorization for delegation. If unavailable, keep review pending. No functional user setup is required. Spec Kit remains optional and requires explicit consent. Neither it nor the instruction rubric substitutes for this review.
+
+1. Prepare the pending business rules privately. Run `python core/business_rules.py evaluation-template --workspace <case> --author "<actual author ID>"` to obtain an unassessed template. Preserve earlier reports in the private revision history.
+2. Give the independent reviewer the original request, decisions, requirements, specification, proposed rules, examples and applicable setup evidence. Compare what the user asked for with what is written. Challenge the examples with counterexamples. Never infer permission or a new requirement from a hypothetical edge case.
+3. Save the completed template as private `business-evaluation.json` in the case. Record the actual reviewer ID, kind (`human` or `independent_ai`) and ISO review date. Each dimension needs a finding, next action, requirement IDs and literal evidence pairs with role and quote. Compare request or decisions against requirements or specification. Cover every requirement. Give a reason for inapplicable concerns within the dimension.
+4. Record `pass` with severity `none` only for a supported judgment. Record unresolved defects as `fail` with critical, major or minor severity. All failed or unassessed dimensions block progression. Ask the owner only about consequential business choices. Correct omissions, preserve history, obtain fresh review of changed inputs and renew affected approvals. Never transfer scores by refreshing hashes.
+5. Run `python core/business_rules.py evaluate --workspace <case>` before requesting owner approval. Only a successful result permits the review to proceed. The shared readiness checks repeat the evidence validation at business confirmation, instruction review, handoff, package export and build. Existing cases retain their approvals and need a genuine assessment before continuing. The validator verifies declarations and quotations. It cannot authenticate reviewer identity or judge meaning.
+
+| Dimension | Independent challenge |
+|---|---|
+| B1 Intent | Do trigger, purpose, exclusions and permitted actions match the request? |
+| B2 Population | Who qualifies, in what role and under which relationship? |
+| B3 Decisions | Do clarifications, proposals, defaults and rules agree? |
+| B4 Dates | Are boundaries, time zones, changes and incomplete intervals handled? |
+| B5 Accuracy | Check sample calculations, source values, duplicates, units and missing data. |
+| B6 Privacy | Could a row, count, warning or action reveal unauthorized information? |
+| B7 Exceptions | Distinguish empty, partial, ambiguous, failed and recovery paths. |
+| B8 Output | Can the user act on the result, including ordering and continuation? |
+| B9 Acceptance | Does every requirement have observable success and relevant boundary examples? |
+| B10 Omissions | Find contradictions, unstated assumptions and material missing decisions. |
+
+For workflows challenge the sequence and side effects. For apps check interactions, views and action boundaries. For Fusion Claw check autonomous authority, completion evidence, escalation and stopping conditions. Leave technical discovery with AI Studio after handoff.
+
+## Business approval
+
 Follow the [document generation standard](document-standard.md) for each review and handoff. Policy 1.1 approvals retain their original evidence.
 
 For Workflow, Agentic App and Fusion Claw, present one consolidated plain-language business review **after clarification and before generating or finalizing the instruction**. This is a mandatory checkpoint, distinct from exact-version instruction approval. Earlier answers, silence, rubric scores and a prior instruction approval do not substitute for it.

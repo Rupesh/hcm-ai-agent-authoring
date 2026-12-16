@@ -400,9 +400,90 @@ def practice_assessment(record, decisions):
                 requirementMap=mapping, practices=rows, grantsApproval=False)
 
 
+# This is an evidence validator. Judgments belong to a separate reviewer.
+EVALUATION = 'business-evaluation-1.0'
+DIMENSIONS = dict(enumerate((
+    'Intent and scope', 'Population and eligibility', 'Decision consistency',
+    'Effective dates', 'Data accuracy and calculations', 'Security and privacy',
+    'Exceptions and recovery', 'Output usability', 'Acceptance examples',
+    'Omissions, assumptions and contradictions'), 1))
+
+
+def evaluation_context(record, workspace, state, read):
+    # Include examples and setup evidence outside the confirmed business snapshot.
+    extra = {}
+    for role, name in [('acceptance', state['artifacts'].get('acceptance-tests')),
+                       ('setup', state['artifacts'].get('fscr-intake', 'fscr-intake.json'))]:
+        if name and local(workspace, name).is_file():
+            extra[role] = sha(read(local(workspace, name)))
+    return dict(policy=EVALUATION, snapshotDigest=record['snapshotDigest'],
+                authoringPath=record['authoringPath'], inputs=extra)
+
+
+def evaluation_template(context, author):
+    require(text(author), 'Identify the actual business requirements author')
+    return dict(context=context, author=author, reviewer={'id': '', 'kind': ''},
+                reviewDate='', dimensions={
+                    'B'+str(i): dict(status='unassessed', severity='', finding='', nextAction='',
+                                    requirementIds=[], evidence=[]) for i in DIMENSIONS})
+
+
+def evaluate(review, context, texts):
+    require(review.get('context') == context, 'Stale independent business evaluation. Reassess changed inputs.')
+    reviewer = review['reviewer']
+    require(text(review['author']) and text(reviewer['id']) and
+            reviewer['kind'] in ('human', 'independent_ai') and
+            ' '.join(review['author'].casefold().split()) != ' '.join(reviewer['id'].casefold().split()),
+            'A separate business reviewer is required')
+    date.fromisoformat(review['reviewDate'])
+    rows = review['dimensions']
+    require(isinstance(rows, dict) and set(rows) == {'B'+str(i) for i in DIMENSIONS},
+            'Business evaluation requires B1 through B10')
+    ids = set(re.findall(r'^\|\s*(REQ-\d{3})\s*\|', texts['requirements'], re.M))
+    covered, blockers = set(), []
+    for key, row in rows.items():
+        require(isinstance(row, dict) and set(row) == {
+            'status', 'severity', 'finding', 'nextAction', 'requirementIds', 'evidence'},
+            key + ' requires an explicit judgment')
+        require(text(row['finding']) and text(row['nextAction']), key + ' missing finding or action')
+        links = row['requirementIds']
+        require(isinstance(links, list) and links and set(links) <= ids, key + ' invalid requirement mapping')
+        covered.update(links)
+        roles = set()
+        require(isinstance(row['evidence'], list), key + ' missing evidence')
+        for citation in row['evidence']:
+            role, quote = citation['role'], citation['quote']
+            require(role in texts and text(quote) and
+                    quote.replace('\r\n', '\n') in texts[role].replace('\r\n', '\n'),
+                    key + ' quotation does not match the source')
+            roles.add(role)
+        require(roles & {'request', 'decisions'} and roles & {'requirements', 'specification'},
+                key + ' compare intake with the written requirements')
+        if (row['status'], row['severity']) != ('pass', 'none'):
+            blockers.append(key)
+    require(ids and covered == ids, 'Independent review must cover every requirement')
+    require(not blockers, 'Resolve business findings and reassess ' + ', '.join(blockers))
+    return dict(policy=EVALUATION, reviewer=reviewer, dimensions=len(rows),
+                requirements=len(ids), status='pass', context=context,
+                limit='Validates recorded evidence. Reviewer identity and semantic accuracy require human or agent oversight.')
+
+
+def business_evaluation(workspace, record, state, read):
+    path = local(workspace, 'business-evaluation.json')
+    require(path.is_file(), 'Missing independent business evaluation. Review B1 through B10 before approval.')
+    texts = {role: read(local(workspace, ref['path'])).decode('utf-8-sig')
+             for role, ref in record['sources'].items()}
+    data = read(path)
+    result = evaluate(parse(data), evaluation_context(record, workspace, state, read), texts)
+    result['sha256'] = sha(data)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation', choices=['prepare', 'check', 'review-choice', 'review-start'])
+    parser.add_argument('operation', choices=['prepare', 'check', 'review-choice', 'review-start',
+                                              'evaluation-template', 'evaluate'])
+    parser.add_argument('--author')
     parser.add_argument('--workspace', required=True, type=Path)
     parser.add_argument('--draft', type=Path)
     parser.add_argument('--record', default='business-rule-confirmation.json')
@@ -415,6 +496,17 @@ def main():
         state = parse(snapshot.read(workspace / 'state.json'))
         manifest_path = local(workspace, state['artifacts']['readiness'])
         manifest = parse(snapshot.read(manifest_path))
+        if args.operation in ('evaluation-template', 'evaluate'):
+            readiness.scope_module().check_case(workspace, manifest, snapshot)
+            assess(workspace, state, manifest, snapshot.read)
+            record = snapshot.object(local(workspace, manifest['businessRules']['path']))
+            if args.operation == 'evaluate':
+                output = business_evaluation(workspace, record, state, snapshot.read)
+            else:
+                output = evaluation_template(evaluation_context(record, workspace, state, snapshot.read), args.author)
+            snapshot.assert_current()
+            print(json.dumps(output, indent=2))
+            return 0
         if args.operation in ('review-choice', 'review-start'):
             readiness.scope_module().check_case(workspace, manifest, snapshot)
             version = state['versions']['requirements']
