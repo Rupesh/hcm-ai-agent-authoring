@@ -39,6 +39,16 @@ class BusinessRuleTests(unittest.TestCase):
     def check(self):
         return gate.assess(self.root, 'business_rules')
 
+    def test_practice_evidence_is_advisory(self):
+        report = fixture.rules.practice_assessment(self.record, 'Practice grilling applied - private example')
+        self.assertEqual(len(report['practices']), 7)
+        self.assertFalse(report['grantsApproval'])
+        self.assertEqual(report['snapshotDigest'], self.record['snapshotDigest'])
+        self.assertNotIn('private example', json.dumps(report))
+        self.assertEqual(report['practices']['grilling']['notes'][0]['reference'], 'decisions:1')
+        self.assertEqual(report['practices']['grilling']['status'], 'unverified')
+        self.assertEqual(report['practices']['to-questionnaire']['status'], 'not_needed_at_checkpoint')
+
     def test_three_paths(self):
         self.assertEqual(self.check()['marker'], 'BUSINESS_RULES_CONFIRMED')
         f = test_experience_contract.ExperienceTests()
@@ -174,6 +184,10 @@ class BusinessRuleTests(unittest.TestCase):
         result = subprocess.run(command, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(json.loads((self.root / 'confirmation-2.json').read_text())['confirmation'], {'status': 'pending'})
+        record = json.loads((self.root / 'confirmation-2.json').read_text())
+        report = json.loads((self.root / 'confirmation-2.practices.json').read_bytes())
+        self.assertEqual(report['snapshotDigest'], record['snapshotDigest'])
+        self.assertEqual(report['reviewDocument'], record['reviewDocument'])
         before = {p.name: p.read_bytes() for p in self.root.iterdir() if p.is_file()}
         self.assertEqual(subprocess.run(command, capture_output=True, timeout=30).returncode, 2)
         self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir() if p.is_file()})

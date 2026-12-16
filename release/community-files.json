@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 589,
+  "expectedOfflineTests": 590,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -217,7 +217,7 @@
     {
       "source": "authoring/business-rule-confirmation.md",
       "target": "authoring/business-rule-confirmation.md",
-      "sha256": "06ce574ee5ef24bbe6fe388abf094637a6494cd0d28b5fa6ab584653906cdcab",
+      "sha256": "6c8fe7c38b7573f823068bc0868a7dc9e3b23e34156478e56a439879f14e4af7",
       "component": "authoring"
     },
     {
@@ -343,7 +343,7 @@
     {
       "source": "core/business_rules.py",
       "target": "core/business_rules.py",
-      "sha256": "9afcf446ad83ec89ccb12ffcab7db588de9c568b7957f5d0ac5a4d54e6b0435a",
+      "sha256": "f35995809ed9a01befad0d24f5926bf45eebe8a1ad2c2410c6327551e8e1f766",
       "component": "core"
     },
     {
@@ -1501,7 +1501,7 @@
     {
       "source": "tests/test_business_rules.py",
       "target": "tests/test_business_rules.py",
-      "sha256": "c04424ba2442d4b7b5c726ad98d13166ded433d4b5fb5d2c8dff36e4c890b913",
+      "sha256": "2d5b8b74747e66de5c3487e384d53acb389a0529abbafebce47d35aa24b2bafa",
       "component": "tests"
     },
     {

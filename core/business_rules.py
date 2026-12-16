@@ -340,6 +340,42 @@ def reserve_review(workspace, version, texts, snapshot):
     snapshot.assert_current()
 
 
+def practice_assessment(record, decisions):
+    """Describe observable work, never infer that an upstream skill ran."""
+    rules = record['rules']
+    citations = {r['id']: sorted({e['source'] for e in r['evidence']})
+                 for r in rules if r['origin'] == 'intake_decision'}
+    mapping = {r['id']: r['requirementIds'] for r in rules}
+    rows = {}
+
+    def add(name, status, reason, evidence):
+        rows[name] = dict(status=status, reason=reason, evidence=evidence)
+
+    for name in ('grill-me', 'grilling', 'domain-modeling'):
+        add(name, 'unverified', 'Rule text alone cannot establish the interview or modeling method.', [])
+    add('grill-with-docs', 'evidenced' if citations else 'unverified',
+        'Recorded intake decisions with source quotations.' if citations else 'No quoted intake decisions.',
+        list(citations))
+    add('to-spec', 'evidenced' if mapping else 'unverified',
+        'Rule to requirement mappings in the formal review.', list(mapping))
+    add('to-questionnaire', 'unverified' if record['openQuestions'] else 'not_needed_at_checkpoint',
+        'Open questions require owner input.' if record['openQuestions'] else
+        'No unresolved business questions at this checkpoint. Earlier questionnaires are unknown.', [])
+    add('writing-for-agents', 'evidenced', 'Generated review separates builder work and confirmation.',
+        ['reviewDocument'])
+    # Optional coordinator notes reference line numbers only. Never copy interview text.
+    for i, line in enumerate(decisions.splitlines(), 1):
+        match = re.fullmatch(r'Practice ([a-z-]+) (applied|not_needed) - (\S.*)', line)
+        if match and match[1] in rows:
+            ref = 'decisions:' + str(i)
+            row = rows[match[1]]
+            row.setdefault('notes', []).append(dict(declared=match[2], reference=ref))
+    return dict(schemaVersion='1.0', case=record['case'], versions=record['versions'],
+                snapshotDigest=record['snapshotDigest'], sources=record['sources'],
+                reviewDocument=record['reviewDocument'], decisionSources=citations,
+                requirementMap=mapping, practices=rows, grantsApproval=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation', choices=['prepare', 'check', 'review-choice', 'review-start'])
@@ -384,13 +420,20 @@ def main():
             record, review = prepare(workspace, state, manifest, parse(snapshot.read(local(workspace, str(args.draft)))), args.review, snapshot.read)
             target = local(workspace, args.record); review_path = local(workspace, args.review)
             require(target != review_path and target != manifest_path and review_path != manifest_path, 'Distinct output/manifest paths required')
+            report = target.with_name(target.stem + '.practices.json')
+            require(report not in (target, review_path, manifest_path) and not report.exists(),
+                    'Preserve existing practice evidence and choose a new record path')
             require(not target.exists() and not review_path.exists(), 'Preserve prior reviews; choose new record/review paths')
+            decisions = snapshot.read(local(workspace, record['sources']['decisions']['path'])).decode('utf-8-sig')
+            assessment = practice_assessment(record, decisions)
             with review_path.open('x', encoding='utf-8', newline='') as f: f.write(review)
             data = (json.dumps(record, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
             with target.open('xb') as f: f.write(data)
+            with report.open('x', encoding='utf-8', newline='') as f:
+                f.write(json.dumps(assessment, indent=2, ensure_ascii=False) + '\n')
             manifest['businessRules'] = {'path': args.record, 'sha256': sha(data)}
             atomic_register(snapshot, manifest_path, (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
-            print(json.dumps({'status': 'pending', 'review': args.review, 'record': args.record, 'grantsApproval': False}))
+            print(json.dumps({'status': 'pending', 'review': args.review, 'record': args.record, 'practiceAssessment': report.name, 'grantsApproval': False}))
         else:
             # Reuse the hardened snapshot/scope route for check-only operation.
             import readiness

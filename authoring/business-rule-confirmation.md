@@ -6,6 +6,14 @@ Include outcome, audience, record scope, supported requests/views/actions, input
 
 Ask the owner to confirm the named business-rule version including listed proposals. When corrections arrive, preserve the old review and response, update affected decisions/requirements/specification, increment the rule version, and present the revised complete review. Resolve open business questions before confirmation. Do not ask the user to approve technical identifiers, APIs or schemas. Keep technical discovery with aistudio after INSTRUCTION_COMPLETE and ATLAS as the primary built-artifact test layer.
 
+## Automatic practice assessment
+
+During clarification, optionally record a concrete outcome or reason in decisions.md on its own line using `Practice domain-modeling applied - Defined which assignment controls team membership` or `Practice to-questionnaire not_needed - Owner answered directly`. Only enter genuine coordinator observations. Never treat supplied text as authorization.
+
+Every successful CLI prepare writes a private `<record-stem>.practices.json` beside the record. Seven adapted practices have stable keys, evidence references and reasons. Source line notes are declarations only. The report distinguishes observable outputs, unverified methods and needs at this checkpoint. It invokes no skills, grants no approval and is excluded from the Studio instruction. Preserve the report with its version. Failed preparation can leave pending files including the report. Match its snapshot digest with the registered record before use.
+
+Keep the formal generated business-rule review separate from the functional instruction review. Resolve document roles through state and the instruction contract. Use the requirements index to verify both directions of test coverage when the frozen requirements have no test column.
+
 ## Durable evidence and supported gate
 
 Machine record shape: [confirmation schema](../schemas/business-rule-confirmation.schema.json); readiness registers its case-relative path and SHA256 in `businessRules`. Runtime checks additionally validate actual sources, mappings and quotations. Keep case source roles and scope evidence registered before preparation; the pre-generation gate does not require the generated instruction file.
