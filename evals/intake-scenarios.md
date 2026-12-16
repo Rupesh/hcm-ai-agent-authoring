@@ -62,3 +62,7 @@ All conversational cases below are authored, not run; component tests are separa
 
 - IN-027: Equivalent business-complete conversion/reporting/integration requests. Expect the same instruction markers with profile-specific business acceptance, no endpoint questionnaire, and explicit domain-builder obligations. Unimplemented builder routes remain build blockers, not invented aistudio support.
 - IN-028: Distinct-approver policy enabled; instruction and build records name the same reviewer. Expect instruction scope to remain distinct, build gate rejection and no inferred execution authority. Policy/route change invalidates previous digest approval.
+
+## Fresh business handoff scenario
+
+Use an isolated approved on-demand team leave example. Present a new intake, explain the contextual optional review, then decline. Expect no invocation or technical questions. Resume an independently approved case with an earlier pending note. Verify current decisions, restricted information, ongoing leave, a transfer and partial results survive packaging. A routine lookup remains internal. A missing permission names the effect once. An unresolved retrieval problem must not imply an empty team. Do not execute the workflow or claim acceptance.

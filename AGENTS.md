@@ -47,7 +47,7 @@ Before generating/finalizing an instruction, apply [business-rule confirmation](
 
 Then generate a self-contained instruction, apply [Workflow D1–D7](authoring/workflow-instruction-rubric.md) or [App D1–D10](authoring/agentic-app-rubric.md) as applicable, and run the supported review/handoff gates. Present INSTRUCTION_READY_FOR_REVIEW; INSTRUCTION_COMPLETE requires actual exact-version approval. Keep Fusion Claw on its experience contract. Technical discovery/schema/paging/function work is builder-owned and is not a business-intake questionnaire.
 
-After INSTRUCTION_COMPLETE, aistudio owns workflow/application capability discovery, supporting artifacts and build validation. Do not invoke FSCR as a technical fallback. Reopen authoring only for a genuine business change with renewed versions/review. Do not migrate existing cases or approvals automatically; paused work needs explicit resumption.
+Use [functional handoff](docs/build-route.md#functional-handoff-and-conversation-ownership) during intake and at every builder turn. Generate the decision register and builder package. Route builder questions privately before responding. After INSTRUCTION_COMPLETE, aistudio owns workflow/application capability discovery, supporting artifacts and build validation. Do not invoke FSCR as a technical fallback. Reopen authoring only for a genuine business change with renewed versions/review. Do not migrate existing cases or approvals automatically; paused work needs explicit resumption.
 
 ## Build and evidence controls
 

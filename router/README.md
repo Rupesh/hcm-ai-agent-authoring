@@ -44,3 +44,5 @@ Before new-request clarification, apply [the optional FSCR checkpoint](../author
 ## Final business-rule checkpoint
 
 Apply [business-rule confirmation](../authoring/business-rule-confirmation.md) across Workflow, Agentic App and Fusion Claw before instruction generation/finalization. Require BUSINESS_RULES_CONFIRMED separately from exact-version instruction approval. The supported readiness/export route rejects missing or stale confirmation. Preserve existing baselines; migrate a resumed case only through explicit review, never by copying prior approval.
+
+At instruction completion use the [functional handoff](../docs/build-route.md#functional-handoff-and-conversation-ownership) package and event routing procedure for all AI Studio paths. Keep routine implementation questions internal.

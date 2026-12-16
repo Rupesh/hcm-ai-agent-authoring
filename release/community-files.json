@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 596,
+  "expectedOfflineTests": 602,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -139,7 +139,7 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "f89e27e6026e85a2e2d05fc661b1f5145c795a2556eefa398ef295a2dff33ea6",
+      "sha256": "444fa735794933c8e9ec4c81e5b7de2edc314c37fc35fe3c433a4ff05477b6c1",
       "component": "entry"
     },
     {
@@ -241,7 +241,7 @@
     {
       "source": "authoring/guided-authoring.md",
       "target": "authoring/guided-authoring.md",
-      "sha256": "b2b2e2f3cbb576798ab726bc857356b0d262f8485a680a7025dde0f2718d68dd",
+      "sha256": "b9577c3b1962d878423c9d2611c4f1e110d1668a2df69d99a5b87a46c2b718ab",
       "component": "authoring"
     },
     {
@@ -385,7 +385,7 @@
     {
       "source": "core/readiness.py",
       "target": "core/readiness.py",
-      "sha256": "26816ef8129aa89598da32647cee8310ac1d65d5ab74f6bbfcc095cc7432e75b",
+      "sha256": "b1a132bc3badfc702279e387d64a96d42fc601094b0ba969a0dfbac14790bbcb",
       "component": "core"
     },
     {
@@ -427,7 +427,7 @@
     {
       "source": "docs/build-route.md",
       "target": "docs/build-route.md",
-      "sha256": "6aa7630887a8d80b40022f86d60ddb5b20e5ed358c66497ff15a37e558980402",
+      "sha256": "ddced08d7ef9c82339e0e7357b1d889488a6d6af6dafca2a914b7cdbe9140081",
       "component": "docs"
     },
     {
@@ -601,7 +601,7 @@
     {
       "source": "evals/intake-scenarios.md",
       "target": "evals/intake-scenarios.md",
-      "sha256": "ba7557dbbaf8fe13f289d86f32bf124e971509b75c0787e50a336d48c28d4187",
+      "sha256": "8c16836ac66b687ee8cea84c980ef2b6f3434a301ad74652b7c0a5cb1a55d9b8",
       "component": "evals"
     },
     {
@@ -1117,7 +1117,7 @@
     {
       "source": "router/README.md",
       "target": "router/README.md",
-      "sha256": "40a6f9fdb5aa8143cef8602fff5711e003f87ce302db49e4bafc5919275116cf",
+      "sha256": "906b41dfd18bf794ae2b0f41a8871524c019a3bbb70b904a3ddaa4171018e175",
       "component": "router"
     },
     {
@@ -1513,7 +1513,7 @@
     {
       "source": "tests/test_business_rules.py",
       "target": "tests/test_business_rules.py",
-      "sha256": "bc79a8912174fd9c621d6ea2b0e51a8ec1962d722bf4f6b186bd55dd55e8818e",
+      "sha256": "679bf23d79c08c50640ec9f4ae00fd045a4cf9829e78d234b235ff02be0a0cc2",
       "component": "tests"
     },
     {

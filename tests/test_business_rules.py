@@ -22,6 +22,66 @@ class BusinessRuleTests(unittest.TestCase):
         self.root = self.f.root
         self.record = json.loads((self.root / 'business-rule-confirmation.json').read_text())
 
+    def test_functional_handoff_package(self):
+        target = self.root / 'handoff' / 'builder.md'
+        result = gate.export(self.root, target, package=True)
+        self.assertTrue(result['ready'], result['issues'])
+        body = target.read_text(encoding='utf8')
+        self.assertIn((self.root / 'instruction.md').read_text(), body)
+        self.assertIn('## Acceptance scenarios', body)
+        self.assertIn(self.record['rules'][0]['id'], body)
+        self.assertEqual(result['authoringRoute']['owner'], 'aistudio')
+        self.assertEqual(result['receipt']['contentSha256'], gate.hashlib.sha256(target.read_bytes()).hexdigest())
+        with self.assertRaises(FileExistsError):
+            gate.export(self.root, target, package=True)
+
+    def test_prompt_style_is_not_an_approval_gate(self):
+        for path in ('workflow', 'agentic_application', 'fusion_claw'):
+            for prompt in (b'Use a conversational request.', b'Outcome first.\nThen exclusions.'):
+                packet = gate.builder_packet({}, self.record, prompt, 'Scope', 'Examples',
+                                             {'path': path}, 'reference')
+                self.assertIn(prompt, packet)
+                self.assertIn(path.encode(), packet)
+
+    def test_private_questions_stay_with_builder(self):
+        for event in ('discovery', 'implementation', 'design', 'repair', 'validation'):
+            self.assertEqual(gate.next_step(event)['audience'], 'builder')
+        for event in ('scope_required', 'blocked', 'changed_outcome', 'business_gap', 'acceptance'):
+            self.assertEqual(gate.next_step(event)['audience'], 'business')
+            self.assertFalse(gate.next_step(event)['grantsExecutionPermission'])
+        with self.assertRaises(ValueError):
+            gate.next_step('approve_endpoint')
+
+    def test_reconcile_approval_without_changing_history(self):
+        history = 'Business confirmation remains pending.'
+        result = gate.decision_register(self.record, history)
+        self.assertEqual(result['historyStatus'], 'prior_pending_replaced_by_confirmation')
+        self.assertTrue(all(row['status'] == 'confirmed' for row in result['active']))
+        self.record['confirmation']['status'] = 'pending'
+        with self.assertRaises(ValueError):
+            gate.decision_register(self.record, history)
+
+    def test_decisions_require_coverage_version_and_rationale(self):
+        version = self.record['versions']['businessRules']
+        entries = [{'version': version, 'rule': r['id'], 'why': 'Protect team privacy',
+                    'supersedes': []} for r in self.record['rules']]
+        def register(rows):
+            return gate.decision_register(self.record, '## Decision register\n' + '\n'.join(
+                'DECISION ' + json.dumps(row) for row in rows))
+        self.assertEqual(register(entries)['basis'], 'structured')
+        for rows in (entries[:-1], entries + entries, [dict(entries[0], version='old')] + entries[1:],
+                     [dict(entries[0], why='')] + entries[1:],
+                     [dict(entries[0], supersedes=[version + '/' + entries[0]['rule']])] + entries[1:]):
+            with self.assertRaises(ValueError):
+                register(rows)
+
+    def test_missing_instruction_approval_denies_builder_package(self):
+        self.f.manifest['review'] = {'status': 'pending'}
+        self.f.save()
+        target = self.root / 'handoff' / 'builder.md'
+        self.assertFalse(gate.export(self.root, target, package=True)['ready'])
+        self.assertFalse(target.exists())
+
     def envelope(self):
         confirmation = self.record['confirmation']
         response = 'Synthetic owner response for this review. No actual approval.'
