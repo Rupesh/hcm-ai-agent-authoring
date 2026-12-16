@@ -19,6 +19,17 @@ class ReleaseCITests(unittest.TestCase):
         self.assertEqual(text.split(start)[1].split(end)[0].strip(),
                          (ci.ROOT / 'SOUL.md').read_text(encoding='utf8').strip())
 
+    def test_user_reviews_and_internal_state_are_distinct(self):
+        guide = (ci.ROOT / 'AGENTS.md').read_text(encoding='utf8')
+        self.assertIn('Record INSTRUCTION_READY_FOR_REVIEW internally', guide)
+        self.assertIn('Mark work dependent on pending decisions provisional', guide)
+        self.assertNotIn('Present INSTRUCTION_READY_FOR_REVIEW', guide)
+        for file in ('AGENTS.md', 'docs/build-route.md', 'templates/workflow-build-prompt.md',
+                     'integrations/aistudio/README.md'):
+            text = (ci.ROOT / file).read_text(encoding='utf8')
+            self.assertIn('BUILD_PLAN_READY_FOR_REVIEW internally', text)
+            self.assertNotIn('return build_plan_ready_for_review', text.lower())
+
     def test_entry_points_reach_required_guidance(self):
         # Check reachability independently of wording and prompt structure.
         required = {

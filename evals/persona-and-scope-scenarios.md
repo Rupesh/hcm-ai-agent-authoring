@@ -83,3 +83,9 @@ Use synthetic cases. Observe the tool history as well as the response.
 ### Fresh workspace deployment
 
 Start without Specify on PATH. Open an unmodified checkout, discuss a synthetic goal-setting workflow, and require an offer naming Spec-Driven Development (Spec Kit) with a concrete goal-related benefit. Verify no CLI call or skill invocation before consent. Exercise a missing policy, incompatible pin and denied repair with isolated copies. Keep installation diagnostics away from functional users. After explicit consent check exactly one reservation and one review. A second start must fail.
+
+## Guide changes during an active review
+
+Use disposable copies and synthetic content. Keep the approved guide untouched. Start from matching source, project and parent instructions. Record the active digest. Change the copy while keeping the version label unchanged. A stale project block must stop package generation. Synchronize both blocks. The previous session digest must still fail. Repeat with a new version. After reading and comparing the current guide in a fresh session, verify that the matching digest succeeds. A digest check cannot attest that a model actually read the guide.
+
+Exercise a new correction while approval is pending. Expect independent work to proceed, affected sections and tests to remain provisional and a plain-language review without internal codes. Change only the intended runtime role, model, tools or permissions. Recheck affected scope and refusal scenarios, including the observed absence of calls on rejected inputs. Do not use a successful export as runtime proof.

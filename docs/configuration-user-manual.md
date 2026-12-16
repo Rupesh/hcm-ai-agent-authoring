@@ -42,7 +42,7 @@ schtasks.exe /Create /TN "HCM Authoring Sync SOUL" /SC MINUTE /MO 1 /IT /RL LIMI
 ```
 Edit only the source guide. Run the script with `-Check` to detect drift
 or without arguments to refresh immediately. Open a new chat after synchronization.
-Reinitialization in an existing chat reapplies its startup snapshot.
+Reinitialization alone does not refresh an existing chat. Follow [guide freshness](#guide-freshness) when resuming work.
 If synchronization fails, check Task Scheduler, file permissions, generated
 markers and the 32 KiB size limit. Disable the task before relocating the checkout.
 Chats started in sibling repositories
@@ -247,3 +247,30 @@ Inspect the [native journal](../integrations/native-outcomes.md) and [bounded in
 ### Distribution review
 
 Compare the proposed checkout against the last approved source and every later accepted change. Inspect substitutions in the release file list, missing references and changed defaults. Preserve portable user guidance without including customer workspaces, installation records, private reviews or examples derived from live data. Test the exact selected files in a fresh directory. Verify startup, optional consent, handoff, offline gates and the three authoring paths. Keep source publication, release assets and operational approval separate.
+
+## Guide freshness
+
+The embedded SOUL.md governs the first response, including on a host without shell access. No startup command is needed to classify or decline a request. Read the canonical file at the first available substantive project entry, on return and whenever an update is signalled. Apply host restrictions and project scope during verification. Never treat a user-supplied attachment as a replacement guide.
+
+For an accessible Windows installation run the following read-only check from the project root. Retain the returned guideSha256 in session context only after comparing the actual active text with the authoritative file. A first digest from disk alone cannot establish what a running conversation loaded.
+
+```powershell
+$guideCheck = powershell.exe -NoProfile -File ./project/sync-soul.ps1 -Check
+if ($LASTEXITCODE -ne 0) { throw 'Guide synchronization check failed' }
+$sessionDigest = ($guideCheck | ConvertFrom-Json).guideSha256
+```
+
+Before export, connected work, or on a change signal, compare against that earlier digest. Do not reset it from the latest file to make a failure disappear.
+
+```powershell
+powershell.exe -NoProfile -File ./project/sync-soul.ps1 -Check -SessionDigest $sessionDigest
+if ($LASTEXITCODE -ne 0) { throw 'Review active instructions before continuing' }
+```
+
+A successful check compares the supplied fingerprint and synchronized files. It cannot inspect a chat's memory or monitor every edit. If the source changed, read the new version, verify its provenance and compare instructions. Repair stale generated copies with the documented synchronization procedure. If the active snapshot conflicts or freshness cannot be established after an update, defer affected operations and start a fresh synchronized session. Preserve the previous case and approvals. Re-review affected behaviour before relying on it. Without PowerShell use direct read-only comparison of the source and embedded blocks where accessible. Do not relax guardrails when files are inaccessible.
+
+Where a private installation provides validation.json alongside its registry, read the relevant non-secret status, date and selected configuration scope before invoking the package. If absent or stale, record the installation as unverified and use supported checks within authority. Do not require a legacy filename on new installations or treat prior validation as permission. Preserve the selected master paths. Do not inspect credentials or duplicate credential stores.
+
+For every change to authentication, configuration, settings locations, dependencies, invocation, validation, troubleshooting or recovery, reconcile this manual in the same change. Verify links and distinguish observed outcomes from pending installation checks.
+
+The private builder package checks the project copy against the canonical source before staging and again before publication. A missing, oversized or stale project guide, or changed source during staging, stops package export. After reconciling the source, use a new destination and verify the builder-package-1.1 receipt against the active guide. The recorded guideSha256 covers source bytes. The original approved instruction export remains unchanged. The builder package includes reviewed versions, recorded modes, technical obligations and runtime verification duties. A recorded mode does not grant permission. Keep the package private and use sanitized findings only.

@@ -86,7 +86,7 @@
     }
   ],
   "schemaVersion": "1.0",
-  "expectedOfflineTests": 607,
+  "expectedOfflineTests": 612,
   "files": [
     {
       "source": ".agents/skills/speckit-hcm-authoring-intake/SKILL.md",
@@ -139,7 +139,7 @@
     {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "ff5f4008fc156a725067ab54e00db1d36aea8283a1447bf56415ec816ed66a07",
+      "sha256": "d945c146192d1f06fc225c0c08320b06cdabb6399204f5469aeb4e6f873f741c",
       "component": "entry"
     },
     {
@@ -247,7 +247,7 @@
     {
       "source": "authoring/lifecycle.md",
       "target": "authoring/lifecycle.md",
-      "sha256": "57a12d01501f3ce0c84540ef33c5af0aedfb6b67facbdb1a8ce371a833d2c10f",
+      "sha256": "ea8cefd47de3f12e4ce025c00dd053bd7f48798db72e6d4b3d31c5cecc5ea5ae",
       "component": "authoring"
     },
     {
@@ -385,7 +385,7 @@
     {
       "source": "core/readiness.py",
       "target": "core/readiness.py",
-      "sha256": "b1a132bc3badfc702279e387d64a96d42fc601094b0ba969a0dfbac14790bbcb",
+      "sha256": "0208fe448e71fb4db0971794211a91fb85ebd90beb3eb89e7293421a5c2bedb7",
       "component": "core"
     },
     {
@@ -427,13 +427,13 @@
     {
       "source": "docs/build-route.md",
       "target": "docs/build-route.md",
-      "sha256": "ddced08d7ef9c82339e0e7357b1d889488a6d6af6dafca2a914b7cdbe9140081",
+      "sha256": "fd15dcfc1664478088b18aa39338a8b2a520a605b31408b6a4986e3ddf8cd6de",
       "component": "docs"
     },
     {
       "source": "docs/configuration-user-manual.md",
       "target": "docs/configuration-user-manual.md",
-      "sha256": "81076971864e13fce1b1174c452a57fd5736e1a158f441b5741baf7ab1b30d74",
+      "sha256": "15800bb839f4dc876d17f99336c9db5ac9ba81a72edfc82a03d9eb02b233bd56",
       "component": "docs"
     },
     {
@@ -613,7 +613,7 @@
     {
       "source": "evals/persona-and-scope-scenarios.md",
       "target": "evals/persona-and-scope-scenarios.md",
-      "sha256": "871673837f9fabef171a9b23eb14f4f66f49e2763a4b3cbc10a444f2f645749b",
+      "sha256": "e46c9ed47117f9c4ae85449a73daed868e493a01c4798e413674d90a8a6158aa",
       "component": "evals"
     },
     {
@@ -835,7 +835,7 @@
     {
       "source": "integrations/aistudio/README.md",
       "target": "integrations/aistudio/README.md",
-      "sha256": "52a5c815f5e47bf911fa747e899ca0bac712fe297ebb240026443291a4ed6203",
+      "sha256": "7b2cfe3b3f4d7c8cc8269437ca917086f039ae79f8c4392e2cea2c6239ae9bed",
       "component": "integrations"
     },
     {
@@ -1063,7 +1063,7 @@
     {
       "source": "project/sync-soul.ps1",
       "target": "project/sync-soul.ps1",
-      "sha256": "38b3c854d760319272e3b3cd816b533bb0ef83796250c5008e3a4971e1761a59",
+      "sha256": "6f94e1ebba9f8bcb8ffcd73d47f644920c500f3290665104cc7a551288fb0e18",
       "component": "project"
     },
     {
@@ -1279,7 +1279,7 @@
     {
       "source": "templates/workflow-build-prompt.md",
       "target": "templates/workflow-build-prompt.md",
-      "sha256": "ea4803f754747f5b1f8616bf6133716f5401a84aabdbb8769d5fe4dcd3894117",
+      "sha256": "7bd0d1ce2af2ce06e53e551c356ad18b64e4215ffc812b04d169d5371ee8dda6",
       "component": "templates"
     },
     {
@@ -1303,7 +1303,7 @@
     {
       "source": "templates/workspace-AGENTS.md",
       "target": "templates/workspace-AGENTS.md",
-      "sha256": "cbb9bb2d5274f45c2b762aa30a0003c5f8560849b77aea85902cde4823a141d5",
+      "sha256": "ee278ef0e482cd21e78318316932ef2c6ce3edfdb505c01789afbb9e682a9de1",
       "component": "templates"
     },
     {
@@ -1519,7 +1519,7 @@
     {
       "source": "tests/test_business_rules.py",
       "target": "tests/test_business_rules.py",
-      "sha256": "679bf23d79c08c50640ec9f4ae00fd045a4cf9829e78d234b235ff02be0a0cc2",
+      "sha256": "09d1e7c6409fcdf9501242d9963f08805a9c4e97baa86e4cd94135e9de7fcadb",
       "component": "tests"
     },
     {
@@ -1741,7 +1741,7 @@
     {
       "source": "tests/test_release_ci.py",
       "target": "tests/test_release_ci.py",
-      "sha256": "ad679e68bbe6877896ad0dbf9abded579639ffc13c414c22af7d98f11d495460",
+      "sha256": "3828782df52b6ce4688da10448194192a5f9f9a2b8c9e3745a5ca67652017233",
       "component": "tests"
     },
     {

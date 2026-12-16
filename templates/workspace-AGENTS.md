@@ -23,4 +23,5 @@ Ask which project is intended if ambiguous.
 Use the destination as the working directory. For HCM, consult the project's
 AGENTS.md before substantive project work. Resolve embedded links relative
 to that project. For other projects follow their own guidance and suspend
-the HCM guide until returning. New sessions pick up synchronized changes.
+the HCM guide until returning. Use the child guide's freshness procedure on return or update.
+A synchronized file does not replace an open chat's startup instructions.

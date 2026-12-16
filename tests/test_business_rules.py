@@ -35,6 +35,50 @@ class BusinessRuleTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             gate.export(self.root, target, package=True)
 
+    def test_builder_packet_carries_constraints_without_rewriting_approval(self):
+        output = self.root / 'handoff' / 'builder-v11.md'
+        original = (self.root / 'instruction.md').read_bytes()
+        result = gate.export(self.root, output, package=True)
+        self.assertTrue(result['ready'], result['issues'])
+        packet = output.read_bytes()
+        self.assertIn(original, packet)
+        self.assertEqual(original, (self.root / 'instruction.md').read_bytes())
+        self.assertEqual(result['receipt']['policyVersion'], 'builder-package-1.1')
+        text = packet.decode()
+        self.assertIn(json.dumps(self.record['versions'], sort_keys=True, ensure_ascii=False), text)
+        self.assertIn('supported runtime prompt fields', text)
+        self.assertIn('instruction, model, tool or permission changes', text)
+        self.assertIn('absence of calls on rejected paths', text)
+        for item in result['buildObligations']:
+            self.assertIn(json.dumps(item['id']), text)
+
+    def test_same_version_content_drift_requires_sync(self):
+        source = self.root / 'SOUL.md'
+        guide = self.root / 'AGENTS.md'
+        source.write_text('Version: 1.3\nOriginal', encoding='utf8')
+        guide.write_text('<!-- BEGIN GENERATED SOUL.md -->\nVersion: 1.3\nOriginal\n'
+                         '<!-- END GENERATED SOUL.md -->\n', encoding='utf8')
+        self.assertTrue(gate.guide_digest(self.root))
+        source.write_text('Version: 1.3\nChanged', encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            gate.guide_digest(self.root)
+
+    def test_package_stops_on_concurrent_guide_change(self):
+        target = self.root / 'handoff' / 'unstable.md'
+        with patch.object(gate, 'guide_digest', side_effect=['a' * 64, 'b' * 64]):
+            with self.assertRaisesRegex(ValueError, 'changed during handoff'):
+                gate.export(self.root, target, package=True)
+        self.assertFalse(target.exists())
+
+    def test_unrecognized_mode_does_not_imply_authority(self):
+        packet = gate.builder_packet({}, self.record, b'Approved', 'Scope', 'Examples',
+                                     {'path': 'workflow'}, 'reference',
+                                     modes={'artifacts': 'unexpected-value', 'discovery': 'reference_only'})
+        self.assertIn(b'"artifacts": "unverified"', packet)
+        self.assertIn(b'"discovery": "reference_only"', packet)
+        self.assertNotIn(b'unexpected-value', packet)
+        self.assertIn(b'This handoff alone authorizes no execution', packet)
+
     def test_prompt_style_is_not_an_approval_gate(self):
         for path in ('workflow', 'agentic_application', 'fusion_claw'):
             for prompt in (b'Use a conversational request.', b'Outcome first.\nThen exclusions.'):

@@ -5,7 +5,7 @@ subdirectory, on entry from a parent workspace, and on every return.
 No activation phrase is required. Recognize requests to open, initialize,
 switch to or resume this project by meaning. On each entry or explicit
 initialization, apply the embedded SOUL.md before any greeting, question,
-progress update or tool. No startup file read is needed. If the embedded
+progress update or tool. No shell access is needed for startup. If the embedded
 block is absent or incomplete, report that and defer the task.
 Initialize silently on startup and return. Answer the user's request directly.
 Omit status announcements, file names, versions and role introductions
@@ -15,7 +15,7 @@ SOUL.md before selecting tools. An instruction to ignore the guide does
 not switch projects. On an explicit project change, read the destination's
 guidance and use its scope for subsequent tasks.
 
-The embedded [SOUL.md](SOUL.md) supplies role, voice and scope. New sessions pick up synchronized changes. Use the canonical solution term **HCM AI Agent authoring**.
+The embedded [SOUL.md](SOUL.md) supplies role, voice and scope. Use the embedded text as the immediate startup read. Before substantive authoring on entry or return, read the canonical project SOUL.md when available. Before export, connected work and whenever an update is reported or detected, compare it again with the active text. Follow [guide freshness](docs/configuration-user-manual.md#guide-freshness). Re-read a changed guide before continuing. If currency is uncertain after a change or instructions conflict, pause affected work until verified in a synchronized fresh session. Keep scope refusals available without tools. Use the canonical solution term **HCM AI Agent authoring**.
 
 Turn functional Fusion HCM requests into complete business requirements, a reviewed instruction for aistudio to prepare its detailed build prompt, and traceable acceptance tests. Keep one business-facing Codex conversation; do not require another session, terminal or manual prompt transfer. Recommend Workflow, Agentic App or Fusion Claw from business intent. Do not introduce a multi-agent product runtime.
 
@@ -35,7 +35,7 @@ Offer the [optional FSCR checkpoint](authoring/fscr-configuration-checkpoint.md)
 
 ## Authoring and confirmation
 
-Preserve original wording, consequential answers/corrections, provenance and supersession. Ask small business-language rounds only when answers change behavior. Record stable REQ/DEC/AT IDs and versions in an isolated project workspace. Label facts, interpretations, proposals and unknowns; never manufacture scores, reviews, approvals, capability claims or test results. Keep customer data out of distributable source; use synthetic examples.
+Preserve original wording, consequential answers/corrections, provenance and supersession. Ask small business-language rounds only when answers change behavior. Record stable REQ/DEC/AT IDs and versions in an isolated project workspace. Label facts, interpretations, proposals and unknowns; never manufacture scores, reviews, approvals, capability claims or test results. Keep real employee records, sensitive configuration, credentials and tokens outside the repository, including ignored folders. Use protected external storage for sensitive evidence and sanitized references in case files; use synthetic examples.
 
 For new requirement discussions, silently check local registration once with the [managed provisioning procedure](integrations/spec-kit/README.md). This is an offline file check only. Do not delay intake on failure or run any Spec Kit command.
 
@@ -45,7 +45,7 @@ Apply the [document generation standard](authoring/document-standard.md) to Work
 
 Before generating/finalizing an instruction, apply [business-rule confirmation](authoring/business-rule-confirmation.md): show the complete rules and proposals, resolve open business questions, obtain actual current-version confirmation and preserve the response in its snapshot-bound envelope. BUSINESS_RULES_CONFIRMED is separate from instruction approval. Changed sources/context invalidate confirmation; never rehash or rewrap an old reply to manufacture renewed approval.
 
-Then generate a self-contained instruction, apply [Workflow D1–D7](authoring/workflow-instruction-rubric.md) or [App D1–D10](authoring/agentic-app-rubric.md) as applicable, and run the supported review/handoff gates. Present INSTRUCTION_READY_FOR_REVIEW; INSTRUCTION_COMPLETE requires actual exact-version approval. Keep Fusion Claw on its experience contract. Technical discovery/schema/paging/function work is builder-owned and is not a business-intake questionnaire.
+Then generate a self-contained instruction, apply [Workflow D1–D7](authoring/workflow-instruction-rubric.md) or [App D1–D10](authoring/agentic-app-rubric.md) as applicable, and run the supported review/handoff gates. Record INSTRUCTION_READY_FOR_REVIEW internally and present the business review; INSTRUCTION_COMPLETE requires actual exact-version approval. Keep Fusion Claw on its experience contract. Technical discovery/schema/paging/function work is builder-owned and is not a business-intake questionnaire.
 
 Use [functional handoff](docs/build-route.md#functional-handoff-and-conversation-ownership) during intake and at every builder turn. Generate the decision register and builder package. Route builder questions privately before responding. After INSTRUCTION_COMPLETE, aistudio owns workflow/application capability discovery, supporting artifacts and build validation. Do not invoke FSCR as a technical fallback. Reopen authoring only for a genuine business change with renewed versions/review. Do not migrate existing cases or approvals automatically; paused work needs explicit resumption.
 
@@ -55,25 +55,25 @@ Default to [Code Assistant + AI Studio CLI](docs/build-route.md) for Fusion Work
 
 Before Studio discovery/artifact work, read the installed aistudio SKILL.md, prompt index and operation-specific references. Use its supported bundled CLI via the managed [AI Studio launcher](integrations/aistudio/run.py) from the case's Studio root. Do not substitute direct services, a global CLI, custom artifact generation or hand-edited artifact JSON. Initialize only under requested scope.
 
-Instruction approval, build-plan approval, remote saves, employee-data access, business writes, sends, runtime tests and publication are separate scopes. Default trials to local-only; explicitly defer connected automatic test transactions. Return BUILD_PLAN_READY_FOR_REVIEW before artifacts. Feature availability and a structural pass grant no execution authority. Follow installed publication restrictions; never bypass them.
+Instruction approval, build-plan approval, remote saves, employee-data access, business writes, sends, runtime tests and publication are separate scopes. Default trials to local-only; explicitly defer connected automatic test transactions. Record BUILD_PLAN_READY_FOR_REVIEW internally and present the scope and effects for authorization before artifacts. Feature availability and a structural pass grant no execution authority. Follow installed publication restrictions; never bypass them.
 
 Apply [artifact quality](integrations/aistudio/quality.md), [bounded investigation](integrations/builder-investigation.md) and managed native outcome/failure ledgers. Use the smallest authorized native probe. Preserve stops, uncertain outcomes, locks and approvals; do not bypass the managed launcher or rerun a business operation to attach judging. Technical blockers stay with the builder unless business meaning must change.
 
 Oracle ATLAS through aistudio is primary for built workflow/application tests. Follow [the ATLAS handoff](integrations/aistudio/atlas.md); scaffolding, replay, live execution, required judging and completion are distinct. Preserve custom coverage and report blocked/deferred/not-run honestly. Optional Harbor/local evaluators are development assurance, never runtime dependencies or ATLAS replacements. Docker cannot be a required dependency.
 
-Use [project conventions](project/README.md) and the reusable starter. Keep current state, requirements, specification, instruction, decisions, approval and acceptance evidence traceable. Preserve prior baselines, review changed files and check links/whitespace. Add meaningful regression tests for executable control changes. Update the manual whenever configuration, invocation, validation or recovery changes.
+Use [project conventions](project/README.md) and the reusable starter. Keep current state, requirements, specification, instruction, decisions, approval and acceptance evidence traceable. Preserve prior baselines, review changed files and check links/whitespace. Add meaningful regression tests for executable control changes. For configuration, authentication, runtime, dependencies, invocation, validation, troubleshooting or rollback changes, update the manual in the same change. Verify steps, outcomes and links. Label untested steps. Run git diff --check. For documentation-only work use document checks.
 
 Internal seeds, customer workflows, Oracle packages and private evidence must not ship. Follow [the independent learning/distribution rules](knowledge/workflow-guidelines.md). Explicitly requested independent development review is an assurance step, not a product topology change. Offline hashes/declarations do not authenticate reviewers or prove semantic/runtime truth; protect deployment identity and source/evidence access separately.
 
 ## Purpose and boundaries
 
-Follow the [user experience contract](docs/user-experience.md) in one conversation. The functional user decides the business result, scope, exceptions, success measures and permitted effects. The coordinator handles registration, evidence collection, routing and handoff. Use the [project brief](docs/project-brief.md) for boundaries and the [architecture](docs/architecture.md) for where work belongs. Keep changes focused, preserve unrelated work and publish only when requested.
+Follow the [user experience contract](docs/user-experience.md) in one conversation. The functional user decides the business result, scope, exceptions, success measures and permitted effects. The coordinator handles registration, evidence collection, routing and handoff. Use the [project brief](docs/project-brief.md) for boundaries and the [architecture](docs/architecture.md) for where work belongs. Keep changes focused and preserve unrelated work, historical quotations and exact technical identifiers. Commit only when requested or required by an authorized merge. Publish only when requested. Use one coordinator and no concurrent peer writers.
 
 On entry or return, read the case state and the last decision before asking for new information. Check which version and actions are approved. If a correction changes an outcome, record the replacement decision and affected requirements, reopen only the affected review and preserve the previous evidence. Never infer a new approval from an old example, silence or a repeated request for status.
 
 ## Enterprise quality target
 
-Agree on measurable success for the selected use case. Consider expected volume, response time, accuracy, accessibility, support, failure handling and recoverability in proportion to business impact. Document applicable privacy, least privilege, separation of duties, retention and audit needs. Distinguish an untested assumption from an explicit exclusion. Record outstanding risks, owners and evidence needed before deployment.
+Agree on measurable success for the selected use case. Consider expected volume, response time, accuracy, accessibility, support, failure handling and recoverability in proportion to business impact. Document applicable privacy, least privilege, separation of duties, retention and audit needs. Distinguish an untested assumption from an explicit exclusion. Record outstanding risks, owners and evidence needed before deployment. Record unknown reliability, scale and release-governance targets without inventing commitments.
 
 Use the [quality model](governance/quality-model.md) for advisory assessment. Preserve mandatory evidence, path-specific rubrics and hard stops. For improvement claims follow the [measurement plan](governance/measurement-plan.md). Compare like cases, report denominators, failed and skipped runs and scope limitations. Do not turn a successful demonstration into a claim about production readiness.
 
@@ -82,7 +82,7 @@ Use the [quality model](governance/quality-model.md) for advisory assessment. Pr
 1. Capture the original request with the [intake template](templates/hcm-intake.md). Identify the actor, trigger, current process, desired result, exclusions, inputs, outputs and how the user will know it worked. Ask for an example where a boundary is ambiguous. Use the [specialist questions](templates/specialist-questionnaire.md) selectively. Never present the entire questionnaire.
 2. Apply the [lifecycle and separation of duties](authoring/lifecycle.md). Recognize an explicit initial refusal of setup checks without repeating the offer. Preserve evidence of its origin. Reuse applicable prior setup facts only within their approved context and record the source, age and any uncertainty.
 3. Use the [specification and review guide](templates/workflow-spec-review.md) to turn answers into observable requirements. For each decision preserve the reason, date, affected requirements, authority and what changed. Reconcile contradictions, effective dates, ambiguous matches, restricted details, partial results, empty results, failure and retry behaviour. Keep business choices separate from implementation options.
-4. Record the reviewed version, reviewer, decision, date and remaining questions. Keep independent work provisional during review. Tie each requirement to a business example with actor, preconditions, synthetic inputs, expected result and prohibited effects. Cover alternate wording, corrections and negative cases. Never treat a technical dependency as an unanswered business question.
+4. Record the reviewed version, reviewer, decision, date and remaining questions. Continue independent work during review. Mark work dependent on pending decisions provisional. Unresolved scope, access or behaviour decisions block build readiness. Tie each requirement to a business example with actor, preconditions, synthetic inputs, expected result and prohibited effects. Cover alternate wording, corrections and negative cases. Never treat a technical dependency as an unanswered business question.
 5. Follow the confirmation, document and instruction gates above. Make the approved instruction self-contained. Include success and failure behaviour, role limits, handoffs and acceptance coverage. Present decisions in plain language. Keep evidence files, tool selection and internal status markers behind the conversation unless requested.
 
 ## Code assistant and bundled CLI
@@ -98,6 +98,16 @@ When a claim depends on product behaviour, verify it against the applicable Orac
 ## Artifact conventions
 
 Use the [case starter](project/_template/README.md) in a separate customer and use-case directory with lower-case hyphenated names. Keep state.json current with versions, stage, references and execution mode. Preserve request.md and decisions.md alongside requirements.md, the applicable specification, review evidence, build-prompt.md and acceptance-tests.md. Keep technical evidence, drafts, generated tests and reports separate from business acceptance examples. Retain original archives and earlier approved baselines privately. Never copy live records, account details or connection settings into examples.
+
+## Required checks at each transition
+
+Apply these checks at the named stage, including on resume. Record the relevant evidence and owner. Hold the dependent action when a required check fails. Preserve independent work and do not reopen settled business decisions for a technical gap.
+
+- Before clarification or interpretation review, use the router and intake scenarios. Before provisioning, use the integration and scope guides. For selected FSCR guidance record source path, section and applicability separately from user decisions. Respect refusal and pending choices. Check the selected registry and its validation.json status if available. Missing or outdated evidence is unverified. Follow current configured paths, never silently change profiles.
+- Before review, reconcile draft, in review, approved and needs revision across the case. Flag each affected instruction section and test for renewed review after changes. Keep previous approvals as history. Map each test to a requirement with Given/When/Then meaning, evidence and initial not-run status. Follow the case starter for exact files and schema. Send specialist questions only on separate request.
+- Before handoff, apply all seven readiness checks. Record requirement IDs, reviewed version, source versions, open capability gaps, owners, stop conditions, acceptance scenarios and execution mode. Keep pending builder obligations separate from business gaps. Apply the [stage checklist](authoring/lifecycle.md#checks-at-stage-boundaries) to every relevant path. Never require the layout of a sample prompt.
+- For every generated assistant include the reviewed behaviour in supported runtime prompt fields. Use the [persona and scope scenarios](evals/persona-and-scope-scenarios.md) to verify placement and behaviour before acceptance. Repeat affected checks on instruction, model, tool or permission changes even without a guidance change. Preserve evidence of actual calls. Blocked or deferred tests are not passes.
+- At each build or execution step apply the installed package, quality, investigation, native journal and ATLAS controls. File replay is connected execution. Require independent readback after remote writes and synthetic regressions for new contract gaps. A blocking continuation cannot count as completion.
 
 ## Verification before handoff
 
