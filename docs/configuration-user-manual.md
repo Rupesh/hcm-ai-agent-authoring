@@ -2,6 +2,38 @@
 
 This is the portable enterprise deployment and user guide. Consult the exact candidate validation receipt for tested source/runtime scope. Offline validation on a clean local tree does not establish another customer server or live Oracle access.
 
+### Switching projects in Codex
+
+Start a fresh chat in the project root for direct entry or in `C:\C` for
+conversational switching. The latter depends on the local workspace
+`AGENTS.md` outside this repository. Direct repository startup works on clone.
+For optional shared workspace startup, use a checkout named
+`hcm-ai-agent-authoring`. Copy the [workspace template](../templates/workspace-AGENTS.md)
+to the parent as `AGENTS.md` or merge it without overwriting existing rules.
+Keep the project selection line intact so the script recognizes the parent.
+Run `powershell.exe -NoProfile -File .\project\sync-soul.ps1` from the checkout
+before opening the shared workspace. Startup is silent by default.
+Both roots default to HCM automatically. No activation phrase is required.
+Both AGENTS.md files embed SOUL.md so startup needs no shell. On this
+Windows installation the limited user task **HCM Authoring Sync SOUL**
+runs [sync-soul.ps1](../project/sync-soul.ps1) every minute while signed in.
+Git does not install scheduled tasks. To reproduce automatic updates in a
+trusted Windows checkout, run this once from the repository root in PowerShell.
+
+```powershell
+$script = (Resolve-Path .\project\sync-soul.ps1).Path
+$action = 'powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -File "' + $script + '"'
+schtasks.exe /Create /TN "HCM Authoring Sync SOUL" /SC MINUTE /MO 1 /IT /RL LIMITED /TR $action
+```
+Edit only the source guide. Run the script with `-Check` to detect drift
+or without arguments to refresh immediately. Open a new chat after synchronization.
+Reinitialization in an existing chat reapplies its startup snapshot.
+If synchronization fails, check Task Scheduler, file permissions, generated
+markers and the 32 KiB size limit. Disable the task before relocating the checkout.
+Chats started in sibling repositories
+may not load the parent instructions. Changing directories alone does
+not guarantee rediscovery. See the [switch tests](../evals/persona-and-scope-scenarios.md#project-switching).
+
 The current status is an **HCM AI Agent authoring preview** with enterprise-grade engineering as its design target. Existing technical identifiers such as release/community-files.json and the private project/local-setup/community-release/ validation path are retained for compatibility with installed tools and historical fingerprints; they are not product branding or production-approval markers. Do not rename an installed evidence directory or regenerate sealed records merely to change terminology. Production use still requires the target installation's acceptance evidence.
 
 Start with [Getting started](getting-started.md) for prerequisites, sibling package placement, initial configuration and local validation commands. **FSCR is Fusion-Setup-Configuration-Registry**, obtained separately from [Oracle](https://github.com/oracle/Fusion-Setup-Configuration-Registry). The companion [fusion-ai-studio](https://github.com/oracle/fusion-ai-studio) is also separate. From this framework's root their normal locations are ../Fusion-Setup-Configuration-Registry and ../fusion-ai-studio. For connected deployments both are assumed installed and preconfigured with OAuth by an administrator; verify that assumption and the selected operation's access before use.

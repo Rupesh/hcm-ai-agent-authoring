@@ -20,3 +20,4 @@ __pycache__/
 node_modules/
 /evals/.local/
 /evals/harbor/.local/
+!/project/sync-soul.ps1
