@@ -4,21 +4,28 @@ This is the portable enterprise deployment and user guide. Consult the exact can
 
 ### Switching projects in Codex
 
-Start a fresh chat in the project root for direct entry or in `C:\C` for
-conversational switching. The latter depends on the local workspace
-`AGENTS.md` outside this repository. Direct repository startup works on clone.
-For optional shared workspace startup, use a checkout named
+Open the cloned repository folder in Codex and start a fresh chat.
+The repository's `AGENTS.md` embeds the behavior guide, so initialization
+is silent and requires no activation phrase or startup script.
+
+#### Optional shared workspace setup
+
+To switch projects conversationally, open the parent folder that contains
+your project folders. To make HCM AI Agent authoring the default for new
+chats in that workspace, use a checkout named
 `hcm-ai-agent-authoring`. Copy the [workspace template](../templates/workspace-AGENTS.md)
 to the parent as `AGENTS.md` or merge it without overwriting existing rules.
 Keep the project selection line intact so the script recognizes the parent.
 Run `powershell.exe -NoProfile -File .\project\sync-soul.ps1` from the checkout
-before opening the shared workspace. Startup is silent by default.
-Both roots default to HCM automatically. No activation phrase is required.
-Both AGENTS.md files embed SOUL.md so startup needs no shell. On this
-Windows installation the limited user task **HCM Authoring Sync SOUL**
-runs [sync-soul.ps1](../project/sync-soul.ps1) every minute while signed in.
-Git does not install scheduled tasks. To reproduce automatic updates in a
-trusted Windows checkout, run this once from the repository root in PowerShell.
+before starting a fresh chat in the parent folder.
+
+#### Optional automatic synchronization on Windows
+
+Cloning the repository does not install a scheduled task. To run
+[sync-soul.ps1](../project/sync-soul.ps1) every minute while signed in,
+run the following commands once in PowerShell from the root of a trusted
+checkout. The task uses the current user's limited privileges and resolves
+the script location from the checkout.
 
 ```powershell
 $script = (Resolve-Path .\project\sync-soul.ps1).Path
